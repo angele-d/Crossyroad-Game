@@ -1,6 +1,6 @@
 # PP2I-2_TE2A
 
-
+Ceci est un projet en attendant que le projet soit créé par les profs !
 
 ## Getting started
 
