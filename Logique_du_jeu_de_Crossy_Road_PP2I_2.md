@@ -46,10 +46,18 @@ bool* obstacle;
 
 #### Constructeurs :
 ```c
-bool emptyMap(Map* map) ;//Créer une nouvelle map
-void addlane(map m, lane l); // Rajoute une nouvelle lane en bout de map
-void removeLane(Lane* lane); // supprime la lane en début de map
-Lane* createLane(char type, bool direction, float speed, float spacing, bool* coin, bool* obstacle);// 
+bool emptyMap(Map* map) ; //Verifier qu'une map est vide
+bool emptyLane(Lane* lane) ; //Verifier qu'une lane est vide
+ 
+Lane* createLane(char type, bool direction, float speed, float spacing, bool* coin, bool* obstacle); //Définit une lane selon les paramètres choisis. Seul le paramètre c sera à attribuer individuellement
+void removeLane(Lane* lane); //Libère la mémoire
+
+Map* createMap(); //Creer une structure Map initialisée à NULL pour tous ses paramètres
+void removeMap(Map* map); //Libère la mémoire
+
+Map* addLaneToMap(Map* map, Lane* lane); // Rajoute une nouvelle lane au plus haut de la map
+void removeLaneFromMap(Map* map); // supprime la lane au plus bas de la map
+
 ```
 
 ## Structure générale (jeu):
@@ -66,6 +74,10 @@ int[10] tab;
 - Il nous faut ensuite une fonction pour mettre a jour ces coordonnées qui prend en compte le delta timing. et qui supprime les valeurs trop grande.
 - Dernièrement il faut être capable de supprimer le tableau.
 ```c
+Coords* createCoords(); //Creer une structure Coords initialisée avec des -1. dans le tableau
+void removeCoords(Coords* c); //Libère la mémoire
+
+/*En dessous: Pas encore modif/fait */
 coords newcoords(lane l);
 void updatecoords(coords c,float delta);
 void supprimevoiture(coords c,int posvoiture); //supprime la voiture la plus proche de posvoiture (outil de debug pour l'instant)
