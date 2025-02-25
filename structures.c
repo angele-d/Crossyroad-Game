@@ -7,7 +7,7 @@ float* tab; //Coord de l'avant de chaque vehicule
 } Coords;
 
 typedef struct lane{
-char* type;
+char type;
 bool direction;
 float speed;
 float spacing;
@@ -38,7 +38,7 @@ void removeCoords(Coords* c){
     free(c);
 }
 
-Lane* createLane(char* type, bool direction, float speed, float spacing, bool* coin, bool* obstacle){
+Lane* createLane(char type, bool direction, float speed, float spacing, bool* coin, bool* obstacle){
     Lane* newlane = malloc(sizeof(Lane));
     newlane->type = type;
     newlane->direction = direction;

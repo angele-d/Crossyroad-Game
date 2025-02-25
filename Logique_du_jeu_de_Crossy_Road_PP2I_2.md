@@ -17,26 +17,25 @@ Dans le jeu Crossy Road, le terrain est généré procéduralement, et la diffic
 ### La map 
 
 ```c
-typedef struct{
-lane * deb;
-lane * fin;
-} map;
+typedef struct map{
+Lane* lane;
+struct map* next;
+} Map;
 ```
-La map, c'est la structure la plus haute, du moins dans la logique de base du jeu. Celle-ci fonctionne comme une **liste double** (on a accès au premier élément, et au dernier élément).
-L'intérêt de cette structure de donnée est qu'elle permet de supprimer le premier élément facilement, tout en mettant a jour le dernier élément facilement, ce qui accomodera les déplacements du joueur.
+La map, c'est la structure la plus haute, du moins dans la logique de base du jeu. Celle-ci fonctionne comme une liste (on a accès au premier élément).
+
 ### La lane
 
 ```c
-typedef struct{
+typedef struct lane{
 char type;
 bool direction;
 float speed;
 float spacing;
-coords c;
-bool[9] coin;
-bool[9] obstacle;
-lane* nextlane;
-} lane;
+Coords* c;
+bool* coin;
+bool* obstacle;
+} Lane;
 ```
 - Le charactere type dicte le type de ligne auquel on a affaire, (camion, voiture, radeau, train, fôret, rivière).
 - Les 3 information direction, speed et frequency permettent de donner plus d'information sur la nature des obstacles mouvant (camion, voiture, radeau) (*pour les trains, la vitesse correspondra au temps d'attente entre le signal et le passage du train*)
@@ -47,10 +46,10 @@ lane* nextlane;
 
 #### Constructeurs :
 ```c
-map* newmap() ;//Créer une nouvelle map, avec les deux pointeurs qui poitent vers une lane vide
+bool emptyMap(Map* map) ;//Créer une nouvelle map
 void addlane(map m, lane l); // Rajoute une nouvelle lane en bout de map
-void dellane(map m); // supprime la lane en début de map
-lane* newlane(char type, bool direction, float speed,float spacing,bool * coin, bool * obstacle);// Il n'est pas nécaissaire d'ajouter une option pour le poitneur, étant donné que la newlane est nécessairement en bout de map, donc nextlane pointe vers NULL. Coords ce deduis naturellement
+void removeLane(Lane* lane); // supprime la lane en début de map
+Lane* createLane(char type, bool direction, float speed, float spacing, bool* coin, bool* obstacle);// 
 ```
 
 ## Structure générale (jeu):
