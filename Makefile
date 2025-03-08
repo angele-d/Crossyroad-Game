@@ -1,0 +1,16 @@
+CFLAGS = -std=c99 -Wall -Wextra -pedantic
+SDLFLAGS= $(shell sdl2-config --cflags --libs)
+IMA=-lSDL2_image
+all: structures affichage
+structures: structures.o
+	clang -o  structures structures.o
+structures.o: structures.c
+	clang -c $(CFLAGS) structures.c
+run_struct:
+	./structures
+affichage: affichage.c
+	clang affichage.c $(SDLFLAGS) $(IMA) -o affichage 
+run_affichage:
+	./affichage
+clean:
+	rm -f structures structures.o  affichage affichage.o
