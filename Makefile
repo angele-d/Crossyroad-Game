@@ -4,8 +4,8 @@ IMA=-lSDL2_image
 all: structures affichage
 structures: structures.o
 	clang -o  structures structures.o
-structures.o: structures.c
-	clang -c $(CFLAGS) structures.c
+structures.o: structures.c structures.h
+	clang -c $(CFLAGS) structures.c structures.h
 run_struct:
 	./structures
 affichage: affichage.c

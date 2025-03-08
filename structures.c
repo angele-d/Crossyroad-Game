@@ -1,25 +1,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <stdbool.h>
-
-typedef struct coords{
-float* tab; //Coord de l'avant de chaque vehicule 
-} Coords;
-
-typedef struct lane{
-char type;
-bool direction;
-float speed;
-float spacing;
-Coords* c;
-bool* coin;
-bool* obstacle;
-} Lane;
-
-typedef struct map{
-Lane* lane;
-struct map* next;
-} Map;
+#include "structures.h"
 
 bool emptyMap(Map* map){
     return (map->lane == NULL && map->next == NULL);
