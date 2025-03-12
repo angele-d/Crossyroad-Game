@@ -28,14 +28,53 @@ int main(int argc, char *argv[])
      
     statut = EXIT_SUCCESS;
     renderer = SDL_CreateRenderer(window, -1,SDL_RENDERER_PRESENTVSYNC);
+
     SDL_Texture* texture = IMG_LoadTexture(renderer, "tiles.png");
-    for(int i=300;i>100;i--){
+    SDL_Texture* cuisse = IMG_LoadTexture(renderer, "cuisse.png");
+    SDL_Rect cuisse_rect = {-200,-200,300,300};
+    SDL_Event event;
+    SDL_bool leavePage = SDL_FALSE;
+    int i=300;
+    int x = 300;
+    int y = -100;
+    SDL_RenderCopy(renderer, cuisse, NULL, &cuisse_rect);
+
+    while(!leavePage){
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
         SDL_RenderClear(renderer);
         for(int j=20;j>0;j--){
             fond(renderer,i,j, texture);
         }
+        SDL_PollEvent(&event);
+        if(event.type == SDL_QUIT || event.key.keysym.sym == SDLK_ESCAPE)
+            leavePage = SDL_TRUE;
+        if(event.type == SDL_KEYDOWN) //Touche pressée
+            switch (event.key.keysym.scancode){
+            case SDL_SCANCODE_RIGHT:
+                printf("Flèche droite pressée\n");
+                x = x + 12;
+                y = y + 3;
+                break;
+            case SDL_SCANCODE_LEFT:
+                printf("Flèche gauche pressée\n");
+                x = x - 12;
+                y = y - 3;
+                break;
+            case SDL_SCANCODE_UP:
+                printf("Flèche haut pressée\n");
+                x = x + 3;
+                y = y - 12;
+                break;
+            case SDL_SCANCODE_DOWN:
+                printf("Flèche bas pressée\n");
+                x = x - 3;
+                y = y + 12;
+                break;
+            }
+            SDL_Rect cuisse_rect = {x,y,300,300};
+            SDL_RenderCopy(renderer, cuisse, NULL, &cuisse_rect);
         SDL_Delay(30);
+        i = i-1;
         SDL_RenderPresent(renderer);
     }
 Quit:
