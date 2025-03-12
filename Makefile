@@ -9,8 +9,12 @@ structures.o: structures.c structures.h
 run_struct:
 	./structures
 affichage: affichage.c
-	clang affichage.c $(SDLFLAGS) $(IMA) -o affichage 
+	clang affichage.c $(SDLFLAGS) $(IMA) -o affichage
+fond: fond.c
+	clang -o fond $(SDLFLAGS) fond.c 
+run_fond:
+	./fond
 run_affichage:
 	./affichage
 clean:
-	rm -f structures structures.o  affichage affichage.o
+	rm -f structures *.o  affichage fond
