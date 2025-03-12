@@ -3,6 +3,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+void fond(SDL_Renderer *renderer,int i, int j ,SDL_Texture *texture){
+    SDL_Rect rect = {4000+i*3-j*400,-800+300-i,3000,3000};
+    SDL_RenderCopy(renderer, texture, NULL, &rect);
+}
 
 int main(int argc, char *argv[])
 {
@@ -25,17 +29,14 @@ int main(int argc, char *argv[])
     statut = EXIT_SUCCESS;
     renderer = SDL_CreateRenderer(window, -1,SDL_RENDERER_PRESENTVSYNC);
     SDL_Texture* texture = IMG_LoadTexture(renderer, "tiles.png");
-    SDL_RenderClear(renderer);
-    SDL_Color orange = {255, 127, 40, 255};
     for(int i=300;i>100;i--){
-        SDL_SetRenderDrawColor(renderer,orange.r,orange.g,orange.b,orange.a);
-        SDL_Rect rect = {300+i*3,-500+300-i,3000,3000};
-        //SDL_RenderFillRect(renderer, &rect);
-        SDL_RenderCopy(renderer, texture, NULL, &rect);
-        SDL_RenderPresent(renderer);
-        SDL_Delay(30);
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
         SDL_RenderClear(renderer);
+        for(int j=20;j>0;j--){
+            fond(renderer,i,j, texture);
+        }
+        SDL_Delay(30);
+        SDL_RenderPresent(renderer);
     }
 Quit:
     if(NULL != renderer)
