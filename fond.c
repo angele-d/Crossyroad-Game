@@ -4,7 +4,7 @@
 #include <stdlib.h>
 
 void fond(SDL_Renderer *renderer,int i, int j ,SDL_Texture *texture){
-    SDL_Rect rect = {4000+i*3-j*400,-800+300-i,3000,3000};
+    SDL_Rect rect = {4000+i-j*400,-800+300-i,3000,3000};
     SDL_RenderCopy(renderer, texture, NULL, &rect);
 }
 
@@ -52,23 +52,23 @@ int main(int argc, char *argv[])
             switch (event.key.keysym.scancode){
             case SDL_SCANCODE_RIGHT:
                 printf("Flèche droite pressée\n");
-                x = x + 12;
-                y = y + 3;
+                x = x + 6;
+                y = y + 6;
                 break;
             case SDL_SCANCODE_LEFT:
                 printf("Flèche gauche pressée\n");
-                x = x - 12;
-                y = y - 3;
+                x = x - 6;
+                y = y - 6;
                 break;
             case SDL_SCANCODE_UP:
                 printf("Flèche haut pressée\n");
-                x = x + 3;
-                y = y - 12;
+                x = x + 6;
+                y = y - 6;
                 break;
             case SDL_SCANCODE_DOWN:
                 printf("Flèche bas pressée\n");
-                x = x - 3;
-                y = y + 12;
+                x = x - 6;
+                y = y + 6;
                 break;
             }
             SDL_Rect cuisse_rect = {x,y,300,300};
