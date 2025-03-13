@@ -4,12 +4,13 @@
 #include <stdlib.h>
 
 void fond(SDL_Renderer *renderer,int i, int j ,SDL_Texture *texture){
+    // Créer un rectangle pour mettre l'image du fond dedans
     SDL_Rect rect = {4000+i-j*400,-800+300-i,3000,3000};
     SDL_RenderCopy(renderer, texture, NULL, &rect);
 }
 
-int main(int argc, char *argv[])
-{
+int main(int argc, char *argv[]){
+    // Initialise la fenêtre
     SDL_Renderer *renderer = NULL;
     int statut = EXIT_FAILURE;
 
@@ -27,6 +28,7 @@ int main(int argc, char *argv[])
     }
      
     statut = EXIT_SUCCESS;
+    // Créer ce qui va nous permettre de dessiner et d'agir sur la fenêtre
     renderer = SDL_CreateRenderer(window, -1,SDL_RENDERER_PRESENTVSYNC);
 
     SDL_Texture* texture = IMG_LoadTexture(renderer, "tiles.png");
@@ -35,20 +37,27 @@ int main(int argc, char *argv[])
     SDL_Event event;
     SDL_bool leavePage = SDL_FALSE;
     int i=300;
+    // Coordonnées du poulet
     int x = 300;
     int y = -100;
     SDL_RenderCopy(renderer, cuisse, NULL, &cuisse_rect);
 
     while(!leavePage){
+        // Nettoie la page avant de faire apparaître le reste
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
         SDL_RenderClear(renderer);
+        // Céer les multiples bandes
         for(int j=20;j>0;j--){
             fond(renderer,i,j, texture);
         }
+        // Fait bouger le poulet avec le fond
+        x -= 1;
+        y += 1;
         SDL_PollEvent(&event);
+        // Pour pouvoir quitter avec Echap
         if(event.type == SDL_QUIT || event.key.keysym.sym == SDLK_ESCAPE)
             leavePage = SDL_TRUE;
-        if(event.type == SDL_KEYDOWN) //Touche pressée
+        if(event.type == SDL_KEYDOWN)//Touche pressée
             switch (event.key.keysym.scancode){
             case SDL_SCANCODE_RIGHT:
                 printf("Flèche droite pressée\n");
@@ -73,10 +82,13 @@ int main(int argc, char *argv[])
             }
             SDL_Rect cuisse_rect = {x,y,300,300};
             SDL_RenderCopy(renderer, cuisse, NULL, &cuisse_rect);
+        // Temps d'apparition de l'image à l'écran
         SDL_Delay(30);
         i = i-1;
+        // Met à jour la fenêtre
         SDL_RenderPresent(renderer);
     }
+    // Une fois qu'on a appuyé sur Echap
 Quit:
     if(NULL != renderer)
         SDL_DestroyRenderer(renderer);
