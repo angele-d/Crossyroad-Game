@@ -61,23 +61,25 @@ int main(int argc, char *argv[]){
             switch (event.key.keysym.scancode){
             case SDL_SCANCODE_RIGHT:
                 printf("Flèche droite pressée\n");
-                x = x + 6;
-                y = y + 6;
+                x = x + 10;
+                y = y + 10;
                 break;
             case SDL_SCANCODE_LEFT:
                 printf("Flèche gauche pressée\n");
-                x = x - 6;
-                y = y - 6;
+                x = x - 10;
+                y = y - 10;
                 break;
             case SDL_SCANCODE_UP:
                 printf("Flèche haut pressée\n");
-                x = x + 6;
-                y = y - 6;
+                x = x + 10;
+                y = y - 10;
                 break;
             case SDL_SCANCODE_DOWN:
                 printf("Flèche bas pressée\n");
-                x = x - 6;
-                y = y + 6;
+                x = x - 10;
+                y = y + 10;
+                break;
+            default:
                 break;
             }
             SDL_Rect cuisse_rect = {x,y,300,300};
