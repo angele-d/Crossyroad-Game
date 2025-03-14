@@ -1,5 +1,6 @@
 #ifndef STRUCTURE_H
 #define STRUCTURE_H
+#include <stdbool.h>
 
 typedef struct coords{
 float* tab; //Coord de l'avant de chaque vehicule 
