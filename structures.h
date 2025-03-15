@@ -7,7 +7,7 @@ float* tab; //Coord de l'avant de chaque vehicule
 } Coords;
 
 typedef struct lane{
-char type;
+char type; //p = prairie,
 bool direction;
 float speed;
 float spacing;
