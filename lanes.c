@@ -3,18 +3,19 @@
 #include <stdlib.h>
 #include "structures.h"
 #define LANELENGTH 9
+#define FreqSpawnCoin (3*LANELENGTH)
 
 /* Lanes différentes:
-- prairie
+- prairie 'p'
     - arbre
-- route
+- route 'r'
     - voiture 1case
     - camion 2cases
-- train
+- train 't'
     - 3cases ultra rapide
-- riviere
+- riviere 'l'
     - Lilypad 1case
-    - bout de bois 2à3cases
+    - bout de bois 2+cases
 */
 
 Lane* generePrairie(Map* map,int score){
@@ -25,7 +26,7 @@ Lane* generePrairie(Map* map,int score){
     if ((Prev->type) == 'p'){
         if ((SPrev->type)=='p'){
             for(int i = 0;i<LANELENGTH;i++){
-                coin[i] = (rand()%(3*LANELENGTH) == 1);
+                coin[i] = (rand()%(FreqSpawnCoin) == 1);
                 obstacle[i] = false;                
             }
         }
@@ -33,14 +34,14 @@ Lane* generePrairie(Map* map,int score){
             bool pass = false;
             for(int i; i<LANELENGTH;i++){
                 obstacle[i] = (rand()%(LANELENGTH - (score/300))) == 1;
-                coin[i] = ((rand()%(3*LANELENGTH) == 1) && !obstacle[i]);
+                coin[i] = ((rand()%(FreqSpawnCoin) == 1) && !obstacle[i]);
                 pass = pass || (!obstacle[i] && !((Prev->obstacle)[i]));
             }
             while(!pass){
-            int way = (rand()%LANELENGTH);
-            coin[way] = (rand()%(3*LANELENGTH) == 1);
-            obstacle[way] = false;
-            pass = pass || (!obstacle[way] && !((Prev->obstacle)[way]));
+                int way = (rand()%LANELENGTH);
+                coin[way] = (rand()%(FreqSpawnCoin) == 1);
+                obstacle[way] = false;
+                pass = pass || (!obstacle[way] && !((Prev->obstacle)[way]));
             }
         }
     }
@@ -48,13 +49,63 @@ Lane* generePrairie(Map* map,int score){
         bool pass = false;
         for(int i; i<LANELENGTH;i++){
             obstacle[i] = (rand()%(LANELENGTH - (score/300))) == 1;
-            coin[i] = ((rand()%(3*LANELENGTH) == 1) && !obstacle[i]);
+            coin[i] = ((rand()%(FreqSpawnCoin) == 1) && !obstacle[i]);
             pass = pass || (!obstacle[i]);
         }        
     }
     Lane* gen = createLane('p', true, 0., 0.,coin,obstacle);
     return gen;       
 }
+
+Lane* genereTrain(){
+    /*
+    - Autant qu'on veut a la suite
+    - On s'en fou de ce qu'il y a avant
+    - Aura un timer aléatoire où faire un bruit de train puis
+    2s après le faire passer
+    */
+    bool* coin = malloc((sizeof(bool))*LANELENGTH);
+    bool* obstacle = malloc(sizeof(bool)*LANELENGTH);
+    bool* direction = rand()%2 == 1;
+    for(int i = 0; i < LANELENGTH; i++){
+        coin[i] = (rand()%(FreqSpawnCoin) == 1);
+        obstacle[i] = false; //Pas d'obstacle si passe pas
+    }
+    Lane* gen = createLane('t',direction,10.,10.,coin,obstacle);
+    return gen;
+}
+
+void passageTrain(Lane* lane){ //temps de passage = 800 millisecondes
+    if(lane->direction){
+        for(int i = 0; i < 3; i++){//Init passage du train
+            lane->obstacle[i] = true;
+        }
+        for(int i = 1; i < LANELENGTH-2; i++){//Deplacements successifs
+            usleep(100*1000); //100 millisecondes
+            lane->obstacle[i-1] = false;
+            lane->obstacle[i+2] = true;
+        }
+        usleep(100*1000); //100 millisecondes
+        for(int i = LANELENGTH-1; i >= 6; i--){//Supprime le train
+            lane->obstacle[i] = false;
+        }
+    }
+    else{
+        for(int i = LANELENGTH-1; i >= 6; i--){//Init passage du train
+            lane->obstacle[i] = true;
+        }
+        for(int i = LANELENGTH-2; i >= 2; i--){//Deplacements successifs
+            usleep(100*1000); //100 millisecondes
+            lane->obstacle[i+1] = false;
+            lane->obstacle[i-2] = true;
+        }
+        usleep(100*1000); //100 millisecondes
+        for(int i = 0; i < 3; i++){//Supprime le train
+            lane->obstacle[i] = false;
+        }
+    }
+}
+
 
 //LA FONCTION QUI SUIT EST SENSE ETRE CALL SEULEMENT SI IL N'Y A PAS DEJA EU DEUX RIVIERES
 //D'AFFILE
