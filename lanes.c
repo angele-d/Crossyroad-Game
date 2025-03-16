@@ -10,7 +10,10 @@
     - arbre
 - route 'r'
     - voiture 1case
-    - camion 2cases
+    - camion 3cases
+    3 vitesses pour chacun
+    Espacement entre vehicules variables selon lanes
+    Mini 4 cases
 - train 't'
     - 3cases ultra rapide
 - riviere 'l'
