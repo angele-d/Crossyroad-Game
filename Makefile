@@ -1,4 +1,4 @@
-CFLAGS = -std=c99 -Wall -Wextra -pedantic
+CFLAGS = -std=c99 -Wall -Wextra -pedantic -fsanitize=address
 SDLFLAGS= $(shell sdl2-config --cflags --libs)
 IMA=-lSDL2_image
 CC = gcc
@@ -18,7 +18,7 @@ run_affichage:
 	./affichage
 
 fond: fond.c
-	$(CC) -o fond $(SDLFLAGS) fond.c 
+	$(CC) fond.c $(SDLFLAGS) -lSDL2 $(IMA) -o fond
 run_fond:
 	./fond
 
