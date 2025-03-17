@@ -1,24 +1,45 @@
 generePrairie{
-    param entrée : Map* map,int score
-    param sortie : Lane*
-    Génère une lane de prairie.
+    :param entrée: 
+        Map* map : map du jeu en cours
+        int score : score du jeu en cours
+    :param sortie: 
+        Lane* : lane de type "p"
+    :description:
+    Génère une lane de prairie. Contient:
+        - arbres générés aléatoirement à une probabilité (rand()%(LANELENGTH - (score/300)))
+        - coin générés aléatoirement à une probabilité (3*LANELENGTH)
 }
 
 genereTrain{
-    param entrée : void
-    param sortie : Lane*
-    Génère une lane de rail de train ne dépendant pas du nombre de lane de train déjà présentes.
-    Déclenche le passage d'un train de manière aléatoire (par appel à la fonction passageTrain), précédé d'un bruit de klaxon.
+    :param entrée:
+        void
+    :param sortie: 
+        Lane* : lane de type "t"
+    :description:
+    Génère une lane de rail de train
+        - On ne prend pas compte de la quantité de rails présents auparavant
+        - On ne prend pas compte des lanes précédentes 
 }
 
 passageTrain{
-    param entrée : Lane* lane
-    param sortie : void
-    Déclenche le passage d'un train qui dure au total 800 ms.
+    :param entrée: 
+        Lane* lane : lane de type "t"
+    :param sortie: 
+        void
+    :description:
+    Déclenche le passage d'un train
+        Durée du passage: 800 ms.
 }
 
 genereRivière{
-    param entrée : Map* map,int score
-    param sortie : Lane*
-    Génère une lane de rivière, ne peut pas être appelé s'il y a déjà deux rivière d'affilées.
+    :param entrée: 
+        Map* map : map du jeu en cours
+        int score : score du jeu en cours
+    :param sortie: 
+        Lane* : lane de type "l"
+    :description:
+    Génère une lane de rivière
+        - Pas appelé si déjà 2 rivières d'affilé
+        - lylipads générés aléatoirement à une probabilité xxx
+        - coin générés aléatoirement à une probabilité (rand()%6)
 }
