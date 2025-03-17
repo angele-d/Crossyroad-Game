@@ -1,0 +1,24 @@
+generePrairie{
+    param entrée : Map* map,int score
+    param sortie : Lane*
+    Génère une lane de prairie.
+}
+
+genereTrain{
+    param entrée : void
+    param sortie : Lane*
+    Génère une lane de rail de train ne dépendant pas du nombre de lane de train déjà présentes.
+    Déclenche le passage d'un train de manière aléatoire (par appel à la fonction passageTrain), précédé d'un bruit de klaxon.
+}
+
+passageTrain{
+    param entrée : Lane* lane
+    param sortie : void
+    Déclenche le passage d'un train qui dure au total 800 ms.
+}
+
+genereRivière{
+    param entrée : Map* map,int score
+    param sortie : Lane*
+    Génère une lane de rivière, ne peut pas être appelé s'il y a déjà deux rivière d'affilées.
+}

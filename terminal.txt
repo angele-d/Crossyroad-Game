@@ -1,0 +1,23 @@
+fond{
+    param entrée : void
+    param sortie : int
+
+}
+
+fond_defil{
+    param entrée : int *liste,const char** couleurs
+    param sortie : void
+
+}
+
+afficher_bande_de_couleur{
+    param entrée : void
+    param sortie : void
+
+}
+
+main{
+    param entrée : void
+    param sortie : int
+
+}

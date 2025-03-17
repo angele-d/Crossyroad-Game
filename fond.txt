@@ -1,0 +1,12 @@
+fond{
+    param entrée : SDL_Renderer *renderer,int i, int j ,SDL_Texture *texture
+    param sortie : void
+    Créer un rectangle pour mettre l'image du fond dedans
+}
+
+main{
+    param entrée :int argc, char *argv[]
+    param sortie : int
+    Initialise la fenêtre avec fond qui défile et image de cuisse de poulet qui bouge suivant les touches directionnelles
+}
+
