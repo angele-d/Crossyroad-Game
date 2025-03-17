@@ -1,6 +1,7 @@
 CFLAGS = -std=c99 -Wall -Wextra -pedantic -fsanitize=address
 SDLFLAGS= $(shell sdl2-config --cflags --libs)
 IMA=-lSDL2_image
+NCUR = -lncurses
 CC = gcc
 
 all: structures affichage
@@ -17,10 +18,15 @@ affichage: affichage.c
 run_affichage:
 	./affichage
 
+terminal: terminal.c
+	$(CC) terminal.c $(NCUR) $(CFLAGS) -o terminal
+run_terminal:
+	./terminal
+
 fond: fond.c
 	$(CC) fond.c $(SDLFLAGS) -lSDL2 $(IMA) -o fond
 run_fond:
 	./fond
 
 clean:
-	rm -f structures *.o  affichage fond
+	rm -f structures *.o  affichage fond terminal

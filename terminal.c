@@ -1,5 +1,5 @@
-#include <unistd.h>
-#include <termios.h>
+
+#include <ncurses.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -13,76 +13,103 @@
 #define CLEAR "\033[H\033[J"
 
 int fond(void){
-    srand(time(NULL));
     int nbr = rand()%4;
     return nbr;
 }
 
-void fond_defil(int *liste,const char** couleurs) {
+int fond_defil(int *liste,const char** couleurs,int y) {
     int nbr = fond();
     for (int i = 9; i > 0; i--) { 
         liste[i] = liste[i-1];
     }
     liste[0] = nbr;
-    for (int i = 0; i < 10; i++) { 
+    for (int i = 0; i < 15; i++) { 
         // Afficher une bande de couleur
-        printf("%s         ☺                \n", couleurs[liste[i]]);  // Choisir une couleur à partir du tableau
+        printw("%s                     \n", couleurs[liste[i]]);  // Choisir une couleur à partir du tableau
     }
-    printf("%s", RESET);
+    printw("%s", RESET);
+    return y+1;
+}
+
+void deplacement(int x, int y,const char** couleurs,int *liste){
+    for(int i=0;i<15;i++){
+        if (i==y){
+            for(int u=0;u<x;u++){
+                printw("%s ", couleurs[liste[i]]);
+            }
+            printw("%s☺", couleurs[liste[i]]);
+            for(int u=x+1;u<15;u++){
+                printw("%s ", couleurs[liste[i]]);
+            }
+        }
+        else{
+            printw("%s                     \n", couleurs[liste[i]]);
+        }
+    }
 }
 
 void afficher_bande_de_couleur(void) {
     const char* couleurs[] = {GREEN, WHITE, BLUE, BLACK};
-    printf(CLEAR);
-    int *ligne = malloc(sizeof(int)*20);
+    int x = 11;
+    int y = 14;
+    printw(CLEAR);
+    int *ligne = malloc(sizeof(int)*15);
     // Initialise l'écran
-    for (int i = 0; i < 10; i++) {  // 100 itérations pour défiler
+    int num_couleurs = fond();
+    ligne[14] = num_couleurs;
+    printw("%s          ☺          \n", couleurs[num_couleurs]);
+    for (int i = 0; i < 14; i++) {
         int num_couleurs = fond();
         ligne[i] = num_couleurs;
         // Afficher une bande de couleur
-        printf("%s                         \n", couleurs[num_couleurs]);  // Choisir une couleur à partir du table
+        printw("%s                     \n", couleurs[num_couleurs]);  // Choisir une couleur à partir du table
     }
-    printf("%s", RESET);
-    for (int i = 0; i < 50; i++) {
-        sleep(1);
-        printf(CLEAR);
-        fond_defil(ligne,couleurs);
-        // Attendre un peu avant de passer à la prochaine bande
-    }
-    free(ligne);
-}
-
-int main(void) {
-    afficher_bande_de_couleur();
-    return 0;
-}
-
-/*
-int main(int argc, char *argv[]){
-    tcgetattr(STDIN_FILENO, &term) : Lit les paramètres actuels du terminal.
-    tcsetattr(STDIN_FILENO, TCSANOW, &term) : Applique les paramètres modifiés.
-    char buf = 0;
-    read(STDIN_FILENO, &buf, 1); // Lit un caractère
-    term.c_lflag |= ECHO; // Activer l'écho pour retranscrire ce que je fais (affiche)
-    term.c_lflag &= ~ECHO; // Désactiver l'écho
-    if (touche[0] == '\033' && touche[1] == '[') {
-        // Détecter la direction de la flèche
-        switch (touche[2]) {
-            case 'A':
-                printf("Flèche haut\n");
+    printw("%s", RESET);
+    int ch;
+    int passe = 0;
+    while ((ch = getch()) != 'q') {  // Continuer jusqu'à ce que l'utilisateur appuie sur 'q'
+        if(passe==1){
+            passe = 0;
+            y = fond_defil(ligne,couleurs,y);
+        }
+        else{
+            passe += 1;
+        }
+        switch (ch) {
+            case KEY_UP:
+                // Flèche haut
+                y += 1;
                 break;
-            case 'B':
-                printf("Flèche bas\n");
+            case KEY_DOWN:
+                // Flèche bas
+                y -= 1;
                 break;
-            case 'C':
-                printf("Flèche droite\n");
+            case KEY_LEFT:
+                // Flèche gauche
+                x -= 1;
                 break;
-            case 'D':
-                printf("Flèche gauche\n");
+            case KEY_RIGHT:
+                // Flèche droite
+                x += 1;
                 break;
             default:
-                printf("Autre touche\n");
                 break;
         }
+        deplacement(x, y, couleurs, ligne);
+        refresh();
+    }
+    free(ligne);
+    }
+
+int main(void) {
+    srand(time(NULL));
+    initscr();
+    start_color();
+    // Désactive le traitement normal des caractères(touche "Entrée")
+    raw();
+    // Active les flèches
+    keypad(stdscr, TRUE);
+    afficher_bande_de_couleur();
+    endwin();
+    return 0;
 }
-*/
