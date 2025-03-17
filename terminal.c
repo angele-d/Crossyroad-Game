@@ -8,12 +8,13 @@
 #define GREEN  "\033[42m"
 #define WHITE "\033[47m"
 #define BLUE   "\033[44m"
+#define BLACK "\033[40m"
 #define RESET  "\033[0m"
 #define CLEAR "\033[H\033[J"
 
 int fond(void){
     srand(time(NULL));
-    int nbr = rand()%3;
+    int nbr = rand()%4;
     return nbr;
 }
 
@@ -31,7 +32,7 @@ void fond_defil(int *liste,const char** couleurs) {
 }
 
 void afficher_bande_de_couleur(void) {
-    const char* couleurs[] = {GREEN, WHITE, BLUE};
+    const char* couleurs[] = {GREEN, WHITE, BLUE, BLACK};
     printf(CLEAR);
     int *ligne = malloc(sizeof(int)*20);
     // Initialise l'écran
