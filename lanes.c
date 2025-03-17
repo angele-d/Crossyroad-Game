@@ -125,7 +125,7 @@ Lane* genereRivière(Map* map,int score){
                 pass =true;
             }
             else{
-                bool lily = ((rand()%5 ==5));
+                bool lily = ((rand()%5 ==4));
                 obstacle[i] = lily;
                 
             }
