@@ -125,9 +125,21 @@ Lane* genereRivière(Map* map,int score){
                 pass =true;
             }
             else{
-                obstacle[i] = ((rand()%5));
+                bool lily = ((rand()%5 ==5));
+                obstacle[i] = lily;
                 
             }
         }
     }
+    else{
+        for(int i = 0; i<LANELENGTH;i++){
+                bool lily = ((rand()%5 ==5));
+                obstacle[i] = lily;
+                pass = pass || lily;              
+            }
+        if(!pass){
+            obstacle[rand()%9] = true;
+        }
+    }
+    Lane* gen = createLane('p', true, 0., 0.,coin,obstacle);
 }
