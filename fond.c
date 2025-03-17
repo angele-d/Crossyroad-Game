@@ -9,6 +9,9 @@ void fond(SDL_Renderer *renderer,int i, int j ,SDL_Texture *texture){
     SDL_RenderCopy(renderer, texture, NULL, &rect);
 }
 
+//longueur du saut du poulet
+int bond = 100;
+
 int main(int argc, char *argv[]){
     // Initialise la fenêtre
     SDL_Renderer *renderer = NULL;
@@ -61,23 +64,23 @@ int main(int argc, char *argv[]){
             switch (event.key.keysym.scancode){
             case SDL_SCANCODE_RIGHT:
                 printf("Flèche droite pressée\n");
-                x = x + 10;
-                y = y + 10;
+                x = x + bond;
+                y = y + bond;
                 break;
             case SDL_SCANCODE_LEFT:
                 printf("Flèche gauche pressée\n");
-                x = x - 10;
-                y = y - 10;
+                x = x - bond;
+                y = y - bond;
                 break;
             case SDL_SCANCODE_UP:
                 printf("Flèche haut pressée\n");
-                x = x + 10;
-                y = y - 10;
+                x = x + bond;
+                y = y - bond;
                 break;
             case SDL_SCANCODE_DOWN:
                 printf("Flèche bas pressée\n");
-                x = x - 10;
-                y = y + 10;
+                x = x - bond;
+                y = y + bond;
                 break;
             default:
                 break;
