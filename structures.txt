@@ -1,59 +1,95 @@
 emptyMap{
-    param entrée : Map* map
-    param sortie : bool
-    Prend en argument une map et renvoie si elle est vide ou non.
+    :param entrée: 
+        Map* map
+    :param sortie: 
+        bool
+    :description:
+    Vérifie si une map est vide ou non
 }
 
 emptyLane{
-    param entrée : Lane* lane
-    param sortie : bool
-    Prend en argument une lane et renvoie si elle est vide ou non.
+    :param entrée: 
+        Lane* lane
+    :param sortie: 
+        bool
+    :description:
+    Vérifie si une lane est vide ou non
 }
 
 createCoords{
-    param entrée : void
-    param sortie : Coords*
+    :param entrée: 
+        void
+    :param sortie: 
+        Coords*
+    :description:
     Renvoie un tableau de coords initialisé aux valeurs -1.
 }
 
 removeCoords{
-    param entrée : Coords* c
-    param sortie : void
-    Retire les coordonnées en entrée.
+    :param entrée: 
+        Coords* c
+    :param sortie: 
+        void
+    :description:
+    Libère la mémoire de la structure Coords en entrée
 }
 
 createLane{
-    param entrée : char type, bool direction, float speed, float spacing, bool* coin, bool* obstacle 
-    param sortie : Lane* 
-    Renvoie une nouvelle Lane avec les arguments données.
+    :param entrée: 
+        char type
+        bool direction
+        float speed
+        float spacing
+        bool* coin
+        bool* obstacle 
+    :param sortie: 
+        Lane* 
+    :description:
+    Crée une nouvelle lane avec ses arguments donnés en entrée
 }
 
 removeLane{
-    param entrée : Lane* lane
-    param sortie : void
-    Supprime la lane mise en paramètre.
+    :param entrée: 
+        Lane* lane
+    :param sortie: 
+        void
+    :description:
+    Libère la mémoire de la structure Lane en entrée
 }
 
 createMap{
-    param entrée : void
-    param sortie : Map*
-    Renvoie une nouvelle map initialisé à NULL
+    :param entrée: 
+        void
+    :param sortie: 
+        Map*
+    :description:
+    Crée une map initialisée à NULL sur tous ses attributs
 }
 
 removeMap{
-    param entrée : Map* map
-    param sortie : void
-    Supprime la map donnée en entrée.
+    :param entrée: 
+        Map* map
+    :param sortie: 
+        void
+    :description:
+    Libère la mémoire de la structure Map en entrée
 }
 
 addLaneToMap{
-    param entrée : Map* map, Lane* lane
-    param sortie : Map*
-    Renvoie une nouvelle map correspondant à la map donnée en entrée à laquelle on a ajouté une lane.
+    :param entrée: 
+        Map* map
+        Lane* lane
+    :param sortie: 
+        Map*
+    :description:
+    Renvoie la map donnée en entrée à laquelle on a ajouté une lane.
 }
 
 removeLaneFromMap{
-    param entrée : Map* map
-    param sortie : void
-    Retire la première lane de la map.
+    :param entrée: 
+        Map* map
+    :param sortie: 
+        void
+    :description:
+    Supprime la dernière lane de la map en entrée
 }
