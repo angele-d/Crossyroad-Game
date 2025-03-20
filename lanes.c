@@ -3,6 +3,8 @@
 #include <stdlib.h>
 #include "structures.h"
 #define LANELENGTH 9
+#define VIEWLENGTH 15
+#define IndiceInLane(i) (3<=i && i<=11) //Utile pour spawn coin
 #define FreqSpawnCoin (3*LANELENGTH)
 
 /* Lanes différentes:
@@ -11,14 +13,13 @@
 - route 'r'
     - voiture 1case
     - camion 3cases
-    3 vitesses pour chacun
-    Espacement entre vehicules variables selon lanes
-    Mini 4 cases
+    3 vitesses : VitesseA, VitesseB, VitesseC
+    3 spacings : SpacingA, SpacingB, SpacingC
 - train 't'
     - 3cases ultra rapide
-- riviere 'l'
-    - Lilypad 1case
-    - bout de bois 2+cases
+- riviere lylipad 'l' : 1case
+- riviere bout de bois 'b' : 2+cases
+    2 vitesse: VitesseA, VitesseB
 */
 
 Lane* generePrairie(Map* map,int score){
@@ -67,11 +68,11 @@ Lane* genereTrain(){
     - Aura un timer aléatoire où faire un bruit de train puis
     2s après le faire passer
     */
-    bool* coin = malloc((sizeof(bool))*LANELENGTH);
-    bool* obstacle = malloc(sizeof(bool)*LANELENGTH);
+    bool* coin = malloc((sizeof(bool))*VIEWLENGTH);
+    bool* obstacle = malloc(sizeof(bool)*VIEWLENGTH);
     bool* direction = rand()%2 == 1;
-    for(int i = 0; i < LANELENGTH; i++){
-        coin[i] = (rand()%(FreqSpawnCoin) == 1);
+    for(int i = 0; i < VIEWLENGTH; i++){
+        coin[i] = (rand()%(FreqSpawnCoin) == 1 && IndiceInLane(i));
         obstacle[i] = false; //Pas d'obstacle si passe pas
     }
     Lane* gen = createLane('t',direction,10.,10.,coin,obstacle);
@@ -80,30 +81,32 @@ Lane* genereTrain(){
 
 void passageTrain(Lane* lane){ //temps de passage = 800 millisecondes
     if(lane->direction){
-        for(int i = 0; i < 3; i++){//Init passage du train
-            lane->obstacle[i] = true;
-        }
-        for(int i = 1; i < LANELENGTH-2; i++){//Deplacements successifs
+        for(int i = 0; i < VIEWLENGTH; i++){
             usleep(100*1000); //100 millisecondes
-            lane->obstacle[i-1] = false;
-            lane->obstacle[i+2] = true;
+            if (0<=i && i<=2) {lane->obstacle[i] = true;} //Debut passage train
+            else{
+                lane->obstacle[i-3] = false;
+                lane->obstacle[i] = true;
+            }
         }
-        usleep(100*1000); //100 millisecondes
-        for(int i = LANELENGTH-1; i >= 6; i--){//Supprime le train
+        for(int i = VIEWLENGTH-1-2; i < VIEWLENGTH; i++) //Fin passage train
+        {
+            usleep(100*1000); //100 millisecondes
             lane->obstacle[i] = false;
         }
     }
     else{
-        for(int i = LANELENGTH-1; i >= 6; i--){//Init passage du train
-            lane->obstacle[i] = true;
-        }
-        for(int i = LANELENGTH-2; i >= 2; i--){//Deplacements successifs
+        for(int i = VIEWLENGTH-1; i >= 0; i--){
             usleep(100*1000); //100 millisecondes
-            lane->obstacle[i+1] = false;
-            lane->obstacle[i-2] = true;
+            if (12<=i && i<=14) {lane->obstacle[i] = true;} //Debut passage train
+            else{
+                lane->obstacle[i+3] = false;
+                lane->obstacle[i] = true;
+            }
         }
-        usleep(100*1000); //100 millisecondes
-        for(int i = 0; i < 3; i++){//Supprime le train
+        for(int i = 2; i >= 0; i--) //Fin passage train
+        {
+            usleep(100*1000); //100 millisecondes
             lane->obstacle[i] = false;
         }
     }
