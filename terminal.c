@@ -5,66 +5,131 @@
 #include <unistd.h>
 
 // Génère un nombre aléatoire de 0 à 3
-int fond(void){
-    int nbr = rand()%4;
-    return nbr;
+Lane *genereLane(void){
+    int nbr = rand()%5;
+    Lane* lane;
+    bool* coin = malloc((sizeof(bool))*LANELENG);
+    bool* obstacle = malloc(sizeof(bool)*LANELENG);
+    for(int i=0;i<21;i++){
+        coin[i]=false;
+        obstacle[i]=false;
+    }
+    if(nbr==0){
+        lane = createLane('p', true, 0, 0, coin, obstacle);
+    }
+    else if(nbr==1){
+        lane = createLane('l', true, 0, 0, coin, obstacle);
+    }
+    else if(nbr==2){
+        lane = createLane('t', true, 0, 0, coin, obstacle);
+    }
+    else if(nbr==3){
+        lane = createLane('r', true, 0, 0, coin, obstacle);
+    }
+    else {
+        lane = createLane('b', true, 0, 0, coin, obstacle);
+    }
+    return lane;
+}
+
+void obstacle(Lane *lane){
+    switch (lane -> type) {
+        case 'p': // Prairie
+            break;
+        case 'l': // Lilypad
+            break;
+        case 't': // Train
+            break;
+        case 'r': // Voiture
+            break;
+        case 'b': // Rondins
+            break;
+    }
+}
+
+int couleur(Lane *lane){
+    switch (lane -> type) {
+        case 'p': // Prairie
+            return 1;
+        case 'l': // Lilypad
+            return 2;
+        case 't': // Train
+            return 3;
+        case 'r': // Voiture
+            return 4;
+        case 'b': // Rondins
+            return 5;
+    }
 }
 
 // Applique les entrées des flèches sur l'affichage
-void deplacement(int x, int y,int *liste){
+void deplacement(int x, int y,Map *map){
     for(int i=0;i<15;i++){
         // Si le poulet est sur cette ligne
         if (i==y){
             for(int u = 0; u < 21; u++){
                 // Active la couleur liste[i]+1
-                attron(COLOR_PAIR(liste[i] + 1));
+                attron(COLOR_PAIR(couleur(map -> lane)));
                 if(u == x){
                     mvprintw(i, u, "x");
                 } else {
                     mvprintw(i, u, " ");
                 }
-                attroff(COLOR_PAIR(liste[i] + 1));
+                attroff(COLOR_PAIR(couleur(map -> lane)));
             }
         }
         else{
-            attron(COLOR_PAIR(liste[i]+1));
+            attron(COLOR_PAIR(couleur(map -> lane)));
             mvprintw(i, 0, "                     ");
-            attroff(COLOR_PAIR(liste[i]+1));
+            attroff(COLOR_PAIR(couleur(map -> lane)));
         }
+        map = map -> next;
     }
 }
 
 // Fait défiler le fond de couleur toutes les 2 commandes tapées
-int fond_defil(int *liste,int y, int x) {
-    int nbr = fond();
-    // Met à jour la liste pour faire défiler le fond
-    for (int i = 14; i > 0; i--) { 
-        liste[i] = liste[i-1];
-    }
-    liste[0] = nbr;
+int fond_defil(Map *map,int y, int x) {
+    Lane *lane = genereLane();
+    map = addLaneToMap(map, lane);
+    removeLaneFromMap(map);
     // Fait défiler avec la nouvelle liste
-    deplacement(x,y+1, liste);
+    deplacement(x,y+1, map);
     return y+1;
+}
+
+
+Map *debut(void){
+    Map *map = createMap();
+    bool* coin = malloc((sizeof(bool))*LANELENG);
+    bool* obstacle = malloc(sizeof(bool)*LANELENG);
+    for(int i=0;i<21;i++){
+        coin[i]=false;
+        obstacle[i]=false;
+    }
+    Lane *deb = createLane('p', true, 0, 0, coin, obstacle);
+    for(int i=0;i<15;i++){
+        map = addLaneToMap(map, deb);
+    }
+    return map;
 }
 
 // Fonction principale prenant en compte les commandes entrées
 void afficher_bande_de_couleur(void) {
+    Map* map = debut();
     int x = 10;
     int y = 7;
     // Nettoie l'écran
     clear();
-    int *ligne = malloc(sizeof(int)*15);
+
     for (int i = 0; i < 15; i++) {
-        int num_couleurs = fond();
-        ligne[i] = num_couleurs;
-        attron(COLOR_PAIR(num_couleurs+1));
+        attron(COLOR_PAIR(couleur(map -> lane)));
         if(i == 7){
             mvprintw(i, 0, "          x          ");
         }
         else{
             mvprintw(i, 0, "                     ");
         }
-        attroff(COLOR_PAIR(num_couleurs+1));
+        attroff(COLOR_PAIR(couleur(map -> lane)));
     }
     refresh();
     int ch;
@@ -77,7 +142,7 @@ void afficher_bande_de_couleur(void) {
         // Fait défiler une fois sur deux
         if(passe==1){
             passe = 0;
-            y = fond_defil(ligne,y,x);
+            y = fond_defil(map,y,x);
         }
         else{
             passe += 1;
@@ -99,13 +164,13 @@ void afficher_bande_de_couleur(void) {
             default:
                 break;
         }
-        deplacement(x, y, ligne);
+        deplacement(x, y, map);
         refresh();
     }
     if(x < 0 || x > 20 || y < 0 || y > 14){
         mvprintw(10, 10, "Tu es sorti de l'écran, tu as perdu !");
     }
-    free(ligne);
+    removeMap(map);
     }
 
 int main(void) {
@@ -115,10 +180,11 @@ int main(void) {
     // Active les couleurs
     start_color();
     // Définition des couleurs
-    init_pair(1, COLOR_WHITE, COLOR_GREEN);
-    init_pair(2, COLOR_WHITE, COLOR_BLUE);
-    init_pair(3, COLOR_BLACK, COLOR_WHITE);
-    init_pair(4, COLOR_WHITE, COLOR_BLACK);
+    init_pair(1, COLOR_WHITE, COLOR_GREEN);// Prairie
+    init_pair(2, COLOR_GREEN, COLOR_BLUE);// Lilypad
+    init_pair(3, COLOR_BLACK, COLOR_WHITE);// Train
+    init_pair(4, COLOR_WHITE, COLOR_BLACK);// Voiture
+    init_pair(5, COLOR_WHITE, COLOR_BLUE);// Rondins
 
     // Désactive le traitement normal des entrées clavier
     raw();
