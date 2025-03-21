@@ -160,6 +160,5 @@ Lane* genereRoute(Map* map, int score){ //PAS FINI
     int speed = rand()%3+1;
     int spacing = rand()%3+1;
 
-
 }
 
