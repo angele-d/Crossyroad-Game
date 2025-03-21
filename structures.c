@@ -24,12 +24,13 @@ void removeCoords(Coords* c){
     free(c->tab);
 }
 
-Lane* createLane(char type, bool direction, float speed, float spacing, bool* coin, bool* obstacle){
+Lane* createLane(char type, bool direction, int speed, int spacing,int length, bool* coin, bool* obstacle){
     Lane* newlane = malloc(sizeof(Lane));
     newlane->type = type;
     newlane->direction = direction;
     newlane->speed = speed;
     newlane->spacing = spacing;
+    newlane->lenght= length;
     newlane->c = createCoords(); //createCoords est fait directement dans la fonction pas besoin de passer les coordonnées en paramètre.
     newlane->coin = coin;
     newlane->obstacle = obstacle;

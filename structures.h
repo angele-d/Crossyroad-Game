@@ -9,8 +9,9 @@ float* tab; //Coord de l'avant de chaque vehicule
 typedef struct lane{
 char type; //p = prairie, t = train, l = riviere, v = voiture, c= camion, m= monoplace
 bool direction; //true = gauche->droite ; false = droite->gauche //Pas direction = true
-float speed; //Vitesse obstacle
-float spacing; //Temps entre chaque obstacle
+int speed; //Vitesse obstacle
+int spacing; //Espace entre chaque obstacle
+int lenght; //longueur de l'obstacle
 Coords* c;
 bool* coin;
 bool* obstacle;
@@ -25,7 +26,7 @@ bool emptyMap(Map* map);
 bool emptyLane(Lane* lane);
 Coords* createCoords();
 void removeCoords(Coords* c);
-Lane* createLane(char type, bool direction, float speed, float spacing, bool* coin, bool* obstacle);
+Lane* createLane(char type, bool direction, int speed, int spacing,int lenght, bool* coin, bool* obstacle);
 void removeLane(Lane* lane);
 Map* createMap();
 void removeMap(Map* map);
