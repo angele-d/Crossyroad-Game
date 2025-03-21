@@ -3,7 +3,7 @@ FL = -fsanitize=address
 SDLFLAGS= $(shell sdl2-config --cflags --libs)
 IMA=-lSDL2_image
 NCUR = -lncurses
-CC = gcc
+CC = clang
 
 all: 
 
@@ -11,10 +11,10 @@ structures: structures.o
 	$(CC) -o  structures $(FL) structures.o
 structures.o: structures.c structures.h
 	$(CC) -c $(CFLAGS) structures.c structures.h
-test_structures.o: test_structures.c
-	$(CC) -c $(CFLAGS) test_structures.c
 test_structures: structures.o test_structures.o
 	$(CC) -o test_structures $(FL) structures.o test_structures.o
+test_structures.o: test_structures.c
+	$(CC) -c $(CFLAGS) test_structures.c
 
 
 
