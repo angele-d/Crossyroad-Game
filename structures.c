@@ -30,7 +30,7 @@ Lane* createLane(char type, bool direction, int speed, int spacing,int length, b
     newlane->direction = direction;
     newlane->speed = speed;
     newlane->spacing = spacing;
-    newlane->lenght= length;
+    newlane->lenObstacle= length;
     newlane->c = createCoords(); //createCoords est fait directement dans la fonction pas besoin de passer les coordonnées en paramètre.
     newlane->coin = coin;
     newlane->obstacle = obstacle;
@@ -86,7 +86,7 @@ void removeLaneFromMap(Map* map){
     }
     else {fprintf(stderr,"removeLaneFromMap: la map est vide\n");}
 }
-/*
+
 int main(){
     Coords* c = createCoords();
     removeCoords(c);
@@ -100,4 +100,3 @@ int main(){
     removeMap(map);
     return 0;
 }
-    */

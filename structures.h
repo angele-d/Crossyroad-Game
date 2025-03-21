@@ -11,7 +11,7 @@ char type; //p = prairie, t = train, l = riviere, v = voiture, c= camion, m= mon
 bool direction; //true = gauche->droite ; false = droite->gauche //Pas direction = true
 int speed; //Vitesse obstacle
 int spacing; //Espace entre chaque obstacle
-int lenght; //longueur de l'obstacle
+int lenObstacle; //longueur de l'obstacle
 Coords* c;
 bool* coin;
 bool* obstacle;
