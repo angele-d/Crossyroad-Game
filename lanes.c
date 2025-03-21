@@ -36,7 +36,7 @@ Lane* generePrairie(Map* map,int score){
         }
         else{
             bool pass = false;
-            for(int i; i<LANELENGTH;i++){
+            for(int i = 0; i<LANELENGTH;i++){
                 obstacle[i] = (rand()%(LANELENGTH - (score/300))) == 1;
                 coin[i] = ((rand()%(FreqSpawnCoin) == 1) && !obstacle[i]);
                 pass = pass || (!obstacle[i] && !((Prev->obstacle)[i]));
@@ -51,7 +51,7 @@ Lane* generePrairie(Map* map,int score){
     }
     else{
         bool pass = false;
-        for(int i; i<LANELENGTH;i++){
+        for(int i = 0; i<LANELENGTH;i++){
             obstacle[i] = (rand()%(LANELENGTH - (score/300))) == 1;
             coin[i] = ((rand()%(FreqSpawnCoin) == 1) && !obstacle[i]);
             pass = pass || (!obstacle[i]);
@@ -61,7 +61,7 @@ Lane* generePrairie(Map* map,int score){
     return gen;       
 }
 
-Lane* genereTrain(){
+Lane* genereTrain(void){
     /*
     - Autant qu'on veut a la suite
     - On s'en fou de ce qu'il y a avant
@@ -70,7 +70,7 @@ Lane* genereTrain(){
     */
     bool* coin = malloc((sizeof(bool))*VIEWLENGTH);
     bool* obstacle = malloc(sizeof(bool)*VIEWLENGTH);
-    bool* direction = rand()%2 == 1;
+    bool direction = (rand()%2 == 1);
     for(int i = 0; i < VIEWLENGTH; i++){
         coin[i] = (rand()%(FreqSpawnCoin) == 1 && IndiceInLane(i));
         obstacle[i] = false; //Pas d'obstacle si passe pas
@@ -82,7 +82,7 @@ Lane* genereTrain(){
 void passageTrain(Lane* lane){ //temps de passage = 800 millisecondes
     if(lane->direction){
         for(int i = 0; i < VIEWLENGTH; i++){
-            usleep(100*1000); //100 millisecondes
+            //usleep(100*1000); //100 millisecondes
             if (0<=i && i<=2) {lane->obstacle[i] = true;} //Debut passage train
             else{
                 lane->obstacle[i-3] = false;
@@ -91,13 +91,13 @@ void passageTrain(Lane* lane){ //temps de passage = 800 millisecondes
         }
         for(int i = VIEWLENGTH-1-2; i < VIEWLENGTH; i++) //Fin passage train
         {
-            usleep(100*1000); //100 millisecondes
+            //usleep(100*1000); //100 millisecondes
             lane->obstacle[i] = false;
         }
     }
     else{
         for(int i = VIEWLENGTH-1; i >= 0; i--){
-            usleep(100*1000); //100 millisecondes
+            //usleep(100*1000); //100 millisecondes
             if (12<=i && i<=14) {lane->obstacle[i] = true;} //Debut passage train
             else{
                 lane->obstacle[i+3] = false;
@@ -106,7 +106,7 @@ void passageTrain(Lane* lane){ //temps de passage = 800 millisecondes
         }
         for(int i = 2; i >= 0; i--) //Fin passage train
         {
-            usleep(100*1000); //100 millisecondes
+            //usleep(100*1000); //100 millisecondes
             lane->obstacle[i] = false;
         }
     }
