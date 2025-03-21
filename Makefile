@@ -5,31 +5,46 @@ IMA=-lSDL2_image
 NCUR = -lncurses
 CC = gcc
 
-all: structures affichage
+all: 
 
 structures: structures.o
 	$(CC) -o  structures $(FL) structures.o
+structures.o: structures.c structures.h
+	$(CC) -c $(CFLAGS) structures.c structures.h
+test_structures.o: test_structures.c
+	$(CC) -c $(CFLAGS) test_structures.c
+test_structures: structures.o test_structures.o
+	$(CC) -o test_structures $(FL) structures.o test_structures.o
+
 
 
 affichage: affichage.c
 	$(CC) affichage.c $(SDLFLAGS) $(IMA) $(FL) -o affichage
-run_affichage:
-	./affichage
+
 
 terminal: terminal.c lanes.o structures.o
 	$(CC) terminal.c $(NCUR) $(CFLAGS) -o terminal lanes.o structures.o
+
+
 fond: fond.c
 	$(CC) fond.c $(SDLFLAGS) -lSDL2 $(IMA) $(FL) -o fond
-run_fond:
-	./fond
+
+
 lanes.o: lanes.c structures.h
 	$(CC) -c $(CFLAGS) lanes.c
-structures.o: structures.c structures.h
-	$(CC) -c $(CFLAGS) structures.c structures.h
+
+
 run_struct:
 	./structures
+run_affichage:
+	./affichage
 run_terminal:
 	./terminal
+run_fond:
+	./fond
+
+run_test_structures: test_structures
+	./test_structures
 
 clean:
-	rm -f structures affichage fond terminal  *.o *.h.gch
+	rm -f structures affichage fond terminal test_structures *.o *.h.gch

@@ -115,7 +115,7 @@ void passageTrain(Lane* lane){ //temps de passage = 800 millisecondes
 
 //LA FONCTION QUI SUIT EST SENSE ETRE CALL SEULEMENT SI IL N'Y A PAS DEJA EU DEUX RIVIERES
 //D'AFFILE
-Lane* genereRivière(Map* map,int score){
+Lane* genereRivièreLylipad(Map* map,int score){
     Lane* Prev = map->lane;
     bool* coin = malloc(sizeof(bool)*LANELENGTH);
     bool* obstacle = malloc(sizeof(bool)*LANELENGTH);
@@ -146,16 +146,10 @@ Lane* genereRivière(Map* map,int score){
     }
     Lane* gen = createLane('p', true, 0., 0.,1,coin,obstacle);
 }
-/*
+
 Lane* genereRoute(Map* map, int score){
     Lane* Prev = map->lane;
-    bool* coin = malloc(sizeof(bool)*LANELENGTH);
-    char* type = ['v,c,m'];
-    char type_choisi = type[rand()%2] 
-    if(Prev->type == 'v' || Prev->type == 'c' || Prev->type == 'm'){ //Disjonction de cas sur la route.
-
-
-    }
+    
 
 }
-    */
+

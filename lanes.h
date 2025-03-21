@@ -5,6 +5,6 @@
 Lane* generePrairie(Map* map,int score);
 Lane* genereTrain();
 void passageTrain(Lane* lane);
-Lane* genereRivière(Map* map,int score);
+Lane* genereRivièreLylipad(Map* map,int score);
 
 #endif
