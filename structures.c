@@ -22,6 +22,7 @@ Coords* createCoords(void){
 
 void removeCoords(Coords* c){
     free(c->tab);
+    free(c);
 }
 
 Lane* createLane(char type, bool direction, int speed, int spacing,int length, bool* coin, bool* obstacle){
