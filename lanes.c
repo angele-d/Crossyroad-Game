@@ -147,9 +147,19 @@ Lane* genereRivièreLylipad(Map* map,int score){
     Lane* gen = createLane('p', true, 0., 0.,1,coin,obstacle);
 }
 
-Lane* genereRoute(Map* map, int score){
-    Lane* Prev = map->lane;
-    
+Lane* genereRoute(Map* map, int score){ //PAS FINI
+    /*
+    - voiture 1case
+    - camion 3cases
+    3 vitesses : VitesseA, VitesseB, VitesseC
+    3 spacings : SpacingA, SpacingB, SpacingC
+    */
+    Lane* previous = map->lane;
+    bool direction = rand()%2;
+    int lenObstacle = rand()%3+1;
+    int speed = rand()%3+1;
+    int spacing = rand()%3+1;
+
 
 }
 
