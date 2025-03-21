@@ -8,9 +8,10 @@
 /* Lanes différentes:
 - prairie 'p'
     - arbre
-- route 'r'
-    - voiture 1case
-    - camion 3cases
+- route 
+    - voiture 2case 'v'
+    - camion 3cases 'c'
+    - monoplace 1case 'm'
     3 vitesses pour chacun
     Espacement entre vehicules variables selon lanes
     Mini 4 cases
@@ -142,4 +143,16 @@ Lane* genereRivière(Map* map,int score){
         }
     }
     Lane* gen = createLane('p', true, 0., 0.,coin,obstacle);
+}
+
+Lane* genereRoute(Map* map, int score){
+    Lane* Prev = map->lane;
+    bool* coin = malloc(sizeof(bool)*LANELENGTH);
+    char* type = ['v,c,m'];
+    char type_choisi = type[rand()%2] 
+    if(Prev->type == 'v' || Prev->type == 'c' || Prev->type == 'm'){ //Disjonction de cas sur la route.
+
+
+    }
+
 }
