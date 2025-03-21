@@ -18,19 +18,19 @@ Lane *genereLane(void){
         obstacle[i]=false;
     }
     if(nbr==0){
-        lane = createLane('p', true, 0, 0, coin, obstacle);
+        lane = createLane('p', true, 0, 0, 0, coin, obstacle);
     }
     else if(nbr==1){
-        lane = createLane('l', true, 0, 0, coin, obstacle);
+        lane = createLane('l', true, 0, 0, 0, coin, obstacle);
     }
     else if(nbr==2){
-        lane = createLane('t', true, 0, 0, coin, obstacle);
+        lane = createLane('t', true, 0, 0, 0, coin, obstacle);
     }
     else if(nbr==3){
-        lane = createLane('r', true, 0, 0, coin, obstacle);
+        lane = createLane('r', true, 0, 0, 0, coin, obstacle);
     }
     else {
-        lane = createLane('b', true, 0, 0, coin, obstacle);
+        lane = createLane('b', true, 0, 0, 0, coin, obstacle);
     }
     return lane;
 }
@@ -111,7 +111,7 @@ Map *debut(void){
         coin[i]=false;
         obstacle[i]=false;
     }
-    Lane *deb = createLane('p', true, 0, 0, coin, obstacle);
+    Lane *deb = createLane('p', true, 0, 0, 0, coin, obstacle);
     for(int i=0;i<15;i++){
         map = addLaneToMap(map, deb);
     }
