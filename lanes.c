@@ -57,7 +57,7 @@ Lane* generePrairie(Map* map,int score){
             pass = pass || (!obstacle[i]);
         }        
     }
-    Lane* gen = createLane('p', true, 0., 0.,coin,obstacle);
+    Lane* gen = createLane('p', true, 0., 0.,1,coin,obstacle);
     return gen;       
 }
 
@@ -75,7 +75,7 @@ Lane* genereTrain(){
         coin[i] = (rand()%(FreqSpawnCoin) == 1 && IndiceInLane(i));
         obstacle[i] = false; //Pas d'obstacle si passe pas
     }
-    Lane* gen = createLane('t',direction,10.,10.,coin,obstacle);
+    Lane* gen = createLane('t',direction,10.,10.,3,coin,obstacle);
     return gen;
 }
 
@@ -144,7 +144,7 @@ Lane* genereRivière(Map* map,int score){
             obstacle[rand()%9] = true;
         }
     }
-    Lane* gen = createLane('p', true, 0., 0.,coin,obstacle);
+    Lane* gen = createLane('p', true, 0., 0.,1,coin,obstacle);
 }
 /*
 Lane* genereRoute(Map* map, int score){
