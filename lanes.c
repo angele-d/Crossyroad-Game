@@ -151,9 +151,8 @@ Lane* genereRoute(Map* map, int score){
     Lane* Prev = map->lane;
     bool* coin = malloc(sizeof(bool)*LANELENGTH);
     char* type = ['v,c,m'];
-    char type_choisi = type[rand()%2] 
+    char type_choisi = type[rand()%2];
     if(Prev->type == 'v' || Prev->type == 'c' || Prev->type == 'm'){ //Disjonction de cas sur la route.
-
 
     }
 

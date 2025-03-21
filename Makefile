@@ -29,4 +29,4 @@ run_fond:
 	./fond
 
 clean:
-	rm -f structures *.o  affichage fond terminal
+	rm -f structures affichage fond terminal  *.o *.h.gch

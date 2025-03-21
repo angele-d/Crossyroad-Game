@@ -1,0 +1,19 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdbool.h>
+#include "structures.h"
+
+
+int main(){
+    Coords* c = createCoords();
+    removeCoords(c);
+    bool* tab1 = malloc(sizeof(bool)*2); tab1[0]=false; tab1[1]=false;
+    bool* tab2 = malloc(sizeof(bool)*2); tab2[0]=false; tab2[1]=false;
+    Lane* lane = createLane('V',false,0.5,0.5,0,tab1,tab2);
+    removeLane(lane);
+    Map* map = createMap();
+    printf("%d \n",emptyMap(map));
+    printf("%d \n",emptyLane(map->lane));
+    removeMap(map);
+    return 0;
+}
