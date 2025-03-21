@@ -55,9 +55,9 @@ void removeMap(Map* map){
     while(!emptyMap(map))
     {
         Map* temp = NULL;
+        removeLane(map->lane);
         temp = map;
         map = map->next;
-        removeLane(temp->lane);
         free(temp);
     }
     free(map);

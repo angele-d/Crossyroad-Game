@@ -4,12 +4,12 @@
 #include "structures.h"
 
 
-int main(){
+int main(void){
     Coords* c = createCoords();
     removeCoords(c);
     bool* tab1 = malloc(sizeof(bool)*2); tab1[0]=false; tab1[1]=false;
     bool* tab2 = malloc(sizeof(bool)*2); tab2[0]=false; tab2[1]=false;
-    Lane* lane = createLane('V',false,0.5,0.5,0,tab1,tab2);
+    Lane* lane = createLane('p',false,0,0,0,tab1,tab2);
     removeLane(lane);
     Map* map = createMap();
     printf("%d \n",emptyMap(map));
