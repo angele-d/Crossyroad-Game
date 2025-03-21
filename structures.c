@@ -53,14 +53,14 @@ Map* createMap(void){
 }
 
 void removeMap(Map* map){
-    while(!emptyMap(map))
+    while(map->next != NULL)
     {
-        Map* temp = NULL;
+        Map* temp = map;
         removeLane(map->lane);
-        temp = map;
         map = map->next;
         free(temp);
     }
+    removeLane(map->lane);
     free(map);
 }
 
@@ -70,20 +70,33 @@ Donc Ajouter lane = mettre en tete
 Retirer lane = parcours jusqu'au bout et supprimer derniere lane
 */
 Map* addLaneToMap(Map* map, Lane* lane){
-    Map* newMap = createMap();
-    newMap->lane = lane;
-    newMap->next = map;
-    return newMap;
+    if(emptyMap(map) || map == NULL){
+        map->lane = lane;
+        return map;
+    }
+    else{
+        Map* newMap = createMap();
+        newMap->lane = lane;
+        newMap->next = map;
+        return newMap;
+    }
 }
 
 void removeLaneFromMap(Map* map){
-    if(!emptyMap(map)){
+    if(emptyMap(map)){
+        fprintf(stderr, "removeLaneFromMap: Map vide\n");
+        return;
+    }
+    if(map->next == NULL){ //1 lane
+        removeMap(map);
+        map = createMap();
+    }
+    else{ // +2 lanes
         while((map->next)->next != NULL){
             map = map->next;
         }
-        Map* lastMap = (map->next);
-        map->next = NULL;
-        removeMap(lastMap);
+        Map* lastMap = map->next;
+        map->next = NULL;    
+        free(lastMap);  
     }
-    else {fprintf(stderr,"removeLaneFromMap: la map est vide\n");}
 }
