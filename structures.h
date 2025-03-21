@@ -24,11 +24,11 @@ struct map* next;
 
 bool emptyMap(Map* map);
 bool emptyLane(Lane* lane);
-Coords* createCoords();
+Coords* createCoords(void);
 void removeCoords(Coords* c);
 Lane* createLane(char type, bool direction, int speed, int spacing,int length, bool* coin, bool* obstacle);
 void removeLane(Lane* lane);
-Map* createMap();
+Map* createMap(void);
 void removeMap(Map* map);
 Map* addLaneToMap(Map* map, Lane* lane);
 void removeLaneFromMap(Map* map);
