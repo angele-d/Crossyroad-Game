@@ -11,7 +11,7 @@ bool emptyLane(Lane* lane){
     return (lane == NULL);
 }
 
-Coords* createCoords(){
+Coords* createCoords(void){
     Coords* c = malloc(sizeof(Coords));
     c->tab = malloc(sizeof(float)*10);
     for(int i = 0; i < 10; i++){
@@ -44,7 +44,7 @@ void removeLane(Lane* lane){
     free(lane);
 }
 
-Map* createMap(){
+Map* createMap(void){
     Map* map = malloc(sizeof(Map));
     map->lane = NULL;
     map->next = NULL;
@@ -55,9 +55,9 @@ void removeMap(Map* map){
     while(!emptyMap(map))
     {
         Map* temp = NULL;
+        removeLane(map->lane);
         temp = map;
         map = map->next;
-        removeLane(temp->lane);
         free(temp);
     }
     free(map);
@@ -86,4 +86,3 @@ void removeLaneFromMap(Map* map){
     }
     else {fprintf(stderr,"removeLaneFromMap: la map est vide\n");}
 }
-

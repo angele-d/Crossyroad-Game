@@ -35,13 +35,17 @@ Lane *genereLane(void){
     return lane;
 }
 
-void obstacle(Lane *lane){
+void obstacle(Map*map, int score){
+    Lane *lane = genereLane();
     switch (lane -> type) {
         case 'p': // Prairie
+            lane = generePrairie(map,score);
             break;
         case 'l': // Lilypad
+            lane = genereRivière(map,score);
             break;
         case 't': // Train
+            lane = genereTrain();
             break;
         case 'r': // Voiture
             break;
@@ -120,6 +124,7 @@ Map *debut(void){
 
 // Fonction principale prenant en compte les commandes entrées
 void afficher_bande_de_couleur(void) {
+    int score = 0;
     Map* map = debut();
     int x = 10;
     int y = 7;
@@ -200,3 +205,16 @@ int main(void) {
     endwin();
     return 0;
 }
+
+
+/*bande_de_couleur /home/elisagirres/Documents/Crossy road/ppii-s6-grp-1/terminal.c:155
+         #5 0x5a484add70a4 in main /home/elisagirres/Documents/Crossy road/ppii-s6-grp-1/terminal.c:203
+                           #6 0x7afffa82a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+                                    #7 0x7afffa82a28a in __libc_start_main_impl ../csu/libc-start.c:360
+                           #8 0x5a484add63e4 in _start (/home/elisagirres/Documents/Crossy road/ppii-s6-grp-1/terminal+0x23e4) (BuildId: eed69341c49cf7ee8635c697f4765697e5db0d0d)
+
+                  AddressSanitizer can not provide additional info.
+                                                                   SUMMARY: AddressSanitizer: SEGV /home/elisagirres/Documents/Crossy road/ppii-s6-grp-1/structures.c:7 in emptyMap
+                   ==6700==ABORTING
+                                   make: *** [Makefile:32 : run_terminal] Erreur 1
+*/
