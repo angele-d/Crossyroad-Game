@@ -3,6 +3,9 @@
 #include <stdlib.h>
 #include <time.h>
 #include <unistd.h>
+#include "lanes.h"
+
+#define LANELENG 21
 
 // Génère un nombre aléatoire de 0 à 3
 Lane *genereLane(void){
@@ -59,6 +62,8 @@ int couleur(Lane *lane){
             return 4;
         case 'b': // Rondins
             return 5;
+        default:
+            return 1;
     }
 }
 
