@@ -85,7 +85,7 @@ void removeLaneFromMap(Map* map){
     }
     else {fprintf(stderr,"removeLaneFromMap: la map est vide\n");}
 }
-
+/*
 int main(){
     Coords* c = createCoords();
     removeCoords(c);
