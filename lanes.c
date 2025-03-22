@@ -8,6 +8,12 @@
 #define VIEWLENGTH 15
 #define IndiceInLane(i) (3<=i && i<=11) //Utile pour spawn coin
 #define FreqSpawnCoin (3*LANELENGTH)
+#define VitesseA 1
+#define VitesseB 2
+#define VitesseC 3
+#define SpacingA 1
+#define SpacingB 2
+#define SpacingC 3
 
 /* Lanes différentes:
 - prairie 'p'
@@ -149,7 +155,55 @@ Lane* genereRivièreLylipad(Map* map,int score){
     return gen;
 }
 
-Lane* genereRoute(Map* map, int score){ //PAS FINI
+// ! Ne prend pas en compte le score
+int speedProba(char laneType, int score){
+    switch(laneType){
+        case 'r': //route
+            int random = rand()%100+1;
+            // Entre 1 et 20 -> VitesseA = 20%
+            // Entre 21 et 70 -> VitesseB = 50%
+            // Entre 71 et 100 -> VitesseC = 30%
+            if(1 <= random && random <= 20){return VitesseA;} 
+            if(21 <= random && random <= 70){return VitesseB;}
+            else{return VitesseC;}
+        case 'b': //rondins
+            int random = rand()%100+1;
+            // Entre 1 et 20 -> VitesseA = 20%
+            // Entre 21 et 70 -> VitesseB = 50%
+            // Entre 71 et 100 -> VitesseC = 30%
+            if(1 <= random && random <= 20){return VitesseA;} 
+            if(21 <= random && random <= 70){return VitesseB;}
+            else{return VitesseC;}
+        default: //aucun des types precedents -> pas de vitesse a attribuer
+            return 0;
+    }
+}
+
+int spacingProba(char laneType, int score){
+    switch(laneType){
+        case 'r': //route
+            int random = rand()%100+1;
+            // Entre 1 et 20 -> VitesseA = 20%
+            // Entre 21 et 70 -> VitesseB = 50%
+            // Entre 71 et 100 -> VitesseC = 30%
+            if(1 <= random && random <= 20){return SpacingA;} 
+            if(21 <= random && random <= 70){return SpacingB;}
+            else{return SpacingC;}
+        case 'b': //rondins
+            int random = rand()%100+1;
+            // Entre 1 et 20 -> VitesseA = 20%
+            // Entre 21 et 70 -> VitesseB = 50%
+            // Entre 71 et 100 -> VitesseC = 30%
+            if(1 <= random && random <= 20){return SpacingA;} 
+            if(21 <= random && random <= 70){return SpacingB;}
+            else{return SpacingC;}
+        default: //aucun des types precedents -> pas de vitesse a attribuer
+            return 0;
+    }
+}
+
+// ! Ne prend pas en compte le score 
+Lane* genereRoute(Map* map, int score){
     /*
     - voiture 1case
     - camion 3cases
@@ -157,11 +211,27 @@ Lane* genereRoute(Map* map, int score){ //PAS FINI
     3 spacings : SpacingA, SpacingB, SpacingC
     */
     Lane* previous = map->lane;
+    Lane* bprevious = (map->next)->lane;
     bool direction = rand()%2;
     int lenObstacle = rand()%3+1;
-    int speed = rand()%3+1;
-    int spacing = rand()%3+1;
+    int speed = speedProba('r',score);
+    int spacing = spacingProba('r',score);
+    //On veut pas 3 lanes de meme param d'affile -> chgt de speed
+    if((previous->type == 'r')&&(bprevious->type == 'r')){
+        if(previous->direction == bprevious->direction && bprevious->direction == direction){
+            if(previous->speed == bprevious->speed && bprevious->speed == speed){
+                while(previous->speed == speed){
+                    speed = speedProba('r',score);
+                }
+            }
+        }
+    }
+    bool* coin = malloc((sizeof(bool))*VIEWLENGTH);
+    for(int i = 0; i < VIEWLENGTH; i++){
+        coin[i] = (rand()%(FreqSpawnCoin) == 1 && IndiceInLane(i));
+    }
 
+    return createLane('r',direction,speed,spacing,lenObstacle,coin,NULL);
 }
 
 
@@ -172,19 +242,19 @@ Lane* genereRondins(Map* map, int score){
     Lane* bbprevious = ((map->next)->next)->lane;
     bool direction = rand()%2;
     int lenObstacle = rand()%3+1;
-    int speed = rand()%3+1;
-    int spacing = rand()%3+1;
+    int speed = speedProba('b',score);
+    int spacing = spacingProba('b',score);
     if((previous->type)=='b'){
         while(((previous->direction)==direction)&&((previous->speed)==speed)){
             if(rand()%2 == 0){
-                speed = rand()%3+1;
+                speed = speedProba('b',score);
             }
             else{
                 direction = rand()%2;
             }
         }
         if((bprevious->type == 'b') && (bbprevious->type = 'b')&& (previous->direction==direction)&&
-        (bprevious->direction =direction)&&(bprevious->direction =direction)){
+        (bprevious->direction =direction)&&(bbprevious->direction =direction)){
             direction = !direction;    
         }
     }
