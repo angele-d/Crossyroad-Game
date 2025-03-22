@@ -92,7 +92,9 @@ void deplacement(int x, int y,Map *map){
             mvprintw(i, 0, "                     ");
             attroff(COLOR_PAIR(couleur(map -> lane)));
         }
-        map = map -> next;
+        if(i<14){
+            map = map -> next;
+        }
     }
 }
 

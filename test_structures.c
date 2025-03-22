@@ -17,10 +17,16 @@ int main(void){
     printf("%d \n",emptyLane(map->lane));
     
     map = addLaneToMap(map,lane);
+    printf("%p\n",map->next);
     map = addLaneToMap(map,lane);
+    printf("%p\n",map->next);
+    map = addLaneToMap(map, lane);
+    printf("%p\n",map->next);
+    removeLaneFromMap(map);
     printf("%d \n",emptyMap(map));
     printf("%d \n",emptyLane(map->lane));
     removeLaneFromMap(map);
+    printf("%p\n",map);
     removeMap(map);
     return 0;
 }

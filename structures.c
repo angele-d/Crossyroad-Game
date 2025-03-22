@@ -4,7 +4,7 @@
 #include "structures.h"
 
 bool emptyMap(Map* map){
-    return (map->lane == NULL && map->next == NULL);
+    return ((map->lane == NULL) && (map->next == NULL));
 }
 
 bool emptyLane(Lane* lane){
@@ -52,18 +52,6 @@ Map* createMap(void){
     return map;
 }
 
-void removeMap(Map* map){
-    while(map->next != NULL)
-    {
-        Map* temp = map;
-        removeLane(map->lane);
-        map = map->next;
-        free(temp);
-    }
-    removeLane(map->lane);
-    free(map);
-}
-
 /*
 Derniere lane ajoutee = celle tout en haut
 Donc Ajouter lane = mettre en tete
@@ -82,13 +70,12 @@ Map* addLaneToMap(Map* map, Lane* lane){
     }
 }
 
-Map* removeLaneFromMap(Map* map){
+void removeLaneFromMap(Map* map){
     if(emptyMap(map)){
         fprintf(stderr, "removeLaneFromMap: Map vide\n");
     }
-    if(map->next == NULL){ //1 lane
-        removeMap(map);
-        Map *map = createMap();
+    else if(map->next == NULL){ //1 lane
+        removeLane(map->lane);
     }
     else{ // +2 lanes
         while((map->next)->next != NULL){
@@ -98,5 +85,14 @@ Map* removeLaneFromMap(Map* map){
         map->next = NULL;    
         free(lastMap);  
     }
-    return map;
+}
+
+
+void removeMap(Map* map){
+    while(map->next != NULL)
+    {
+        removeLaneFromMap(map);
+    }
+    removeLane(map->lane);
+    free(map);
 }

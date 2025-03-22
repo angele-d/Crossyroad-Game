@@ -31,7 +31,7 @@ void removeLane(Lane* lane);
 Map* createMap(void);
 void removeMap(Map* map);
 Map* addLaneToMap(Map* map, Lane* lane);
-Map *removeLaneFromMap(Map* map);
+void removeLaneFromMap(Map* map);
 
 
 #endif
