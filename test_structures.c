@@ -5,7 +5,7 @@
 
 
 int main(void){
-    Coords* c = createCoords();
+    Coords* c = createCoords(20);
     removeCoords(c);
 
     bool* tab1 = malloc(sizeof(bool)*2); tab1[0]=false; tab1[1]=false;
@@ -14,9 +14,9 @@ int main(void){
     bool* tab2a = malloc(sizeof(bool)*2); tab2a[0]=false; tab2a[1]=false;
     bool* tab1b = malloc(sizeof(bool)*2); tab1b[0]=false; tab1b[1]=false;
     bool* tab2b = malloc(sizeof(bool)*2); tab2b[0]=false; tab2b[1]=false;
-    Lane* lane = createLane('p',false,0,0,0,tab1,tab2);
-    Lane* lanea = createLane('p',false,0,0,0,tab1a,tab2a);
-    Lane* laneb = createLane('p',false,0,0,0,tab1b,tab2b);
+    Lane* lane = createLane('p',false,1,1,1,tab1,tab2);
+    Lane* lanea = createLane('p',false,1,1,1,tab1a,tab2a);
+    Lane* laneb = createLane('p',false,1,1,1,tab1b,tab2b);
     
     Map* map = createMap();
     printf("%d \n",emptyMap(map));

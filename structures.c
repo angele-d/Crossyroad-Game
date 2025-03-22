@@ -14,15 +14,20 @@ bool emptyLane(Lane* lane){
 
 Coords* createCoords(float inter){
     Coords* c = malloc(sizeof(Coords));
-    c->tab = malloc(sizeof(float)*10);
+    c->tab = malloc(sizeof(float)*15);
     int startpoint = rand()%150;
-    int n = 150. / inter;
+    int n;
+    if(inter == 0){
+        n = 10;
+    }
+    else{
+        n = 150. / inter;
+    }
     for(int i = 0; i < n; i++){
         c->tab[i] = fmod(startpoint + i*inter,150.);
     }
     for(int i = n; i<10;i++){
-        c->tab[i] = -1. ;
-    }
+        c->tab[i] = -1. ;}
     return c;
 }
 
@@ -38,7 +43,7 @@ Lane* createLane(char type, bool direction, int speed, int spacing,int length, b
     newlane->speed = speed;
     newlane->spacing = spacing;
     newlane->lenObstacle= length;
-    float inter = spacing * 5 * 1.5 * length; // ? Cette formule sort de mon postérieur 
+    float inter = 3* spacing * 5 * 4 * length; // ? Cette formule sort de mon postérieur 
     newlane->c = createCoords(inter); // * createCoords est fait directement dans la fonction pas besoin de passer les coordonnées en paramètre.
     newlane->coin = coin;
     newlane->obstacle = obstacle;

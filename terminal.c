@@ -7,7 +7,7 @@
 
 #define LANELENG 21
 
-// Génère un nombre aléatoire de 0 à 3
+// Génère un nombre aléatoire de 0 à 4 pour définir une lane
 Lane *genereLane(void){
     int nbr = rand()%5;
     Lane* lane;
@@ -18,23 +18,24 @@ Lane *genereLane(void){
         obstacle[i]=false;
     }
     if(nbr==0){
-        lane = createLane('p', true, 0, 0, 0, coin, obstacle);
+        lane = createLane('p', true, 1, 1, 1, coin, obstacle);
     }
     else if(nbr==1){
-        lane = createLane('l', true, 0, 0, 0, coin, obstacle);
+        lane = createLane('l', true, 1, 1, 1, coin, obstacle);
     }
     else if(nbr==2){
-        lane = createLane('t', true, 0, 0, 0, coin, obstacle);
+        lane = createLane('t', true, 1, 1, 1, coin, obstacle);
     }
     else if(nbr==3){
-        lane = createLane('r', true, 0, 0, 0, coin, obstacle);
+        lane = createLane('r', true, 1, 1, 1, coin, obstacle);
     }
     else {
-        lane = createLane('b', true, 0, 0, 0, coin, obstacle);
+        lane = createLane('b', true, 1, 1, 1, coin, obstacle);
     }
     return lane;
 }
 
+// Fonction pour générer ce qui se trouve sur le type
 void obstacle(Map*map, int score){
     Lane *lane = genereLane();
     switch (lane -> type) {
@@ -54,6 +55,7 @@ void obstacle(Map*map, int score){
     }
 }
 
+// Fonction pour définir les couleurs de fond
 int couleur(Lane *lane){
     switch (lane -> type) {
         case 'p': // Prairie
@@ -104,7 +106,7 @@ int fond_defil(Map *map,int y, int x) {
     Lane *lane = genereLane();
     map = addLaneToMap(map, lane);
     removeLaneFromMap(map);
-    // Fait défiler avec la nouvelle liste
+    // Fait défiler avec la nouvelle map
     deplacement(x,y+1, map);
     return y+1;
 }
