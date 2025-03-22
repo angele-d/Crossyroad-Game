@@ -24,7 +24,7 @@ struct map* next;
 
 bool emptyMap(Map* map);
 bool emptyLane(Lane* lane);
-Coords* createCoords(void);
+Coords* createCoords(float inter);
 void removeCoords(Coords* c);
 Lane* createLane(char type, bool direction, int speed, int spacing,int length, bool* coin, bool* obstacle);
 void removeLane(Lane* lane);

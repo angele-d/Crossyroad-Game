@@ -1,6 +1,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <stdbool.h>
+#include <math.h>
 #include "structures.h"
 
 bool emptyMap(Map* map){
@@ -11,11 +12,16 @@ bool emptyLane(Lane* lane){
     return (lane == NULL);
 }
 
-Coords* createCoords(void){
+Coords* createCoords(float inter){
     Coords* c = malloc(sizeof(Coords));
     c->tab = malloc(sizeof(float)*10);
-    for(int i = 0; i < 10; i++){
-        c->tab[i] = -1.;
+    int startpoint = rand()%150;
+    int n = 150. / inter;
+    for(int i = 0; i < n; i++){
+        c->tab[i] = fmod(startpoint + i*inter,150.);
+    }
+    for(int i = n; i<10;i++){
+        c->tab[i] = -1. ;
     }
     return c;
 }
@@ -32,7 +38,8 @@ Lane* createLane(char type, bool direction, int speed, int spacing,int length, b
     newlane->speed = speed;
     newlane->spacing = spacing;
     newlane->lenObstacle= length;
-    newlane->c = createCoords(); //createCoords est fait directement dans la fonction pas besoin de passer les coordonnées en paramètre.
+    float inter = spacing * 5 * 1.5 * length; // ? Cette formule sort de mon postérieur 
+    newlane->c = createCoords(inter); // * createCoords est fait directement dans la fonction pas besoin de passer les coordonnées en paramètre.
     newlane->coin = coin;
     newlane->obstacle = obstacle;
     return newlane;
