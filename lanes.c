@@ -2,6 +2,7 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <math.h>
 #include "structures.h"
 #define LANELENGTH 9
 #define VIEWLENGTH 15
@@ -190,3 +191,23 @@ Lane* genereRondins(Map* map, int score){
     
     return createLane('b', direction, speed, spacing, lenObstacle, NULL, NULL);
 }
+
+void updateLane(Lane* l ,int time){
+    float * tab = l->c;
+    for(int i = 0;i<10;i++){
+        if(l->direction){
+            tab[i] = fmod((tab[i] + (l->speed) * 0.001 * time),150);// 
+        }
+        else{
+            tab[i] = fmod((tab[i] - (l->speed) * 0.001 * time),150);
+        }
+    }
+}
+void updateMap(Map* map,int time){
+    while(map->next != NULL){
+        if((map->lane)->type== 'r' || ((map->lane)->type) == 'b'){
+            updateLane(map->lane,time);
+        }
+    }
+}
+
