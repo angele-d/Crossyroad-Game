@@ -32,6 +32,7 @@ Map* createMap(void);
 void removeMap(Map* map);
 Map* addLaneToMap(Map* map, Lane* lane);
 void removeLaneFromMap(Map* map);
+int nbrLane(Map* map);
 
 
 #endif

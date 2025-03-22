@@ -73,7 +73,8 @@ int couleur(Lane *lane){
 
 // Applique les entrées des flèches sur l'affichage
 void deplacement(int x, int y,Map *map){
-    for(int i=0;i<15;i++){
+    int i =0;
+    while(map != NULL){
         // Si le poulet est sur cette ligne
         if (i==y){
             for(int u = 0; u < 21; u++){
@@ -92,9 +93,9 @@ void deplacement(int x, int y,Map *map){
             mvprintw(i, 0, "                     ");
             attroff(COLOR_PAIR(couleur(map -> lane)));
         }
-        if(i<14){
-            map = map -> next;
-        }
+        
+        map = map -> next;
+        i+=1;
     }
 }
 
@@ -102,7 +103,7 @@ void deplacement(int x, int y,Map *map){
 int fond_defil(Map *map,int y, int x) {
     Lane *lane = genereLane();
     map = addLaneToMap(map, lane);
-    map = removeLaneFromMap(map);
+    removeLaneFromMap(map);
     // Fait défiler avec la nouvelle liste
     deplacement(x,y+1, map);
     return y+1;
@@ -111,14 +112,14 @@ int fond_defil(Map *map,int y, int x) {
 
 Map *debut(void){
     Map *map = createMap();
-    bool* coin = malloc((sizeof(bool))*LANELENG);
-    bool* obstacle = malloc(sizeof(bool)*LANELENG);
-    for(int i=0;i<21;i++){
-        coin[i]=false;
-        obstacle[i]=false;
-    }
-    Lane *deb = createLane('p', true, 0, 0, 0, coin, obstacle);
     for(int i=0;i<15;i++){
+        bool* coin = malloc((sizeof(bool))*LANELENG);
+        bool* obstacle = malloc(sizeof(bool)*LANELENG);
+        for(int i=0;i<21;i++){
+            coin[i]=false;
+            obstacle[i]=false;
+        }
+        Lane *deb = createLane('p', true, 0, 0, 0, coin, obstacle);
         map = addLaneToMap(map, deb);
     }
     return map;
@@ -178,9 +179,6 @@ void afficher_bande_de_couleur(void) {
         }
         deplacement(x, y, map);
         refresh();
-    }
-    if(x < 0 || x > 20 || y < 0 || y > 14){
-        mvprintw(10, 10, "Tu es sorti de l'écran, tu as perdu !");
     }
     mvprintw(20, 20, "");
     removeMap(map);

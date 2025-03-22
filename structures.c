@@ -77,20 +77,34 @@ Map* addLaneToMap(Map* map, Lane* lane){
     }
 }
 
+int nbrLane(Map* map){
+    int i = 0;
+    if(emptyMap(map)){
+        return 0;
+    }
+    while(map->next != NULL){
+        i += 1;
+        map =map->next;
+    }
+    return i+1;
+}
+
 void removeLaneFromMap(Map* map){
     if(emptyMap(map)){
         fprintf(stderr, "removeLaneFromMap: Map vide\n");
     }
     else if(map->next == NULL){ //1 lane
         removeLane(map->lane);
+        map->lane =NULL;
     }
     else{ // +2 lanes
         while((map->next)->next != NULL){
             map = map->next;
         }
-        Map* lastMap = map->next;
+        removeLane(map->next->lane);
+        free(map->next);
         map->next = NULL;    
-        free(lastMap);  
+          
     }
 }
 
@@ -100,6 +114,8 @@ void removeMap(Map* map){
     {
         removeLaneFromMap(map);
     }
-    removeLane(map->lane);
+    if(emptyMap(map)){
+        removeLane(map->lane);
+    }
     free(map);
 }
