@@ -1,3 +1,4 @@
+#include <endian.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -57,7 +58,7 @@ Lane* generePrairie(Map* map,int score){
             pass = pass || (!obstacle[i]);
         }        
     }
-    Lane* gen = createLane('p', true, 0., 0.,1,coin,obstacle);
+    Lane* gen = createLane('p', true, 0, 0,0,coin,obstacle);
     return gen;       
 }
 
@@ -75,7 +76,7 @@ Lane* genereTrain(void){
         coin[i] = (rand()%(FreqSpawnCoin) == 1 && IndiceInLane(i));
         obstacle[i] = false; //Pas d'obstacle si passe pas
     }
-    Lane* gen = createLane('t',direction,10.,10.,3,coin,obstacle);
+    Lane* gen = createLane('t',direction,10,10,0,coin,obstacle);
     return gen;
 }
 
@@ -144,7 +145,7 @@ Lane* genereRivièreLylipad(Map* map,int score){
             obstacle[rand()%9] = true;
         }
     }
-    Lane* gen = createLane('p', true, 0., 0.,1,coin,obstacle);
+    Lane* gen = createLane('p', true, 0, 0, 0,coin,obstacle);
 }
 
 Lane* genereRoute(Map* map, int score){ //PAS FINI
