@@ -18,6 +18,8 @@ int main(void){
     
     map = addLaneToMap(map,lane);
     map = addLaneToMap(map,lane);
+    printf("%d \n",emptyMap(map));
+    printf("%d \n",emptyLane(map->lane));
     removeLaneFromMap(map);
     removeMap(map);
     return 0;

@@ -82,14 +82,13 @@ Map* addLaneToMap(Map* map, Lane* lane){
     }
 }
 
-void removeLaneFromMap(Map* map){
+Map* removeLaneFromMap(Map* map){
     if(emptyMap(map)){
         fprintf(stderr, "removeLaneFromMap: Map vide\n");
-        return;
     }
     if(map->next == NULL){ //1 lane
         removeMap(map);
-        map = createMap();
+        Map *map = createMap();
     }
     else{ // +2 lanes
         while((map->next)->next != NULL){
@@ -99,4 +98,5 @@ void removeLaneFromMap(Map* map){
         map->next = NULL;    
         free(lastMap);  
     }
+    return map;
 }
