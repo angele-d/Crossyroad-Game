@@ -2,6 +2,7 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <math.h>
 #include "structures.h"
 #define LANELENGTH 9
 #define VIEWLENGTH 15
@@ -114,8 +115,7 @@ void passageTrain(Lane* lane){ //temps de passage = 800 millisecondes
 }
 
 
-// * La fonction ne prend pas encore en compte le score
-// ! LA FONCTION QUI SUIT EST SENSE ETRE CALL SEULEMENT SI IL N'Y A PAS DEJA EU DEUX RIVIERES
+// ! Ne pas call la fonction trois fois d'affilee
 Lane* genereRivièreLylipad(Map* map,int score){
     Lane* Prev = map->lane;
     bool* coin = malloc(sizeof(bool)*LANELENGTH);
@@ -124,7 +124,7 @@ Lane* genereRivièreLylipad(Map* map,int score){
     if((Prev->type) == 'l'){
         for(int i = 0; i<LANELENGTH;i++){
             if((Prev->obstacle)[i] && !pass){
-                obstacle[i] = true; // ? Ne pas permettre aux lilypads de ce générer sur les bords de map ?
+                obstacle[i] = true; // ? On devrait peut être rajouter le fait de ne pas avoir des lilypads trop sur le coté
                 coin[i] = ((rand()%6) == 1);
                 pass =true;
             }
@@ -164,24 +164,53 @@ Lane* genereRoute(Map* map, int score){ //PAS FINI
 
 }
 
-// * On considèrera que les rondins ne peuvent pas avoir de coins sur eux.
-// ! ACTUELLEMENT NE PREND PAS EN COMPTE LE SCORE.
-Lane* genereRondin(Map* map, int score){ 
+
+// ! Ne prend pas en compte le score 
+Lane* genereRondins(Map* map, int score){
     Lane* previous = map->lane;
+    Lane* bprevious = (map->next)->lane;
+    Lane* bbprevious = ((map->next)->next)->lane;
     bool direction = rand()%2;
-    int lenObstacle = rand()%3 +1;
-    int speed = rand()%3 +1;
-    int spacing = rand()%3 + 1;
-    if (previous->type=='b'){
-        while (((previous->direction) == direction)&&((previous->speed) == speed)){
-            if (rand()%2 == 0){
-                speed = rand()%3 +1;
+    int lenObstacle = rand()%3+1;
+    int speed = rand()%3+1;
+    int spacing = rand()%3+1;
+    if((previous->type)=='b'){
+        while(((previous->direction)==direction)&&((previous->speed)==speed)){
+            if(rand()%2 == 0){
+                speed = rand()%3+1;
             }
             else{
                 direction = rand()%2;
             }
         }
+        if((bprevious->type == 'b') && (bbprevious->type = 'b')&& (previous->direction==direction)&&
+        (bprevious->direction =direction)&&(bprevious->direction =direction)){
+            direction = !direction;    
+        }
     }
-    Lane * gen = createLane('b', direction, speed, spacing, lenObstacle, NULL, NULL);
-    return gen;
+    
+    return createLane('b', direction, speed, spacing, lenObstacle, NULL, NULL);
 }
+
+void updateLane(Lane* l ,int time){
+    float * tab = l->c;
+    for(int i = 0;i<10;i++){
+        if(tab[i] != -1.){
+            if(l->direction){
+                tab[i] = fmod((tab[i] + (l->speed) * 0.001 * time),150);// 
+            }
+            else{
+                tab[i] = fmod((tab[i] - (l->speed) * 0.001 * time),150);
+                }
+        }
+    }
+}
+
+void updateMap(Map* map,int time){
+    while(map->next != NULL){
+        if((map->lane)->type== 'r' || ((map->lane)->type) == 'b'){
+            updateLane(map->lane,time);
+        }
+    }
+}
+
