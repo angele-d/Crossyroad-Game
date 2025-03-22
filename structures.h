@@ -7,7 +7,7 @@ float* tab; //Coord de l'avant de chaque vehicule
 } Coords;
 
 typedef struct lane{
-char type; //p = prairie, t = train, l = riviere, v = voiture, c= camion, m= monoplace
+char type; //p = prairie, t = train, l = riviere (lylipad), r = route, b = rondins (bois)
 bool direction; //true = gauche->droite ; false = droite->gauche //Pas direction = true
 int speed; //Vitesse obstacle
 int spacing; //Espace entre chaque obstacle
