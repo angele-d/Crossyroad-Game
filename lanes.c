@@ -114,8 +114,7 @@ void passageTrain(Lane* lane){ //temps de passage = 800 millisecondes
 }
 
 
-//LA FONCTION QUI SUIT EST SENSE ETRE CALL SEULEMENT SI IL N'Y A PAS DEJA EU DEUX RIVIERES
-//D'AFFILE
+// ! Ne pas call la fonction trois fois d'affilee
 Lane* genereRivièreLylipad(Map* map,int score){
     Lane* Prev = map->lane;
     bool* coin = malloc(sizeof(bool)*LANELENGTH);
@@ -124,7 +123,7 @@ Lane* genereRivièreLylipad(Map* map,int score){
     if((Prev->type) == 'l'){
         for(int i = 0; i<LANELENGTH;i++){
             if((Prev->obstacle)[i] && !pass){
-                obstacle[i] = true; //EN VRAI DES LILYPADS PAS SUR LES COTES SE SERAIT MIEUX MAIS FLLMMMM
+                obstacle[i] = true; // ? On devrait peut être rajouter le fait de ne pas avoir des lilypads trop sur le coté
                 coin[i] = ((rand()%6) == 1);
                 pass =true;
             }
@@ -146,6 +145,7 @@ Lane* genereRivièreLylipad(Map* map,int score){
         }
     }
     Lane* gen = createLane('p', true, 0, 0, 0,coin,obstacle);
+    return gen;
 }
 
 Lane* genereRoute(Map* map, int score){ //PAS FINI
@@ -163,3 +163,30 @@ Lane* genereRoute(Map* map, int score){ //PAS FINI
 
 }
 
+
+// ! Ne prend pas en compte le score 
+Lane* genereRondins(Map* map, int score){
+    Lane* previous = map->lane;
+    Lane* bprevious = (map->next)->lane;
+    Lane* bbprevious = ((map->next)->next)->lane;
+    bool direction = rand()%2;
+    int lenObstacle = rand()%3+1;
+    int speed = rand()%3+1;
+    int spacing = rand()%3+1;
+    if((previous->type)=='b'){
+        while(((previous->direction)==direction)&&((previous->speed)==speed)){
+            if(rand()%2 == 0){
+                speed = rand()%3+1;
+            }
+            else{
+                direction = rand()%2;
+            }
+        }
+        if((bprevious->type == 'b') && (bbprevious->type = 'b')&& (previous->direction==direction)&&
+        (bprevious->direction =direction)&&(bprevious->direction =direction)){
+            direction = !direction;    
+        }
+    }
+    
+    return createLane('b', direction, speed, spacing, lenObstacle, NULL, NULL);
+}
