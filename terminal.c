@@ -100,7 +100,7 @@ void deplacement(int x, int y,Map *map){
 int fond_defil(Map *map,int y, int x) {
     Lane *lane = genereLane();
     map = addLaneToMap(map, lane);
-    removeLaneFromMap(map);
+    map = removeLaneFromMap(map);
     // Fait défiler avec la nouvelle liste
     deplacement(x,y+1, map);
     return y+1;
@@ -180,6 +180,7 @@ void afficher_bande_de_couleur(void) {
     if(x < 0 || x > 20 || y < 0 || y > 14){
         mvprintw(10, 10, "Tu es sorti de l'écran, tu as perdu !");
     }
+    mvprintw(20, 20, "");
     removeMap(map);
     }
 
