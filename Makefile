@@ -22,8 +22,8 @@ affichage: affichage.c
 	$(CC) affichage.c $(SDLFLAGS) $(IMA) $(FL) -o affichage
 
 
-terminal: terminal.c lanes.o structures.o
-	$(CC) terminal.c $(NCUR) $(CFLAGS) -o terminal lanes.o structures.o
+terminal: terminal.c structures.o
+	$(CC) terminal.c $(NCUR) $(FL) $(CFLAGS) -o terminal structures.o
 
 
 fond: fond.c

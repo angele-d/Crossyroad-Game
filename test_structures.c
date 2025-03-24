@@ -23,15 +23,10 @@ int main(void){
     printf("%d \n",emptyLane(map->lane));
     
     map = addLaneToMap(map,lanea);
-    int n =nbrLane(map);
-    printf("%d \n",n);
     removeLaneFromMap(map);
     map = addLaneToMap(map,lane);
-    n =nbrLane(map);
-    printf("%d \n",n);
+    removeLaneFromMap(map);
     map = addLaneToMap(map,laneb);
-    n =nbrLane(map);
-    printf("%d \n",n);
     printf("%d \n",emptyMap(map));
     printf("%d \n",emptyLane(map->lane));
     removeMap(map);

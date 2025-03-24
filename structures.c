@@ -70,7 +70,13 @@ Donc Ajouter lane = mettre en tete
 Retirer lane = parcours jusqu'au bout et supprimer derniere lane
 */
 Map* addLaneToMap(Map* map, Lane* lane){
-    if(emptyMap(map) || map == NULL){
+    if(map == NULL){
+        map = malloc(sizeof(Map));
+        map->lane = lane;
+        map->next = NULL;
+        return map;
+    }
+    else if(emptyMap(map)){
         map->lane = lane;
         return map;
     }
@@ -119,7 +125,7 @@ void removeMap(Map* map){
     {
         removeLaneFromMap(map);
     }
-    if(emptyMap(map)){
+    if(!emptyMap(map)){
         removeLane(map->lane);
     }
     free(map);

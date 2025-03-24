@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <time.h>
 #include <unistd.h>
-#include "lanes.h"
+#include "structures.h"
 
 #define LANELENG 21
 
@@ -34,7 +34,7 @@ Lane *genereLane(void){
     }
     return lane;
 }
-
+ /*
 // Fonction pour générer ce qui se trouve sur le type
 void obstacle(Map*map, int score){
     Lane *lane = genereLane();
@@ -54,6 +54,7 @@ void obstacle(Map*map, int score){
             break;
     }
 }
+    */
 
 // Fonction pour définir les couleurs de fond
 int couleur(Lane *lane){
