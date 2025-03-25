@@ -157,9 +157,10 @@ Lane* genereRivièreLylipad(Map* map,int score){
 
 // ! Ne prend pas en compte le score
 int speedProba(char laneType, int score){
+    int random;
     switch(laneType){
         case 'r': //route
-            int random = rand()%100+1;
+            random = rand()%100+1;
             // Entre 1 et 20 -> VitesseA = 20%
             // Entre 21 et 70 -> VitesseB = 50%
             // Entre 71 et 100 -> VitesseC = 30%
@@ -167,7 +168,7 @@ int speedProba(char laneType, int score){
             if(21 <= random && random <= 70){return VitesseB;}
             else{return VitesseC;}
         case 'b': //rondins
-            int random = rand()%100+1;
+            random = rand()%100+1;
             // Entre 1 et 20 -> VitesseA = 20%
             // Entre 21 et 70 -> VitesseB = 50%
             // Entre 71 et 100 -> VitesseC = 30%
@@ -180,9 +181,10 @@ int speedProba(char laneType, int score){
 }
 
 int spacingProba(char laneType, int score){
+    int random;
     switch(laneType){
         case 'r': //route
-            int random = rand()%100+1;
+            random = rand()%100+1;
             // Entre 1 et 20 -> VitesseA = 20%
             // Entre 21 et 70 -> VitesseB = 50%
             // Entre 71 et 100 -> VitesseC = 30%
@@ -190,7 +192,7 @@ int spacingProba(char laneType, int score){
             if(21 <= random && random <= 70){return SpacingB;}
             else{return SpacingC;}
         case 'b': //rondins
-            int random = rand()%100+1;
+            random = rand()%100+1;
             // Entre 1 et 20 -> VitesseA = 20%
             // Entre 21 et 70 -> VitesseB = 50%
             // Entre 71 et 100 -> VitesseC = 30%

@@ -34,7 +34,7 @@ Lane *genereLane(void){
     }
     return lane;
 }
- /*
+
 // Fonction pour générer ce qui se trouve sur le type
 void obstacle(Map*map, int score){
     Lane *lane = genereLane();
@@ -49,12 +49,13 @@ void obstacle(Map*map, int score){
             lane = genereTrain();
             break;
         case 'r': // Voiture
+            lane = genereRoute(map, score);
             break;
         case 'b': // Rondins
+            lane = genereRondins(map, score);
             break;
     }
 }
-    */
 
 // Fonction pour définir les couleurs de fond
 int couleur(Lane *lane){
