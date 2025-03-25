@@ -77,7 +77,11 @@ int couleur(Lane *lane){
 // Applique les entrées des flèches sur l'affichage
 void deplacement(int x, int y,Map *map){
     int i =0;
-    while(map != NULL){
+    if(emptyMap(map) || map==NULL){
+        fprintf(stderr, "removeLaneFromMap: Map vide\n");
+        return;
+    }
+    while(map->next != NULL){
         // Si le poulet est sur cette ligne
         if (i==y){
             for(int u = 0; u < 21; u++){
@@ -103,35 +107,36 @@ void deplacement(int x, int y,Map *map){
 }
 
 // Fait défiler le fond de couleur toutes les 2 commandes tapées
-int fond_defil(Map *map,int y, int x) {
+Map* fond_defil(Map *map,int y, int x) {
     Lane *lane = genereLane();
     map = addLaneToMap(map, lane);
     removeLaneFromMap(map);
     // Fait défiler avec la nouvelle map
-    deplacement(x,y+1, map);
-    return y+1;
+    deplacement(x,y, map);
+    return map;
 }
 
-
-Map *debut(void){
-    Map *map = createMap();
-    for(int i=0;i<15;i++){
-        bool* coin = malloc((sizeof(bool))*LANELENG);
-        bool* obstacle = malloc(sizeof(bool)*LANELENG);
-        for(int i=0;i<21;i++){
-            coin[i]=false;
-            obstacle[i]=false;
-        }
-        Lane *deb = createLane('p', true, 0, 0, 0, coin, obstacle);
-        map = addLaneToMap(map, deb);
+Map* deb(Map* map){
+    bool* coin = malloc((sizeof(bool))*LANELENG);
+    bool* obstacle = malloc(sizeof(bool)*LANELENG);
+    for(int i=0;i<21;i++){
+        coin[i]=false;
+        obstacle[i]=false;
     }
+    Lane *deb = createLane('p', true, 1, 1, 1, coin, obstacle);
+    map = addLaneToMap(map, deb);
     return map;
 }
 
 // Fonction principale prenant en compte les commandes entrées
 void afficher_bande_de_couleur(void) {
     int score = 0;
-    Map* map = debut();
+    Map *map = createMap();
+    for(int i=0;i<15;i++){
+        map = deb(map);
+    }
+
+    
     int x = 10;
     int y = 7;
     // Nettoie l'écran
@@ -158,7 +163,8 @@ void afficher_bande_de_couleur(void) {
         // Fait défiler une fois sur deux
         if(passe==1){
             passe = 0;
-            y = fond_defil(map,y,x);
+            y +=1;
+            map = fond_defil(map,y,x);
         }
         else{
             passe += 1;
@@ -183,7 +189,7 @@ void afficher_bande_de_couleur(void) {
         deplacement(x, y, map);
         refresh();
     }
-    mvprintw(20, 20, "");
+    mvprintw(20, 20, "pppppppppppppppppppppppppp");
     removeMap(map);
     }
 

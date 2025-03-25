@@ -47,4 +47,4 @@ run_test_structures: test_structures
 	./test_structures
 
 clean:
-	rm -f structures affichage fond terminal test_structures *.o *.h.gch
+	rm -f structures affichage fond terminal test_structures *.o *.h.pch

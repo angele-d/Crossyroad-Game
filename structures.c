@@ -17,7 +17,7 @@ Coords* createCoords(float inter){
     c->tab = malloc(sizeof(float)*15);
     int startpoint = rand()%150;
     int n;
-    if(inter == 0){
+    if(inter < 1.){
         n = 10;
     }
     else{
@@ -70,22 +70,14 @@ Donc Ajouter lane = mettre en tete
 Retirer lane = parcours jusqu'au bout et supprimer derniere lane
 */
 Map* addLaneToMap(Map* map, Lane* lane){
-    if(map == NULL){
-        map = malloc(sizeof(Map));
-        map->lane = lane;
-        map->next = NULL;
-        return map;
-    }
-    else if(emptyMap(map)){
+    if (map != NULL && emptyMap(map)) {
         map->lane = lane;
         return map;
     }
-    else{
-        Map* newMap = createMap();
-        newMap->lane = lane;
-        newMap->next = map;
-        return newMap;
-    }
+    Map* new_map = createMap();
+    new_map->lane = lane;
+    new_map->next = map;
+    return new_map;
 }
 
 int nbrLane(Map* map){
