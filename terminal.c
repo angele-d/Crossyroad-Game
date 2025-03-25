@@ -14,7 +14,12 @@ Lane *genereLane(void){
     bool* coin = malloc((sizeof(bool))*LANELENG);
     bool* obstacle = malloc(sizeof(bool)*LANELENG);
     for(int i=0;i<21;i++){
-        if(i%3 == 0){
+        if(nbr == 1){
+            if((i+1)%3 == 0){
+                obstacle[i]=true;
+            }
+        }
+        else if(i%3 == 0){
             obstacle[i]=true;
         }
         else{
@@ -131,11 +136,11 @@ void deplacement(int x, int y,Map *map){
         // Si le poulet est sur cette ligne
         attron(COLOR_PAIR(couleur(map -> lane)));
         mvprintw(i, 0, "                     ");
-        attroff(COLOR_PAIR(couleur(map -> lane)));
         obstaType(i,map->lane);
         if(i==y){
             mvprintw(i, x, "x");
         }
+        attroff(COLOR_PAIR(couleur(map -> lane)));
         map = map -> next;
         i+=1;
     }
@@ -161,6 +166,57 @@ Map* deb(Map* map){
     Lane *deb = createLane('p', true, 1, 1, 1, coin, obstacle);
     map = addLaneToMap(map, deb);
     return map;
+}
+
+int droit(Map* map,int x,int y,int sens){
+    int i;
+    int u;
+    switch(sens){
+        case 1:
+            i = y-1;
+            u = x;
+            break;
+        case 2:
+            i = y+1;
+            u = x;
+            break;
+        case 3:
+            i = y;
+            u = x-1;
+            break;
+        case 4:
+            i = y;
+            u = x+1;
+            break;
+    }
+    while(i>0){
+        map = map -> next;
+        i-=1;
+    }
+    if(((map -> lane -> type == 'p') && (map -> lane -> obstacle[u])) || ((map -> lane -> type == 'l') && !(map -> lane -> obstacle[u]))){
+        switch(sens){
+            case 1://-y
+                return y;
+            case 2://+y
+                return y;
+            case 3://-x
+                return x;
+            case 4://+x
+                return x;
+        }
+    }
+    else{
+        switch(sens){
+            case 1://-y
+                return y - 1;
+            case 2://+y
+                return y + 1;
+            case 3://-x
+                return x - 1;
+            case 4://+x
+                return x + 1;
+        }
+    }
 }
 
 // Fonction principale prenant en compte les commandes entrées
@@ -207,16 +263,19 @@ void afficher_bande_de_couleur(void) {
         // Regarde les commandes entrées
         switch (ch) {
             case KEY_UP:
-                y -= 1;
+                y = droit(map,x,y,1);
                 break;
             case KEY_DOWN:
-                y += 1;
+            //+
+                y = droit(map,x,y,2);
                 break;
             case KEY_LEFT:
-                x -= 1;
+                //x -= 1;
+                x = droit(map,x,y,3);
                 break;
             case KEY_RIGHT:
-                x += 1;
+                //x += 1;
+                x = droit(map,x,y,4);
                 break;
             default:
                 break;
