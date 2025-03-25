@@ -180,6 +180,7 @@ int speedProba(char laneType, int score){
     }
 }
 
+// ! Ne prend pas en compte le score
 int spacingProba(char laneType, int score){
     int random;
     switch(laneType){
