@@ -6,6 +6,7 @@
 #include "structures.h"
 #define LANELENGTH 9
 #define VIEWLENGTH 15
+#define NbLanePerMap 15 //Nb de lanes à chaque fois dans la map
 #define IndiceInLane(i) (3<=i && i<=11) //Utile pour spawn coin
 #define FreqSpawnCoin (3*LANELENGTH)
 #define VitesseA 1
@@ -14,6 +15,7 @@
 #define SpacingA 1
 #define SpacingB 2
 #define SpacingC 3
+#define BETWEEN(x,inf,sup) (inf <= x && x <= sup)
 
 /* Lanes différentes:
 - prairie 'p'
@@ -164,16 +166,16 @@ int speedProba(char laneType, int score){
             // Entre 1 et 20 -> VitesseA = 20%
             // Entre 21 et 70 -> VitesseB = 50%
             // Entre 71 et 100 -> VitesseC = 30%
-            if(1 <= random && random <= 20){return VitesseA;} 
-            if(21 <= random && random <= 70){return VitesseB;}
+            if(BETWEEN(random,1,20)){return VitesseA;} 
+            if(BETWEEN(random,21,70)){return VitesseB;}
             else{return VitesseC;}
         case 'b': //rondins
             random = rand()%100+1;
             // Entre 1 et 20 -> VitesseA = 20%
             // Entre 21 et 70 -> VitesseB = 50%
             // Entre 71 et 100 -> VitesseC = 30%
-            if(1 <= random && random <= 20){return VitesseA;} 
-            if(21 <= random && random <= 70){return VitesseB;}
+            if(BETWEEN(random,1,20)){return VitesseA;} 
+            if(BETWEEN(random,21,70)){return VitesseB;}
             else{return VitesseC;}
         default: //aucun des types precedents -> pas de vitesse a attribuer
             return 0;
@@ -189,21 +191,37 @@ int spacingProba(char laneType, int score){
             // Entre 1 et 20 -> VitesseA = 20%
             // Entre 21 et 70 -> VitesseB = 50%
             // Entre 71 et 100 -> VitesseC = 30%
-            if(1 <= random && random <= 20){return SpacingA;} 
-            if(21 <= random && random <= 70){return SpacingB;}
+            if(BETWEEN(random,1,20)){return SpacingA;} 
+            if(BETWEEN(random,21,70)){return SpacingB;}
             else{return SpacingC;}
         case 'b': //rondins
             random = rand()%100+1;
             // Entre 1 et 20 -> VitesseA = 20%
             // Entre 21 et 70 -> VitesseB = 50%
             // Entre 71 et 100 -> VitesseC = 30%
-            if(1 <= random && random <= 20){return SpacingA;} 
-            if(21 <= random && random <= 70){return SpacingB;}
+            if(BETWEEN(random,1,20)){return SpacingA;} 
+            if(BETWEEN(random,21,70)){return SpacingB;}
             else{return SpacingC;}
         default: //aucun des types precedents -> pas de vitesse a attribuer
             return 0;
     }
 }
+
+// ! Ne prend pas en compte le score 
+char laneProba(int score){
+    int random = rand()%100+1;
+    // Entre 1 et 35 -> Prairie 'p' 35%
+    // Entre 36 et 60 -> Route 'r' 25%
+    // Entre 61 et 80 -> Riviere Lylipad 'l' 20%
+    // Entre 81 et 95 -> Riviere rondins 'b' 15%  
+    // Entre 96 et 100 -> Train 't' 5%
+    if(BETWEEN(random,1,35)){return 'p';}
+    if(BETWEEN(random,36,60)){return 'r';}
+    if(BETWEEN(random,61,80)){return 'l';}
+    if(BETWEEN(random,81,95)){return 'b';}
+    else{return 't';}
+}
+
 
 // ! Ne prend pas en compte le score 
 Lane* genereRoute(Map* map, int score){
@@ -285,5 +303,51 @@ void updateMap(Map* map,int time){
             updateLane(map->lane,time);
         }
     }
+}
+
+
+Lane* starterLane(){
+    bool* coin = malloc((sizeof(bool))*VIEWLENGTH);
+    bool* obstacle = malloc(sizeof(bool)*VIEWLENGTH);
+    for(int i = 0; i < VIEWLENGTH; i++){
+        coin[i] = false;
+        if(i != 8){obstacle[i] = false;}
+        else{obstacle[i] = true;}
+    }
+    Lane* lane = createLane('p', true, 0, 0, 0,coin,obstacle);
+    return lane;
+}
+
+Map* startMap(){ //On part sur NbLanesPerMap lanes
+    Map* map = createMap();
+    map = addLaneToMap(map,starterLane());
+    map = addLaneToMap(map,starterLane());
+    map = addLaneToMap(map,starterLane());
+    int tempNbLanes = 3;
+    while (tempNbLanes < NbLanePerMap){
+        char nextLaneType = laneProba(0);
+        switch (nextLaneType)
+        {
+        case 'p':
+            map = addLaneToMap(map,generePrairie(map,0));
+            break;
+        case 'r':
+            map = addLaneToMap(map,genereRoute(map,0));
+            break;
+        case 'l':
+            map = addLaneToMap(map,genereRivièreLylipad(map,0));
+            break;
+        case 'b':
+            map = addLaneToMap(map,genereRondins(map,0));
+            break;
+        case 't':
+            map = addLaneToMap(map,genereTrain());
+            break;    
+        default:
+            break;
+        }
+        tempNbLanes += 1;
+    }
+    return map;
 }
 
