@@ -14,8 +14,13 @@ Lane *genereLane(void){
     bool* coin = malloc((sizeof(bool))*LANELENG);
     bool* obstacle = malloc(sizeof(bool)*LANELENG);
     for(int i=0;i<21;i++){
+        if(i%3 == 0){
+            obstacle[i]=true;
+        }
+        else{
+            obstacle[i]=false;
+        }
         coin[i]=false;
-        obstacle[i]=false;
     }
     if(nbr==0){
         lane = createLane('p', true, 1, 1, 1, coin, obstacle);
@@ -36,7 +41,7 @@ Lane *genereLane(void){
 }
 
 // Fonction pour générer ce qui se trouve sur le type
-void obstacle(Map*map, int score){
+Lane* genereTypeLane(Map*map, int score){
     Lane *lane = genereLane();
     switch (lane -> type) {
         case 'p': // Prairie
@@ -55,7 +60,47 @@ void obstacle(Map*map, int score){
             lane = genereRondins(map, score);
             break;
     }
+    return lane;
 }
+void obstaType(int i,Lane *lane){
+    for(int x=0;x<21;x++){
+        switch (lane -> type) {
+            case 'p': // Prairie
+                if((lane -> obstacle)[x]){
+                    attron(COLOR_PAIR(1));
+                    mvprintw(i, x, "^");
+                    attroff(COLOR_PAIR(1));
+                }
+                break;
+            case 'l': // Lilypad
+                if((lane -> obstacle)[x]){
+                    attron(COLOR_PAIR(2));
+                    mvprintw(i, x, "o");
+                    attroff(COLOR_PAIR(2));
+                }
+                break;
+            case 't': // Train
+                attron(COLOR_PAIR(3));
+                mvprintw(i, x, "-");
+                attroff(COLOR_PAIR(3));
+                break;
+            case 'r': // Voiture
+                attron(COLOR_PAIR(4));
+                mvprintw(i, x, "Q");
+                attroff(COLOR_PAIR(4));
+                break;
+            case 'b': // Rondins
+                attron(COLOR_PAIR(5));
+                mvprintw(i, x, "R");
+                attroff(COLOR_PAIR(5));
+                break;
+            default:
+                break;
+        }
+    }
+}
+
+
 
 // Fonction pour définir les couleurs de fond
 int couleur(Lane *lane){
@@ -84,24 +129,13 @@ void deplacement(int x, int y,Map *map){
     }
     while(map->next != NULL){
         // Si le poulet est sur cette ligne
-        if (i==y){
-            for(int u = 0; u < 21; u++){
-                // Active la couleur liste[i]+1
-                attron(COLOR_PAIR(couleur(map -> lane)));
-                if(u == x){
-                    mvprintw(i, u, "x");
-                } else {
-                    mvprintw(i, u, " ");
-                }
-                attroff(COLOR_PAIR(couleur(map -> lane)));
-            }
+        attron(COLOR_PAIR(couleur(map -> lane)));
+        mvprintw(i, 0, "                     ");
+        attroff(COLOR_PAIR(couleur(map -> lane)));
+        obstaType(i,map->lane);
+        if(i==y){
+            mvprintw(i, x, "x");
         }
-        else{
-            attron(COLOR_PAIR(couleur(map -> lane)));
-            mvprintw(i, 0, "                     ");
-            attroff(COLOR_PAIR(couleur(map -> lane)));
-        }
-        
         map = map -> next;
         i+=1;
     }
@@ -158,7 +192,7 @@ void afficher_bande_de_couleur(void) {
     int passe = 0;
     // Continue jusqu'à ce que l'utilisateur appuie sur 'q'
     while ((ch = getch()) != 'q') {
-        if(x < 0 || x > 20 || y < 0 || y > 14){
+        if(x < 1 || x > 19 || y > 14){
             break;
         }
         // Fait défiler une fois sur deux
@@ -190,7 +224,6 @@ void afficher_bande_de_couleur(void) {
         deplacement(x, y, map);
         refresh();
     }
-    mvprintw(20, 20, "pppppppppppppppppppppppppp");
     removeMap(map);
     }
 
