@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <time.h>
 #include <unistd.h>
-#include "structures.h"
+#include "lanes.h"
 
 #define LANELENG 21
 
