@@ -1,0 +1,23 @@
+    FORCES :
+Connaissances en C de Thibault et Angèle qui peuvent pousser Élisa et Anne vers le haut
+Plusieurs idées pour rendre le projet plus intéressant / plus complet (Thibault)
+Même équipe que pour le PP2I 1 : peut en sortir des forces et faire attention aux faiblesses observées
+Motivation importante en début de projet
+
+    FAIBLESSES :
+Manque de connaissance dans certaines demandes du projet : SDL (qui semble complexe à prendre en main), C
+Faiblesses observées pendant PP2I 1 : régularité dans le travail / motivation
+
+    OPPORTUNITÉS :
+Les vacances d’Avril (si reflet des vacances de Noël du PP2I 1)
+Révisions
+
+    MENACES :
+Les vacances d’Avril (si manque de motivation et pas exploitation de cette période)
+Cours et examens : emplois du temps chargés
+Événements : LIAN, film en 48h, activités de club, etc
+
+    Après analyse, les faibles et menaces se recoupent avec celles trouvées lors du premier projet, mais seulement, ici s'offre le bonus de l'expérience de ce dernier. 
+Les principaux moyens à alors mettre en place pour éviter les pièges sont tout d'abors, un plus grand nombre de réunions afin de s'assurer d'un bon suivi et d'ainsi 
+éviter les effets tunnels. Ensuite, dans la continuité de cette augmentation des réunions, doit s'accompagner d'un plus fort jalonnement, et plus de dead lines pour 
+les différentes tâches réparties à chacun.
