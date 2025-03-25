@@ -14,7 +14,7 @@ Lane *genereLane(void){
     bool* coin = malloc((sizeof(bool))*LANELENG);
     bool* obstacle = malloc(sizeof(bool)*LANELENG);
     for(int i=0;i<21;i++){
-        if(nbr == 1){
+        if(nbr == 1 || nbr == 4){
             if((i+1)%3 == 0){
                 obstacle[i]=true;
             }
@@ -85,19 +85,25 @@ void obstaType(int i,Lane *lane){
                 }
                 break;
             case 't': // Train
-                attron(COLOR_PAIR(3));
-                mvprintw(i, x, "-");
-                attroff(COLOR_PAIR(3));
+                if((lane -> obstacle)[x]){
+                    attron(COLOR_PAIR(3));
+                    mvprintw(i, x, "-");
+                    attroff(COLOR_PAIR(3));
+                }
                 break;
             case 'r': // Voiture
-                attron(COLOR_PAIR(4));
-                mvprintw(i, x, "Q");
-                attroff(COLOR_PAIR(4));
+                if((lane -> obstacle)[x]){
+                    attron(COLOR_PAIR(4));
+                    mvprintw(i, x, "Q");
+                    attroff(COLOR_PAIR(4));
+                }
                 break;
             case 'b': // Rondins
-                attron(COLOR_PAIR(5));
-                mvprintw(i, x, "R");
-                attroff(COLOR_PAIR(5));
+                if((lane -> obstacle)[x]){
+                    attron(COLOR_PAIR(5));
+                    mvprintw(i, x, "R");
+                    attroff(COLOR_PAIR(5));
+                }
                 break;
             default:
                 break;
@@ -193,7 +199,7 @@ int droit(Map* map,int x,int y,int sens){
         map = map -> next;
         i-=1;
     }
-    if(((map -> lane -> type == 'p') && (map -> lane -> obstacle[u])) || ((map -> lane -> type == 'l') && !(map -> lane -> obstacle[u]))){
+    if(((map -> lane -> type == 'p') && (map -> lane -> obstacle[u])) || ((map -> lane -> type == 't') && (map -> lane -> obstacle[u])) || ((map -> lane -> type == 'r') && (map -> lane -> obstacle[u])) || ((map -> lane -> type == 'b') && !(map -> lane -> obstacle[u])) || ((map -> lane -> type == 'l') && !(map -> lane -> obstacle[u]))){
         switch(sens){
             case 1://-y
                 return y;
