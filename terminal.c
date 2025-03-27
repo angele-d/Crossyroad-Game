@@ -372,7 +372,7 @@ void afficher_bande_de_couleur(void) {
             mortPerso = true;
             mvprintw(15, 10, "Voici votre score : %d",score);
             mvprintw(16, 10, "Voici vos pièces : %d",coin);
-            mvprintw(18, 10, "Appuyer sur 'q' pour quitter");
+            mvprintw(18, 10, "Appuyer sur 'Entrée' pour revenir au menu");
             refresh();
         }
         else{
@@ -381,8 +381,14 @@ void afficher_bande_de_couleur(void) {
         }
     }
     removeMap(map);
-    }
+}
 
+void menu(void){
+    mvprintw(16, 10, "Que voulez-vous faire ?");
+    mvprintw(17, 10, "1 - Jouer");
+    mvprintw(18, 10, "2 - Quitter");
+}
+    
 int main(void) {
     srand(time(NULL));
     // Initialise l'écran
@@ -406,7 +412,13 @@ int main(void) {
     raw();
     // Active les flèches
     keypad(stdscr, TRUE);
-    afficher_bande_de_couleur();
+    int ch;
+    menu();
+    while (((ch = getch()) != '2')) {
+        afficher_bande_de_couleur();
+        clear();
+        menu();
+    }
     // Termine la session ncurses et restaure l'état du terminal
     endwin();
     return 0;
