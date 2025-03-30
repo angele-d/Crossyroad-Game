@@ -56,4 +56,4 @@ run_test_lanes: test_lanes
 	./test_lanes
 
 clean:
-	rm -f structures affichage fond terminal test_structures *.o *.h.pch *.h.gch
+	rm -f structures affichage fond terminal test_structures test_lanes *.o *.h.pch *.h.gch
