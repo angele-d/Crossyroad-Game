@@ -18,16 +18,28 @@ Lane* lane;
 struct map* next;
 } Map;
 
+//EMPTY
 bool emptyMap(Map* map);
 bool emptyLane(Lane* lane);
+
+//CREATE
 float* createCoords(float inter);
 Lane* createLane(char type, bool direction, int speed, int spacing,int length, bool* coin, bool* obstacle);
-void removeLane(Lane* lane);
 Map* createMap(void);
-void removeMap(Map* map);
+
+//OTHERS
 Map* addLaneToMap(Map* map, Lane* lane);
-void removeLaneFromMap(Map* map);
 int nbrLane(Map* map);
+
+//REMOVE
+void removeLane(Lane* lane);
+void removeLaneFromMap(Map* map);
+void removeMap(Map* map);
+
+//PRINT
+void printLane(Lane* lane);
+void printMap(Map* map);
+
 
 
 #endif

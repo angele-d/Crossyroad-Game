@@ -4,6 +4,8 @@
 #include <math.h>
 #include "structures.h"
 
+// ----- EMPTY -----
+
 bool emptyMap(Map* map){
     return ((map->lane == NULL) && (map->next == NULL));
 }
@@ -11,6 +13,8 @@ bool emptyMap(Map* map){
 bool emptyLane(Lane* lane){
     return (lane == NULL);
 }
+
+// ----- CREATE -----
 
 float* createCoords(float inter){
     float* coords = malloc(sizeof(float)*15);
@@ -44,23 +48,14 @@ Lane* createLane(char type, bool direction, int speed, int spacing,int length, b
     return newlane;
 }
 
-void removeLane(Lane* lane){
-    if(lane == NULL){
-        free(lane);
-        return;
-    }
-    free(lane->coin);
-    free(lane->obstacle);
-    free(lane->coords);
-    free(lane);
-}
-
 Map* createMap(void){
     Map* map = malloc(sizeof(Map));
     map->lane = NULL;
     map->next = NULL;
     return map;
 }
+
+// ----- OTHERS -----
 
 /*
 Derniere lane ajoutee = celle tout en haut
@@ -90,6 +85,19 @@ int nbrLane(Map* map){
     return i+1;
 }
 
+// ----- REMOVE -----
+
+void removeLane(Lane* lane){
+    if(lane == NULL){
+        free(lane);
+        return;
+    }
+    free(lane->coin);
+    free(lane->obstacle);
+    free(lane->coords);
+    free(lane);
+}
+
 void removeLaneFromMap(Map* map){
     if(emptyMap(map)){
         fprintf(stderr, "removeLaneFromMap: Map vide\n");
@@ -108,7 +116,6 @@ void removeLaneFromMap(Map* map){
     }
 }
 
-
 void removeMap(Map* map){
     if(emptyMap(map)){
         free(map);
@@ -118,8 +125,41 @@ void removeMap(Map* map){
     {
         removeLaneFromMap(map);
     }
-    if(emptyMap(map)){
+    if(map->lane != NULL){
         removeLane(map->lane);
     }
     free(map);
+}
+
+// ----- PRINT -----
+
+void printLane(Lane* lane){
+    if(lane == NULL){return;}
+    printf("type: %c | direction: %d | speed: %d | spacing: %d | lenObstacle: %d\n",
+    lane->type, lane->direction,lane->speed,lane->spacing,lane->lenObstacle);
+    printf("Coord: %f",lane->coords[0]);
+    for(int i = 1; i < 15; i++){printf("; %f",lane->coords[i]);}
+    printf("\nCoin: %d",lane->coin[0]);
+    for(int i = 1; i < 15; i++){printf("; %d",lane->coin[i]);}
+    printf("\nObstacle: %d",lane->obstacle[0]);
+    for(int i = 1; i < 15; i++){printf("; %d",lane->obstacle[i]);}
+    printf("\n");
+}
+
+void printMap(Map* map){
+    if(emptyMap(map)){
+        printf("Empty Map\n");
+        return;
+    }
+    int nbLane = 1;
+    while(map->next != NULL){
+        printf("Lane %d:\n",nbLane);
+        printLane(map->lane);
+        map = map->next;
+        nbLane += 1;
+    }
+    if(map->lane != NULL){
+        printf("Lane %d:\n",nbLane);
+        printLane(map->lane);
+    }
 }
