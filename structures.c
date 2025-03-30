@@ -107,7 +107,6 @@ void removeLaneFromMap(Map* map){
         removeLane(map->next->lane);
         free(map->next);
         map->next = NULL;    
-          
     }
 }
 
@@ -117,7 +116,7 @@ void removeMap(Map* map){
     {
         removeLaneFromMap(map);
     }
-    if(!emptyMap(map)){
+    if(emptyMap(map)){
         removeLane(map->lane);
     }
     free(map);
