@@ -12,9 +12,8 @@ bool emptyLane(Lane* lane){
     return (lane == NULL);
 }
 
-Coords* createCoords(float inter){
-    Coords* c = malloc(sizeof(Coords));
-    c->tab = malloc(sizeof(float)*15);
+float* createCoords(float inter){
+    float* coords = malloc(sizeof(float)*15);
     int startpoint = rand()%150;
     int n;
     if(inter < 1.){
@@ -24,16 +23,11 @@ Coords* createCoords(float inter){
         n = 150. / inter;
     }
     for(int i = 0; i < n; i++){
-        c->tab[i] = fmod(startpoint + i*inter,150.);
+        coords[i] = fmod(startpoint + i*inter,150.);
     }
     for(int i = n; i<10;i++){
-        c->tab[i] = -1. ;}
-    return c;
-}
-
-void removeCoords(Coords* c){
-    free(c->tab);
-    free(c);
+        coords[i] = -1. ;}
+    return coords;
 }
 
 Lane* createLane(char type, bool direction, int speed, int spacing,int length, bool* coin, bool* obstacle){
@@ -44,7 +38,7 @@ Lane* createLane(char type, bool direction, int speed, int spacing,int length, b
     newlane->spacing = spacing;
     newlane->lenObstacle= length;
     float inter = 3* spacing * 5 * 4 * length; // ? Cette formule sort de mon postérieur 
-    newlane->c = createCoords(inter); // * createCoords est fait directement dans la fonction pas besoin de passer les coordonnées en paramètre.
+    newlane->coords = createCoords(inter); // * createCoords est fait directement dans la fonction pas besoin de passer les coordonnées en paramètre.
     newlane->coin = coin;
     newlane->obstacle = obstacle;
     return newlane;
@@ -57,7 +51,7 @@ void removeLane(Lane* lane){
     }
     free(lane->coin);
     free(lane->obstacle);
-    removeCoords(lane->c);
+    free(lane->coords);
     free(lane);
 }
 

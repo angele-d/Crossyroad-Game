@@ -5,8 +5,8 @@
 
 
 int main(void){
-    Coords* c = createCoords(20);
-    removeCoords(c);
+    float* coords = createCoords(20);
+    free(coords);
 
     bool* tab1 = malloc(sizeof(bool)*2); tab1[0]=false; tab1[1]=false;
     bool* tab2 = malloc(sizeof(bool)*2); tab2[0]=false; tab2[1]=false;

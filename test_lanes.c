@@ -5,8 +5,8 @@
 void printLane(Lane* lane){
     printf("type: %c | direction: %d | speed: %d | spacing: %d | lenObstacle: %d\n",
     lane->type, lane->direction,lane->speed,lane->spacing,lane->lenObstacle);
-    printf("Coord: %f",lane->c->tab[0]);
-    for(int i = 1; i < VIEWLENGTH; i++){printf("; %f",lane->c->tab[i]);}
+    printf("Coord: %f",lane->coords[0]);
+    for(int i = 1; i < VIEWLENGTH; i++){printf("; %f",lane->coords[i]);}
     printf("\nCoin: %d",lane->coin[0]);
     for(int i = 1; i < VIEWLENGTH; i++){printf("; %d",lane->coin[i]);}
     printf("\nObstacle: %d",lane->obstacle[0]);

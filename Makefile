@@ -8,11 +8,11 @@ CC = gcc
 all: 
 
 structures: structures.o
-	$(CC) -o  structures $(FL) structures.o
+	$(CC) $(FL) structures.o -lm -o structures
 structures.o: structures.c structures.h
 	$(CC) -c $(CFLAGS) structures.c structures.h
 test_structures: structures.o test_structures.o
-	$(CC) -o test_structures $(FL) structures.o test_structures.o
+	$(CC) $(FL) structures.o test_structures.o -lm -o test_structures
 test_structures.o: test_structures.c
 	$(CC) -c $(CFLAGS) test_structures.c
 

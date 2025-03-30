@@ -57,7 +57,7 @@ Lane* generePrairie(Map* map,int score){
         }        
     }
 
-    Lane* gen = createLane('p', true, 0, 0,0,coin,obstacle);
+    Lane* gen = createLane('p', true, 0, 0, 0,coin,obstacle);
     return gen;       
 }
 
@@ -274,7 +274,7 @@ Lane* genereRondins(Map* map, int score){
 }
 
 void updateLane(Lane* l ,int time){
-    float * tab = l->c->tab;
+    float * tab = l->coords;
     for(int i = 0;i<10;i++){
         if(tab[i] != -1.){
             if(l->direction){
