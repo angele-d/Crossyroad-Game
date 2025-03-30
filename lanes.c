@@ -284,7 +284,7 @@ Lane* genereRondins(Map* map, int score){
 }
 
 void updateLane(Lane* l ,int time){
-    float * tab = l->c;
+    float * tab = l->c->tab;
     for(int i = 0;i<10;i++){
         if(tab[i] != -1.){
             if(l->direction){
