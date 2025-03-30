@@ -51,6 +51,10 @@ Lane* createLane(char type, bool direction, int speed, int spacing,int length, b
 }
 
 void removeLane(Lane* lane){
+    if(lane == NULL){
+        free(lane);
+        return;
+    }
     free(lane->coin);
     free(lane->obstacle);
     removeCoords(lane->c);
@@ -112,6 +116,10 @@ void removeLaneFromMap(Map* map){
 
 
 void removeMap(Map* map){
+    if(emptyMap(map)){
+        free(map);
+        return;
+    }
     while(map->next != NULL)
     {
         removeLaneFromMap(map);

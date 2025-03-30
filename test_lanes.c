@@ -5,21 +5,29 @@
 void printLane(Lane* lane){
     printf("type: %c | direction: %d | speed: %d | spacing: %d | lenObstacle: %d\n",
     lane->type, lane->direction,lane->speed,lane->spacing,lane->lenObstacle);
-    printf("Coord: ");
-    for(int i = 0; i < )
+    printf("Coord: %f",lane->c->tab[0]);
+    for(int i = 1; i < VIEWLENGTH; i++){printf("; %f",lane->c->tab[i]);}
+    printf("\nCoin: %d",lane->coin[0]);
+    for(int i = 1; i < VIEWLENGTH; i++){printf("; %d",lane->coin[i]);}
+    printf("\nObstacle: %d",lane->obstacle[0]);
+    for(int i = 1; i < VIEWLENGTH; i++){printf("; %d",lane->obstacle[i]);}
+    printf("\n");
 }
 
 void printMap(Map* map){
-    int nbLigne = 0;
+    int nbLane = 1;
     while(!emptyMap(map)){
-        printf("Ligne %d:\n",nbLigne);
-        printLigne(map->lane);
+        printf("GOES HERE\n");
+        printf("Lane %d:\n",nbLane);
+        printLane(map->lane);
         map = map->next;
+        nbLane += 1;
     }
 }
 
 int main(){
-    Map* map = startMap();
+    Map* map = createMap();
+    printMap(map);
     removeMap(map);
     return 0;
 }
