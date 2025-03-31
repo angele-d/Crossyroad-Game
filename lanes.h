@@ -6,7 +6,7 @@
 #define VIEWLENGTH 15
 #define NbLanePerMap 15 //Nb de lanes à chaque fois dans la map
 #define IndiceInLane(i) (3<=i && i<=11) //Utile pour spawn coin
-#define FreqSpawnCoin (3*LANELENGTH)
+#define FreqSpawnCoin (2*LANELENGTH)
 #define VitesseA 1
 #define VitesseB 2
 #define VitesseC 3
@@ -22,6 +22,7 @@ Lane* genereRivièreLylipad(Map* map,int score);
 
 int speedProba(char laneType, int score);
 int spacingProba(char laneType, int score);
+int lenObstacleProba(int score);
 char laneProba(int score);
 
 Lane* genereRoute(Map* map, int score);

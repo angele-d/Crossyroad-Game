@@ -42,7 +42,7 @@ Lane* generePrairie(Map* map,int score){
             }
             while(!pass){
                 int way = (rand()%LANELENGTH) + 3; // ! DO NOT MODIFY UNLESS YOU KNOW WHAT YOU ARE DOING
-                coin[way] = (rand()%(FreqSpawnCoin) == 1);
+                coin[way] = ((rand()%(FreqSpawnCoin) == 1) && IndiceInLane(way));
                 obstacle[way] = false;
                 pass = pass || (!obstacle[way] && !((Prev->obstacle)[way]));
             }
@@ -51,8 +51,8 @@ Lane* generePrairie(Map* map,int score){
     else{
         bool pass = false;
         for(int i = 0; i<VIEWLENGTH;i++){
-            obstacle[i] = (rand()%(VIEWLENGTH - (score/300))) == 1; //!Il y a un monde ou cela génére une lane pleine d'arbre, edge case a fix.
-            coin[i] = ((rand()%(FreqSpawnCoin) == 1) && !obstacle[i]);
+            obstacle[i] = (rand()%(VIEWLENGTH - (score/300)) == 1); //!Il y a un monde ou cela génére une lane pleine d'arbre, edge case a fix.
+            coin[i] = ((rand()%(FreqSpawnCoin) == 1) && !obstacle[i] && IndiceInLane(i));
             pass = pass || ((!obstacle[i]) && IndiceInLane(i));
         }        
     }
@@ -72,7 +72,7 @@ Lane* genereTrain(void){
     bool* obstacle = malloc(sizeof(bool)*VIEWLENGTH);
     bool direction = (rand()%2 == 1);
     for(int i = 0; i < VIEWLENGTH; i++){
-        coin[i] = (rand()%(FreqSpawnCoin) == 1 && IndiceInLane(i));
+        coin[i] = ((rand()%(FreqSpawnCoin) == 1) && IndiceInLane(i));
         obstacle[i] = false; //Pas d'obstacle si passe pas
     }
     Lane* gen = createLane('t',direction,10,10,0,coin,obstacle);
@@ -197,6 +197,16 @@ int spacingProba(char laneType, int score){
     }
 }
 
+int lenObstacleProba(int score){
+    int random = rand()%100+1;
+    // Entre 1 et 25 -> Taille 1 = 25%
+    // Entre 26 et 75 -> Taille 2 = 50%
+    // Entre 76 et 100 -> Taille 3 = 25%
+    if(BETWEEN(random,1,25)){return 1;} 
+    if(BETWEEN(random,26,75)){return 2;}
+    else{return 3;}
+}
+
 // ! Ne prend pas en compte le score 
 char laneProba(int score){
     int random = rand()%100+1;
@@ -224,7 +234,7 @@ Lane* genereRoute(Map* map, int score){
     Lane* previous = map->lane;
     Lane* bprevious = (map->next)->lane;
     bool direction = rand()%2;
-    int lenObstacle = rand()%3+1;
+    int lenObstacle = lenObstacleProba(score);
     int speed = speedProba('r',score);
     int spacing = spacingProba('r',score);
     //On veut pas 3 lanes de meme param d'affile -> chgt de speed
@@ -238,11 +248,13 @@ Lane* genereRoute(Map* map, int score){
         }
     }
     bool* coin = malloc((sizeof(bool))*VIEWLENGTH);
+    bool* obstacle = malloc(sizeof(bool)*VIEWLENGTH);
     for(int i = 0; i < VIEWLENGTH; i++){
-        coin[i] = (rand()%(FreqSpawnCoin) == 1 && IndiceInLane(i));
+        coin[i] = ((rand()%(FreqSpawnCoin) == 1) && IndiceInLane(i));
+        obstacle[i] = false;
     }
 
-    return createLane('r',direction,speed,spacing,lenObstacle,coin,NULL);
+    return createLane('r',direction,speed,spacing,lenObstacle,coin,obstacle);
 }
 
 
@@ -269,8 +281,14 @@ Lane* genereRondins(Map* map, int score){
             direction = !direction;    
         }
     }
+    bool* coin = malloc((sizeof(bool))*VIEWLENGTH);
+    bool* obstacle = malloc(sizeof(bool)*VIEWLENGTH);
+    for(int i = 0; i < VIEWLENGTH; i++){
+        coin[i] = false;
+        obstacle[i] = false;
+    }
     
-    return createLane('b', direction, speed, spacing, lenObstacle, NULL, NULL);
+    return createLane('b', direction, speed, spacing, lenObstacle, coin, obstacle);
 }
 
 void updateLane(Lane* l ,int time){
@@ -292,6 +310,7 @@ void updateMap(Map* map,int time){
         if((map->lane)->type== 'r' || ((map->lane)->type) == 'b'){
             updateLane(map->lane,time);
         }
+        map = map->next;
     }
 }
 
@@ -301,8 +320,8 @@ Lane* starterLane(){
     bool* obstacle = malloc(sizeof(bool)*VIEWLENGTH);
     for(int i = 0; i < VIEWLENGTH; i++){
         coin[i] = false;
-        if(i != 8){obstacle[i] = false;}
-        else{obstacle[i] = true;}
+        if(i != 7){obstacle[i] = true;}
+        else{obstacle[i] = false;}
     }
     Lane* lane = createLane('p', true, 0, 0, 0,coin,obstacle);
     return lane;

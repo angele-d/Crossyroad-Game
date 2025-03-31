@@ -16,20 +16,20 @@ bool emptyLane(Lane* lane){
 
 // ----- CREATE -----
 
-float* createCoords(float inter){
+float* createCoords(float intervalle){
     float* coords = malloc(sizeof(float)*15);
     int startpoint = rand()%150;
     int n;
-    if(inter < 1.){
+    if(intervalle < 1.){
         n = 10;
     }
     else{
-        n = 150. / inter;
+        n = 150. / intervalle;
     }
     for(int i = 0; i < n; i++){
-        coords[i] = fmod(startpoint + i*inter,150.);
+        coords[i] = fmod(startpoint + i*intervalle,150.);
     }
-    for(int i = n; i<10;i++){
+    for(int i = n; i<15;i++){
         coords[i] = -1. ;}
     return coords;
 }
@@ -41,8 +41,8 @@ Lane* createLane(char type, bool direction, int speed, int spacing,int length, b
     newlane->speed = speed;
     newlane->spacing = spacing;
     newlane->lenObstacle= length;
-    float inter = 3* spacing * 5 * 4 * length; // ? Cette formule sort de mon postérieur 
-    newlane->coords = createCoords(inter); // * createCoords est fait directement dans la fonction pas besoin de passer les coordonnées en paramètre.
+    float intervalle = 3* spacing * 5 * 4 * length; // ? Cette formule sort de mon postérieur 
+    newlane->coords = createCoords(intervalle); // * createCoords est fait directement dans la fonction pas besoin de passer les coordonnées en paramètre.
     newlane->coin = coin;
     newlane->obstacle = obstacle;
     return newlane;
@@ -134,6 +134,7 @@ void removeMap(Map* map){
 // ----- PRINT -----
 
 void printLane(Lane* lane){
+    printf("--------\n");
     if(lane == NULL){return;}
     printf("type: %c | direction: %d | speed: %d | spacing: %d | lenObstacle: %d\n",
     lane->type, lane->direction,lane->speed,lane->spacing,lane->lenObstacle);
@@ -143,10 +144,11 @@ void printLane(Lane* lane){
     for(int i = 1; i < 15; i++){printf("; %d",lane->coin[i]);}
     printf("\nObstacle: %d",lane->obstacle[0]);
     for(int i = 1; i < 15; i++){printf("; %d",lane->obstacle[i]);}
-    printf("\n");
+    printf("\n--------\n");
 }
 
-void printMap(Map* map){
+void printMap(Map* map){/*
+    Lane 1 = Lane du haut (derniere ajoutee)*/
     if(emptyMap(map)){
         printf("Empty Map\n");
         return;
