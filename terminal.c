@@ -286,6 +286,9 @@ int droit(Map* map,int x,int y,int sens){
                 return x;
             case 4://+x
                 return x;
+            default:
+                fprintf(stderr,"droit: switch case de if: cas non atteints\n");
+                return x;
         }
     }
     else{
@@ -298,6 +301,9 @@ int droit(Map* map,int x,int y,int sens){
                 return x - 1;
             case 4://+x
                 return x + 1;
+            default:
+                fprintf(stderr,"droit: switch case de else: cas non atteints\n");
+                return x+1;
         }
     }
 }

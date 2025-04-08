@@ -23,7 +23,7 @@ affichage: affichage.c
 
 
 terminal: terminal.c structures.o lanes.o
-	$(CC) terminal.c $(NCUR) $(FL) $(CFLAGS) -o terminal structures.o lanes.o
+	$(CC) terminal.c $(NCUR) $(FL) $(CFLAGS) structures.o lanes.o -lm -o terminal
 
 
 fond: fond.c
