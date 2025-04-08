@@ -333,7 +333,7 @@ Map* startMap(){ //On part sur NbLanesPerMap lanes
     map = addLaneToMap(map,starterLane());
     map = addLaneToMap(map,starterLane());
     int tempNbLanes = 3;
-    while (tempNbLanes < NbLanePerMap){
+    while (tempNbLanes < NbLanesPerMap){
         char nextLaneType = laneProba(0);
         switch (nextLaneType)
         {

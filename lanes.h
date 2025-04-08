@@ -4,7 +4,7 @@
 
 #define LANELENGTH 9
 #define VIEWLENGTH 15
-#define NbLanePerMap 15 //Nb de lanes à chaque fois dans la map
+#define NbLanesPerMap 15 //Nb de lanes à chaque fois dans la map
 #define IndiceInLane(i) (3<=i && i<=11) //Utile pour spawn coin
 #define FreqSpawnCoin (2*LANELENGTH)
 #define VitesseA 1
