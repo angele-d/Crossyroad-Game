@@ -7,6 +7,7 @@
 
 #define LANELENG 21
 
+//////////////////////Cette fonction est désormais inutile (Elisa je te laisserai la supprimer après avoir verif)
 // Génère un nombre aléatoire de 0 à 4 pour définir une lane
 Lane *genereLane(void){
     int nbr = rand()%5;
@@ -50,25 +51,22 @@ Lane *genereLane(void){
 
 // Fonction pour générer ce qui se trouve sur le type
 Lane* genereTypeLane(Map*map, int score){
-    Lane *lane = genereLane();
-    switch (lane -> type) {
+    char laneType = laneProba(score);
+    switch (laneType) {
         case 'p': // Prairie
-            lane = generePrairie(map,score);
-            break;
+            return generePrairie(map,score);
         case 'l': // Lilypad
-            lane = genereRivièreLylipad(map,score);
-            break;
+            return genereRivièreLylipad(map,score);
         case 't': // Train
-            lane = genereTrain();
-            break;
+            return genereTrain();
         case 'r': // Voiture
-            lane = genereRoute(map, score);
-            break;
+            return genereRoute(map, score);
         case 'b': // Rondins
-            lane = genereRondins(map, score);
-            break;
+            return genereRondins(map, score);
+        default:
+            fprintf(stderr,"genereTypeLane: laneType ne correspond pas à un type connu\n");
+            return generePrairie(map,score);
     }
-    return lane;
 }
 
 void coin(Lane* lane, int i){
@@ -317,7 +315,7 @@ void afficher_bande_de_couleur(void) {
         map = deb(map);
     }
 
-    
+
     int x = 10;
     int y = 7;
     // Nettoie l'écran
