@@ -5,71 +5,6 @@
 #include <unistd.h>
 #include "lanes.h"
 
-//////////////////////Cette fonction est désormais inutile (Elisa je te laisserai la supprimer après avoir verif)
-#define LANELENG 21
-
-//////////////////////Cette fonction est désormais inutile (Elisa je te laisserai la supprimer après avoir verif)
-// Génère un nombre aléatoire de 0 à 4 pour définir une lane
-Lane *genereLane(void){
-    int nbr = rand()%5;
-    Lane* lane;
-    bool* coin = malloc((sizeof(bool))*LANELENG);
-    bool* obstacle = malloc(sizeof(bool)*LANELENG);
-    for(int i=0;i<VIEWLENGTH;i++){
-        if(nbr == 1 || nbr == 4){
-            if((i+1)%3 == 0){
-                obstacle[i]=true;
-                coin[i]=false;
-            }
-        }
-        else if(i%3 == 0){
-            obstacle[i]=true;
-            coin[i]=false;
-        }
-        else{
-            obstacle[i]=false;
-            coin[i]=true;
-        }
-        
-    }
-    if(nbr==0){
-        lane = createLane('p', true, 1, 1, 1, coin, obstacle);
-    }
-    else if(nbr==1){
-        lane = createLane('l', true, 1, 1, 1, coin, obstacle);
-    }
-    else if(nbr==2){
-        lane = createLane('t', true, 1, 1, 1, coin, obstacle);
-    }
-    else if(nbr==3){
-        lane = createLane('r', true, 1, 1, 1, coin, obstacle);
-    }
-    else {
-        lane = createLane('b', true, 1, 1, 1, coin, obstacle);
-    }
-    return lane;
-}
-
-// Fonction pour générer ce qui se trouve sur le type
-Lane* genereTypeLane(Map*map, int score){
-    char laneType = laneProba(score);
-    switch (laneType) {
-        case 'p': // Prairie
-            return generePrairie(map,score);
-        case 'l': // Lilypad
-            return genereRivièreLylipad(map,score);
-        case 't': // Train
-            return genereTrain();
-        case 'r': // Voiture
-            return genereRoute(map, score);
-        case 'b': // Rondins
-            return genereRondins(map, score);
-        default:
-            fprintf(stderr,"genereTypeLane: laneType ne correspond pas à un type connu\n");
-            return generePrairie(map,score);
-    }
-}
-
 void coin(Lane* lane, int i){
     for(int x=0;x<VIEWLENGTH;x++){
         if((lane -> coin)[x]){
@@ -214,7 +149,6 @@ void deplacement(int x, int y,Map *map){
         return;
     }
     while(map->next != NULL){
-        // Si le poulet est sur cette ligne
         attron(COLOR_PAIR(couleur(map -> lane)));
         mvprintw(i, 0, "                     ");
         obstaType(i,map->lane);
@@ -255,19 +189,6 @@ Map* fond_defil(Map *map,int y, int x,int score) {
     removeLaneFromMap(map);
     // Fait défiler avec la nouvelle map
     deplacement(x,y, map);
-    return map;
-}
-
-//////////////////////Cette fonction est désormais inutile (Elisa je te laisserai la supprimer après avoir verif)
-Map* deb(Map* map){
-    bool* coin = malloc((sizeof(bool))*LANELENG);
-    bool* obstacle = malloc(sizeof(bool)*LANELENG);
-    for(int i=0;i<VIEWLENGTH;i++){
-        coin[i]=false;
-        obstacle[i]=false;
-    }
-    Lane *deb = createLane('p', true, 1, 1, 1, coin, obstacle);
-    map = addLaneToMap(map, deb);
     return map;
 }
 
@@ -340,7 +261,7 @@ void afficher_bande_de_couleur(void) {
     // Nettoie l'écran
     clear();
 
-    for (int i = 0; i < 15; i++) {
+    for (int i = 0; i < VIEWLENGTH; i++) {
         attron(COLOR_PAIR(couleur(map -> lane)));
         if(i == 7){
             mvprintw(i, 0, "          x          ");
@@ -356,7 +277,7 @@ void afficher_bande_de_couleur(void) {
     bool mortPerso = false;
     // Continue jusqu'à ce que l'utilisateur appuie sur 'q'
     while (((ch = getch()) != 'q') && !mortPerso) {
-        if(x < 1 || x > 19 || y > 14){
+        if(x < 1 || x > 14 || y > 14){
             break;
         }
         // Fait défiler une fois sur deux
