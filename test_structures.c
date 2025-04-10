@@ -5,15 +5,21 @@
 
 
 int main(void){
-    Coords* c = createCoords(20);
-    removeCoords(c);
+    float* coords = createCoords(20);
+    free(coords);
 
-    bool* tab1 = malloc(sizeof(bool)*2); tab1[0]=false; tab1[1]=false;
-    bool* tab2 = malloc(sizeof(bool)*2); tab2[0]=false; tab2[1]=false;
-    bool* tab1a = malloc(sizeof(bool)*2); tab1a[0]=false; tab1a[1]=false;
-    bool* tab2a = malloc(sizeof(bool)*2); tab2a[0]=false; tab2a[1]=false;
-    bool* tab1b = malloc(sizeof(bool)*2); tab1b[0]=false; tab1b[1]=false;
-    bool* tab2b = malloc(sizeof(bool)*2); tab2b[0]=false; tab2b[1]=false;
+    bool* tab1 = malloc(sizeof(bool)*15); 
+    for(int i=0;i<15;i++){tab1[i] = false;}
+    bool* tab2 = malloc(sizeof(bool)*15);
+    for(int i=0;i<15;i++){tab2[i] = false;}
+    bool* tab1a = malloc(sizeof(bool)*15);
+    for(int i=0;i<15;i++){tab1a[i] = false;}
+    bool* tab2a = malloc(sizeof(bool)*15);
+    for(int i=0;i<15;i++){tab2a[i] = false;}
+    bool* tab1b = malloc(sizeof(bool)*15);
+    for(int i=0;i<15;i++){tab1b[i] = false;}
+    bool* tab2b = malloc(sizeof(bool)*15);
+    for(int i=0;i<15;i++){tab2b[i] = false;}
     Lane* lane = createLane('p',false,1,1,1,tab1,tab2);
     Lane* lanea = createLane('p',false,1,1,1,tab1a,tab2a);
     Lane* laneb = createLane('p',false,1,1,1,tab1b,tab2b);
@@ -21,14 +27,17 @@ int main(void){
     Map* map = createMap();
     printf("%d \n",emptyMap(map));
     printf("%d \n",emptyLane(map->lane));
-    
     map = addLaneToMap(map,lanea);
-    removeLaneFromMap(map);
     map = addLaneToMap(map,lane);
     removeLaneFromMap(map);
+    removeLaneFromMap(map);
     map = addLaneToMap(map,laneb);
+    
     printf("%d \n",emptyMap(map));
-    printf("%d \n",emptyLane(map->lane));
+    printMap(map);
     removeMap(map);
+    //removeLane(lane);
+    //removeLane(lanea);
+    //removeLane(laneb);
     return 0;
 }

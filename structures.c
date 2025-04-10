@@ -4,6 +4,8 @@
 #include <math.h>
 #include "structures.h"
 
+// ----- EMPTY -----
+
 bool emptyMap(Map* map){
     return ((map->lane == NULL) && (map->next == NULL));
 }
@@ -12,28 +14,24 @@ bool emptyLane(Lane* lane){
     return (lane == NULL);
 }
 
-Coords* createCoords(float inter){
-    Coords* c = malloc(sizeof(Coords));
-    c->tab = malloc(sizeof(float)*15);
+// ----- CREATE -----
+
+float* createCoords(float intervalle){
+    float* coords = malloc(sizeof(float)*15);
     int startpoint = rand()%150;
     int n;
-    if(inter < 1.){
+    if(intervalle < 1.){
         n = 10;
     }
     else{
-        n = 150. / inter;
+        n = 150. / intervalle;
     }
     for(int i = 0; i < n; i++){
-        c->tab[i] = fmod(startpoint + i*inter,150.);
+        coords[i] = fmod(startpoint + i*intervalle,150.);
     }
-    for(int i = n; i<10;i++){
-        c->tab[i] = -1. ;}
-    return c;
-}
-
-void removeCoords(Coords* c){
-    free(c->tab);
-    free(c);
+    for(int i = n; i<15;i++){
+        coords[i] = -1. ;}
+    return coords;
 }
 
 Lane* createLane(char type, bool direction, int speed, int spacing,int length, bool* coin, bool* obstacle){
@@ -43,18 +41,11 @@ Lane* createLane(char type, bool direction, int speed, int spacing,int length, b
     newlane->speed = speed;
     newlane->spacing = spacing;
     newlane->lenObstacle= length;
-    float inter = 3* spacing * 5 * 4 * length; // ? Cette formule sort de mon postérieur 
-    newlane->c = createCoords(inter); // * createCoords est fait directement dans la fonction pas besoin de passer les coordonnées en paramètre.
+    float intervalle = 3* spacing * 5 * 4 * length; // ? Cette formule sort de mon postérieur 
+    newlane->coords = createCoords(intervalle); // * createCoords est fait directement dans la fonction pas besoin de passer les coordonnées en paramètre.
     newlane->coin = coin;
     newlane->obstacle = obstacle;
     return newlane;
-}
-
-void removeLane(Lane* lane){
-    free(lane->coin);
-    free(lane->obstacle);
-    removeCoords(lane->c);
-    free(lane);
 }
 
 Map* createMap(void){
@@ -63,6 +54,8 @@ Map* createMap(void){
     map->next = NULL;
     return map;
 }
+
+// ----- OTHERS -----
 
 /*
 Derniere lane ajoutee = celle tout en haut
@@ -92,6 +85,19 @@ int nbrLane(Map* map){
     return i+1;
 }
 
+// ----- REMOVE -----
+
+void removeLane(Lane* lane){
+    if(lane == NULL){
+        free(lane);
+        return;
+    }
+    free(lane->coin);
+    free(lane->obstacle);
+    free(lane->coords);
+    free(lane);
+}
+
 void removeLaneFromMap(Map* map){
     if(emptyMap(map)){
         fprintf(stderr, "removeLaneFromMap: Map vide\n");
@@ -107,18 +113,55 @@ void removeLaneFromMap(Map* map){
         removeLane(map->next->lane);
         free(map->next);
         map->next = NULL;    
-          
     }
 }
 
-
 void removeMap(Map* map){
+    if(emptyMap(map)){
+        free(map);
+        return;
+    }
     while(map->next != NULL)
     {
         removeLaneFromMap(map);
     }
-    if(!emptyMap(map)){
+    if(map->lane != NULL){
         removeLane(map->lane);
     }
     free(map);
+}
+
+// ----- PRINT -----
+
+void printLane(Lane* lane){
+    printf("--------\n");
+    if(lane == NULL){return;}
+    printf("type: %c | direction: %d | speed: %d | spacing: %d | lenObstacle: %d\n",
+    lane->type, lane->direction,lane->speed,lane->spacing,lane->lenObstacle);
+    printf("Coord: %f",lane->coords[0]);
+    for(int i = 1; i < 15; i++){printf("; %f",lane->coords[i]);}
+    printf("\nCoin: %d",lane->coin[0]);
+    for(int i = 1; i < 15; i++){printf("; %d",lane->coin[i]);}
+    printf("\nObstacle: %d",lane->obstacle[0]);
+    for(int i = 1; i < 15; i++){printf("; %d",lane->obstacle[i]);}
+    printf("\n--------\n");
+}
+
+void printMap(Map* map){/*
+    Lane 1 = Lane du haut (derniere ajoutee)*/
+    if(emptyMap(map)){
+        printf("Empty Map\n");
+        return;
+    }
+    int nbLane = 1;
+    while(map->next != NULL){
+        printf("Lane %d:\n",nbLane);
+        printLane(map->lane);
+        map = map->next;
+        nbLane += 1;
+    }
+    if(map->lane != NULL){
+        printf("Lane %d:\n",nbLane);
+        printLane(map->lane);
+    }
 }

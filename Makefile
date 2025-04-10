@@ -3,16 +3,16 @@ FL = -fsanitize=address
 SDLFLAGS= $(shell sdl2-config --cflags --libs)
 IMA=-lSDL2_image
 NCUR = -lncurses
-CC = clang
+CC = gcc
 
 all: 
 
 structures: structures.o
-	$(CC) -o  structures $(FL) structures.o
+	$(CC) $(FL) structures.o -lm -o structures
 structures.o: structures.c structures.h
 	$(CC) -c $(CFLAGS) structures.c structures.h
 test_structures: structures.o test_structures.o
-	$(CC) -o test_structures $(FL) structures.o test_structures.o
+	$(CC) $(FL) structures.o test_structures.o -lm -o test_structures
 test_structures.o: test_structures.c
 	$(CC) -c $(CFLAGS) test_structures.c
 
@@ -23,15 +23,20 @@ affichage: affichage.c
 
 
 terminal: terminal.c structures.o lanes.o
-	$(CC) terminal.c $(NCUR) $(FL) $(CFLAGS) -o terminal structures.o lanes.o
+	$(CC) terminal.c $(NCUR) $(FL) $(CFLAGS) structures.o lanes.o -lm -o terminal
 
 
 fond: fond.c
 	$(CC) fond.c $(SDLFLAGS) -lSDL2 $(IMA) $(FL) -o fond
 
-
-lanes.o: lanes.c structures.h
-	$(CC) -c $(CFLAGS) lanes.c
+lanes: lanes.o structures.o
+	$(CC) $(FL) lanes.o structures.o -lm -o lanes
+lanes.o: lanes.c lanes.h
+	$(CC) -c $(CFLAGS) lanes.c lanes.h
+test_lanes: lanes.o test_lanes.o structures.o
+	$(CC) $(FL) test_lanes.o lanes.o structures.o -lm -o test_lanes
+test_lanes.o: test_lanes.c
+	$(CC) -c $(CFLAGS) test_lanes.c
 
 
 run_struct:
@@ -42,9 +47,13 @@ run_terminal:
 	./terminal
 run_fond:
 	./fond
+run_lanes:
+	./lanes
 
 run_test_structures: test_structures
 	./test_structures
+run_test_lanes: test_lanes
+	./test_lanes
 
 clean:
-	rm -f structures affichage fond terminal test_structures *.o *.h.pch *.h.gch
+	rm -f structures affichage fond terminal test_structures test_lanes *.o *.h.pch *.h.gch
