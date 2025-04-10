@@ -293,7 +293,7 @@ Lane* genereRondins(Map* map, int score){
 
 void updateLane(Lane* l ,int time){
     float * tab = l->coords;
-    for(int i = 0;i<10;i++){
+    for(int i = 0;i<15;i++){
         if(tab[i] != -1.){
             if(l->direction){
                 tab[i] = fmod((tab[i] + (l->speed) * 0.001 * time),150);// 

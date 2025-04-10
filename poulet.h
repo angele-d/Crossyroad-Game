@@ -8,7 +8,7 @@ typedef struct poulet{
 
 Poulet * createPoulet(Lane* lane);
 void check_if_is_dead(Poulet* poulet); // ! To be called at each game update
-void update_pos_Poulet(Poulet* poulet); // ! To be called at each game update in case of rondins.
+void update_pos_Poulet(Poulet* poulet); // ! To be called at each game update to update the pos of the poulet in case of rondins, or to snap its position otherwise
 void kill_Poulet(Poulet* poulet);
 void move_left(Poulet* poulet);
 void move_right(Poulet* poulet);
