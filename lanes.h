@@ -31,7 +31,7 @@ Lane* genereRondins(Map* map, int score);
 void updateLane(Lane* l ,int time);
 void updateMap(Map* map,int time);
 
-bool * coords_to_obstacle(Lane* lane);
+bool * coordsToObstacle(Lane* lane);
 
 Lane* starterLane();
 Map* startMap();

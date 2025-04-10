@@ -314,7 +314,7 @@ void updateMap(Map* map,int time){
     }
 }
 
-bool * coords_to_obstacle(Lane* lane){
+bool * coordsToObstacle(Lane* lane){
     coords = lane->coords;
     len = lane->lenObstacle 
     bool* obstacle = calloc(sizeof(bool)*15); // ! This line might not work
