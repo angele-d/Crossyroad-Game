@@ -27,10 +27,10 @@ void check_if_is_dead(Poulet* poulet){ // ! To be called at each game update
     }
     if(lane->type == 'r'){
         tab = lane->coords;
-        spacing = lane->lenObstacle;
+        len = lane->lenObstacle;
         for(int i = 0; i< 15; i++){
             if(t[i] != -1.){
-                if(p->pos < t[i] && p->pos > (t[i] -10*spacing)){ //check if there's a collision between the poulet and the player.
+                if(p->pos < t[i] && p->pos > (t[i] -10*len)){ //check if there's a collision between the poulet and the player.
                     kill_Poulet(poulet);
                 }
             }
@@ -38,10 +38,10 @@ void check_if_is_dead(Poulet* poulet){ // ! To be called at each game update
     }
     if(lane->type== 'b'){
         tab = lane->coords;
-        spacing = lane->lenObstacle;
+        len = lane->lenObstacle;
         for(int i = 0; i< 15; i++){
             if(t[i] != -1.){
-                if(!(p->pos < t[i] && p->pos > (t[i] -10*spacing))){ //check if there's a collision between the poulet and the player.
+                if(!(p->pos < t[i] && p->pos > (t[i] -10*len))){ //check if there's a collision between the poulet and the player.
                     kill_Poulet(poulet);
                 }
             }
