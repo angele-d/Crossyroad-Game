@@ -5,6 +5,7 @@
 #include <unistd.h>
 #include "lanes.h"
 
+// Affiche les coins sur le terminal
 void coin(Lane* lane, int i){
     for(int x=0;x<VIEWLENGTH;x++){
         if((lane -> coin)[x]){
@@ -51,6 +52,7 @@ void coin(Lane* lane, int i){
     }
 }
 
+// Augmente le nombre de coin si le poulet va sur une case qui contient un coin
 int coinObt(Map* map,int x,int y,int coin){
     while(y>0){
         map = map -> next;
@@ -64,6 +66,8 @@ int coinObt(Map* map,int x,int y,int coin){
         return coin;
     }
 }
+
+// Regarde si le poulet est mort
 bool mort(Map* map,int x,int y){
     while(y>0){
         map = map -> next;
@@ -75,8 +79,9 @@ bool mort(Map* map,int x,int y){
     else{
         return !(map -> lane -> obstacle[x]);
     }
-} 
+}
 
+// Affiche les obstacles
 void obstaType(int i,Lane *lane){
     for(int x=0;x<VIEWLENGTH;x++){
         switch (lane -> type) {
@@ -172,12 +177,14 @@ Map* fond_defil(Map *map,int y, int x,int score) {
         break;
     case 'r':
         map = addLaneToMap(map,genereRoute(map,score));
+        coordsToObstacle(map -> lane);
         break;
     case 'l':
         map = addLaneToMap(map,genereRivièreLylipad(map,score));
         break;
     case 'b':
         map = addLaneToMap(map,genereRondins(map,score));
+        coordsToObstacle(map -> lane);
         break;
     case 't':
         map = addLaneToMap(map,genereTrain());
@@ -192,6 +199,7 @@ Map* fond_defil(Map *map,int y, int x,int score) {
     return map;
 }
 
+// Fait avancer si pas d'obstacle
 int droit(Map* map,int x,int y,int sens){
     int i;
     int u;
@@ -296,15 +304,12 @@ void afficher_bande_de_couleur(void) {
                 y = droit(map,x,y,1);
                 break;
             case KEY_DOWN:
-            //+
                 y = droit(map,x,y,2);
                 break;
             case KEY_LEFT:
-                //x -= 1;
                 x = droit(map,x,y,3);
                 break;
             case KEY_RIGHT:
-                //x += 1;
                 x = droit(map,x,y,4);
                 break;
             default:

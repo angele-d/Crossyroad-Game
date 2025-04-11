@@ -322,12 +322,14 @@ void coordsToObstacle(Lane* lane){
         if(coords[i] != -1.){
             int pos = coords[i]/10;
             for(int j=0; j<len;j++){
-                if(j-i >= 0){
+                if(j-i >= 0 && (pos-j) >=0 && (pos-j) < len){
                     obstacle[pos-j] = true;
                 }
             }
         }
     }
+    free(coords);
+    free(lane -> obstacle);
     lane -> obstacle = obstacle;
 }
 
