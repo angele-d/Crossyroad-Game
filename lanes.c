@@ -321,9 +321,21 @@ void coordsToObstacle(Lane* lane){
     for(int i = 0; i<VIEWLENGTH;i++){
         if(coords[i] != -1.){
             int pos = coords[i]/10;
-            for(int j=0; j<len;j++){
-                if(j-i >= 0 && (pos-j) >=0 && (pos-j) < len){
-                    obstacle[pos-j] = true;
+            if(len == 1){
+                obstacle[pos] = true;
+            }
+            else if(lane -> direction){
+                for(int j=0; j<len;j++){
+                    if(j-i >= 0 && (pos+j) >=0 && (pos+j) < len){
+                        obstacle[pos+j] = true;
+                    }
+                }
+            }
+            else{
+                for(int j=0; j<len;j++){
+                    if(j-i >= 0 && (pos-j) >=0 && (pos-j) < len){
+                        obstacle[pos-j] = true;
+                    }
                 }
             }
         }

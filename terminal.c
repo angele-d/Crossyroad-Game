@@ -155,7 +155,7 @@ void deplacement(int x, int y,Map *map){
     }
     while(map->next != NULL){
         attron(COLOR_PAIR(couleur(map -> lane)));
-        mvprintw(i, 0, "                     ");
+        mvprintw(i, 0, "               ");
         obstaType(i,map->lane);
         coin(map->lane,i);
         if(i==y){
@@ -170,33 +170,42 @@ void deplacement(int x, int y,Map *map){
 // Fait défiler le fond de couleur toutes les 2 commandes tapées
 Map* fond_defil(Map *map,int y, int x,int score) {
     char nextLaneType = laneProba(0);
-    switch (nextLaneType)
-    {
-    case 'p':
-        map = addLaneToMap(map,generePrairie(map,score));
-        break;
-    case 'r':
-        map = addLaneToMap(map,genereRoute(map,score));
-        coordsToObstacle(map -> lane);
-        break;
-    case 'l':
-        map = addLaneToMap(map,genereRivièreLylipad(map,score));
-        break;
-    case 'b':
-        map = addLaneToMap(map,genereRondins(map,score));
-        coordsToObstacle(map -> lane);
-        break;
-    case 't':
-        map = addLaneToMap(map,genereTrain());
-        break;    
-    default:
-        fprintf(stderr,"fond_defil(): switch case: Type non connu\n");
-        break;
+    switch (nextLaneType){
+        case 'p':
+            map = addLaneToMap(map,generePrairie(map,score));
+            break;
+        case 'r':
+            map = addLaneToMap(map,genereRoute(map,score));
+            coordsToObstacle(map -> lane);
+            break;
+        case 'l':
+            map = addLaneToMap(map,genereRivièreLylipad(map,score));
+            break;
+        case 'b':
+            map = addLaneToMap(map,genereRondins(map,score));
+            coordsToObstacle(map -> lane);
+            break;
+        case 't':
+            map = addLaneToMap(map,genereTrain());
+            break;    
+        default:
+            fprintf(stderr,"fond_defil(): switch case: Type non connu\n");
+            break;
     }
     removeLaneFromMap(map);
     // Fait défiler avec la nouvelle map
     deplacement(x,y, map);
     return map;
+}
+
+void avancement(Map* map){
+    updateMap(map,1000);
+    while(map != NULL){
+        if(map -> lane -> type == 'r' || map -> lane -> type == 'b'){
+            coordsToObstacle(map->lane);
+        }
+        map = map -> next;
+    }
 }
 
 // Fait avancer si pas d'obstacle
@@ -264,7 +273,7 @@ void afficher_bande_de_couleur(void) {
     Map *map = startMap();
 
 
-    int x = 10;
+    int x = 7;
     int y = 12;
     // Nettoie l'écran
     clear();
@@ -289,7 +298,8 @@ void afficher_bande_de_couleur(void) {
         else{
             passe += 1;
         }
-        if(x < 1 || x > 19 || y > 13 || y < 2){
+        avancement(map);
+        if(x < 1 || x > 13 || y > 13 || y < 1){
             break;
         }
         // Regarde les commandes entrées
