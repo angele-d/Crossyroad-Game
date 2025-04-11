@@ -276,7 +276,7 @@ void afficher_bande_de_couleur(void) {
     bool mortPerso = false;
     // Continue jusqu'à ce que l'utilisateur appuie sur 'q'
     while (((ch = getch()) != 'q') && !mortPerso) {
-        if(x < 1 || x > 14 || y > 14 || y < 1){
+        if(x < 1 || x > 19 || y > 13 || y < 2){
             break;
         }
         // Fait défiler une fois sur deux
@@ -288,6 +288,9 @@ void afficher_bande_de_couleur(void) {
         }
         else{
             passe += 1;
+        }
+        if(x < 1 || x > 19 || y > 13 || y < 2){
+            break;
         }
         // Regarde les commandes entrées
         switch (ch) {
@@ -308,18 +311,19 @@ void afficher_bande_de_couleur(void) {
         }
         coin = coinObt(map,x,y,coin);
         if(mort(map,x,y)){
-            clear();
             mortPerso = true;
-            mvprintw(15, 10, "Voici votre score : %d",score);
-            mvprintw(16, 10, "Voici vos pièces : %d",coin);
-            mvprintw(18, 10, "Appuyer sur 'Entrée' pour revenir au menu");
-            refresh();
+            break;
         }
         else{
             deplacement(x, y, map);
             refresh();
         }
     }
+    clear();
+    mvprintw(15, 10, "Voici votre score : %d",score);
+    mvprintw(16, 10, "Voici vos pièces : %d",coin);
+    mvprintw(17, 10, "Appuyer sur 'Echap'");
+    refresh();
     removeMap(map);
 }
 
@@ -356,6 +360,7 @@ int main(void) {
     menu();
     while (((ch = getch()) != '2')) {
         afficher_bande_de_couleur();
+        ch = getch();
         clear();
         menu();
     }
