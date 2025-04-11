@@ -317,7 +317,7 @@ void updateMap(Map* map,int time){
 void coordsToObstacle(Lane* lane){
     float* coords = lane->coords;
     int len = lane->lenObstacle;
-    bool* obstacle[15]; // ! This line might not work
+    bool* obstacle = {false,false,false,false,false,false,false,false,false,false,false,false,false,false,false}; // ! This line might not work
     for(int i = 0; i<VIEWLENGTH;i++){
         if(coords[i] != -1.){
             int pos = coords[i]/10;
