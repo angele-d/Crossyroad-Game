@@ -177,14 +177,14 @@ Map* fond_defil(Map *map,int y, int x,int score) {
         break;
     case 'r':
         map = addLaneToMap(map,genereRoute(map,score));
-        coordsToObstacle(map -> lane);
+        //coordsToObstacle(map -> lane);
         break;
     case 'l':
         map = addLaneToMap(map,genereRivièreLylipad(map,score));
         break;
     case 'b':
         map = addLaneToMap(map,genereRondins(map,score));
-        coordsToObstacle(map -> lane);
+        //coordsToObstacle(map -> lane);
         break;
     case 't':
         map = addLaneToMap(map,genereTrain());
@@ -265,27 +265,18 @@ void afficher_bande_de_couleur(void) {
 
 
     int x = 10;
-    int y = 7;
+    int y = 12;
     // Nettoie l'écran
     clear();
 
-    for (int i = 0; i < VIEWLENGTH; i++) {
-        attron(COLOR_PAIR(couleur(map -> lane)));
-        if(i == 7){
-            mvprintw(i, 0, "          x          ");
-        }
-        else{
-            mvprintw(i, 0, "                     ");
-        }
-        attroff(COLOR_PAIR(couleur(map -> lane)));
-    }
+    deplacement(x, y, map);
     refresh();
     int ch;
     int passe = 0;
     bool mortPerso = false;
     // Continue jusqu'à ce que l'utilisateur appuie sur 'q'
     while (((ch = getch()) != 'q') && !mortPerso) {
-        if(x < 1 || x > 14 || y > 14){
+        if(x < 1 || x > 14 || y > 14 || y < 1){
             break;
         }
         // Fait défiler une fois sur deux

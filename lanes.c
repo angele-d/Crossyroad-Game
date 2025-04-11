@@ -277,7 +277,7 @@ Lane* genereRondins(Map* map, int score){
             }
         }
         if((bprevious->type == 'b') && (bbprevious->type = 'b')&& (previous->direction==direction)&&
-        (bprevious->direction =direction)&&(bbprevious->direction =direction)){
+        (bprevious->direction == direction)&&(bbprevious->direction == direction)){
             direction = !direction;    
         }
     }
@@ -328,9 +328,9 @@ void coordsToObstacle(Lane* lane){
             }
         }
     }
-    free(coords);
-    free(lane -> obstacle);
+    bool* old_obstacle = lane->obstacle;
     lane -> obstacle = obstacle;
+    free(old_obstacle);
 }
 
 Lane* starterLane(){
