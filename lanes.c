@@ -314,21 +314,21 @@ void updateMap(Map* map,int time){
     }
 }
 
-bool * coordsToObstacle(Lane* lane){
-    coords = lane->coords;
-    len = lane->lenObstacle 
-    bool* obstacle = calloc(sizeof(bool)*15); // ! This line might not work
+void coordsToObstacle(Lane* lane){
+    float* coords = lane->coords;
+    int len = lane->lenObstacle;
+    bool* obstacle[15]; // ! This line might not work
     for(int i = 0; i<VIEWLENGTH;i++){
         if(coords[i] != -1.){
             int pos = coords[i]/10;
             for(int j=0; j<len;j++){
                 if(j-i >= 0){
-                    obstacle[pos-j];
+                    obstacle[pos-j] = true;
                 }
             }
         }
     }
-    return obstacle;
+    lane -> obstacle = obstacle;
 }
 
 Lane* starterLane(){
