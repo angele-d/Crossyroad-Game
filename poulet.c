@@ -11,44 +11,44 @@
 Poulet * createPoulet(Lane* lane){
     Poulet* p = malloc(sizeof(Poulet));
     p->tile = 7;
-    p->pos = 70.
+    p->pos = 70.;
     p->lane = lane;
     p->alive = true;
     return p;
 }
 
 void check_if_is_dead(Poulet* poulet){ // ! To be called at each game update
-    lane = p->lane;
-    if(p->pos < 30 || p->pos > 110){
+    Lane* lane = poulet->lane;
+    if(poulet->pos < 30 || poulet->pos > 110){
         kill_Poulet(poulet);
     }
     if(poulet->time_went_back >3){
         kill_Poulet(poulet);
     }
     if(lane->type == 'r'){
-        tab = lane->coords;
-        len = lane->lenObstacle;
+        bool* tab = lane->coords;
+        int len = lane->lenObstacle;
         for(int i = 0; i< 15; i++){
-            if(t[i] != -1.){
-                if(p->pos < t[i] && p->pos > (t[i] -10*len)){ //check if there's a collision between the poulet and the player.
+            if(tab[i] != -1.){
+                if(poulet->pos < tab[i] && poulet->pos > (tab[i] -10*len)){ //check if there's a collision between the poulet and the player.
                     kill_Poulet(poulet);
                 }
             }
         }
     }
     if(lane->type== 'b'){
-        tab = lane->coords;
-        len = lane->lenObstacle;
+        bool* tab = lane->coords;
+        int len = lane->lenObstacle;
         for(int i = 0; i< 15; i++){
-            if(t[i] != -1.){
-                if(!(p->pos < t[i] && p->pos > (t[i] -10*len))){ //check if there's a collision between the poulet and the player.
+            if(tab[i] != -1.){
+                if(!(poulet->pos < tab[i] && poulet->pos > (tab[i] -10*len))){ //check if there's a collision between the poulet and the player.
                     kill_Poulet(poulet);
                 }
             }
         }
     }
     if(lane->type == 'l'){
-        obstacle = lane->obstacle;
+        bool* obstacle = lane->obstacle;
         if(!obstacle[poulet->tile]){
             kill_Poulet(poulet);
         }
@@ -57,7 +57,7 @@ void check_if_is_dead(Poulet* poulet){ // ! To be called at each game update
 
 void update_pos_Poulet(Poulet* poulet, int time){ //!To call each time to avoid snapping issues.
     Lane * l = poulet->lane;
-    if(lane->type == 'b'){
+    if(l->type == 'b'){
         poulet->pos = poulet->pos - (l->speed) * 0.001 * time;
     }
     else{
@@ -100,6 +100,6 @@ void move_up(Poulet* poulet, Lane * lane_up){
 void move_down(Poulet* poulet, Lane * lane_down){
     if(!(lane_down->obstacle[poulet->tile] && lane_down->type == 'p')){
         poulet->lane = lane_down;
-        poulet->time_went_back = poulet->time_went_back + 1:
+        poulet->time_went_back = poulet->time_went_back + 1;
     }
 }
