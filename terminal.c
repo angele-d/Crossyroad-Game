@@ -177,14 +177,14 @@ Map* fond_defil(Map *map,int y, int x,int score) {
         break;
     case 'r':
         map = addLaneToMap(map,genereRoute(map,score));
-        //coordsToObstacle(map -> lane);
+        coordsToObstacle(map -> lane);
         break;
     case 'l':
         map = addLaneToMap(map,genereRivièreLylipad(map,score));
         break;
     case 'b':
         map = addLaneToMap(map,genereRondins(map,score));
-        //coordsToObstacle(map -> lane);
+        coordsToObstacle(map -> lane);
         break;
     case 't':
         map = addLaneToMap(map,genereTrain());
