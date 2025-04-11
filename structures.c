@@ -41,7 +41,7 @@ Lane* createLane(char type, bool direction, int speed, int spacing,int length, b
     newlane->speed = speed;
     newlane->spacing = spacing;
     newlane->lenObstacle= length;
-    float intervalle = 3* spacing * 3 * 4 * length; // ? Cette formule sort de mon postérieur 
+    float intervalle = 3* spacing * 3 * 2 * length; // ? Cette formule sort de mon postérieur 
     newlane->coords = createCoords(intervalle); // * createCoords est fait directement dans la fonction pas besoin de passer les coordonnées en paramètre.
     newlane->coin = coin;
     newlane->obstacle = obstacle;

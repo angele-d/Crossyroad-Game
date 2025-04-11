@@ -326,14 +326,14 @@ void coordsToObstacle(Lane* lane){
             }
             else if(lane -> direction){
                 for(int j=0; j<len;j++){
-                    if(j-i >= 0 && (pos+j) >=0 && (pos+j) < len){
+                    if((pos+j) >=0 && (pos+j) < VIEWLENGTH){
                         obstacle[pos+j] = true;
                     }
                 }
             }
             else{
                 for(int j=0; j<len;j++){
-                    if(j-i >= 0 && (pos-j) >=0 && (pos-j) < len){
+                    if((pos-j) >=0 && (pos-j) < VIEWLENGTH){
                         obstacle[pos-j] = true;
                     }
                 }

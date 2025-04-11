@@ -267,6 +267,15 @@ int droit(Map* map,int x,int y,int sens){
     }
 }
 
+// Donne la lane y
+Lane* obstacleLily(Map* map,int y){
+    while(y>0){
+        map = map -> next;
+        y--;
+    }
+    return map -> lane;
+}
+
 // Fonction principale prenant en compte les commandes entrées
 void afficher_bande_de_couleur(void) {
     int score = 0;
@@ -279,17 +288,15 @@ void afficher_bande_de_couleur(void) {
     // Nettoie l'écran
     clear();
 
-    deplacement(x, y, map);
     avancement(map);
+    deplacement(x, y, map);
+    
     refresh();
     int ch;
     int passe = 0;
     bool mortPerso = false;
     // Continue jusqu'à ce que l'utilisateur appuie sur 'q'
     while (((ch = getch()) != 'q') && !mortPerso) {
-        if(x < 1 || x > 19 || y > 13 || y < 2){
-            break;
-        }
         // Fait défiler une fois sur deux
         if(passe==1){
             passe = 0;
@@ -300,9 +307,25 @@ void afficher_bande_de_couleur(void) {
         else{
             passe += 1;
         }
-        avancement(map);
-        if(x < 1 || x > 13 || y > 13 || y < 2){
+        if(x < 1 || x > 14 || y > 14 || y < 2){
             break;
+        }
+        Lane* lan = obstacleLily(map,y);
+        bool* obs;
+        if(lan -> type == 'b'){
+            obs = lan -> type;
+        }
+        avancement(map);
+        lan = obstacleLily(map,y);
+        if(lan -> type == 'b'){
+            if(obs != lan -> obstacle){
+                if(lan -> direction){
+                    x += 1;
+                }
+                else{
+                    x -= 1;
+                }
+            }
         }
         // Regarde les commandes entrées
         switch (ch) {
