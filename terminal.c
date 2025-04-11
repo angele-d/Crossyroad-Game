@@ -198,6 +198,7 @@ Map* fond_defil(Map *map,int y, int x,int score) {
     return map;
 }
 
+// Met à jour les routes et les rondins
 void avancement(Map* map){
     updateMap(map,1000);
     while(map != NULL){
@@ -279,6 +280,7 @@ void afficher_bande_de_couleur(void) {
     clear();
 
     deplacement(x, y, map);
+    avancement(map);
     refresh();
     int ch;
     int passe = 0;
@@ -299,7 +301,7 @@ void afficher_bande_de_couleur(void) {
             passe += 1;
         }
         avancement(map);
-        if(x < 1 || x > 13 || y > 13 || y < 1){
+        if(x < 1 || x > 13 || y > 13 || y < 2){
             break;
         }
         // Regarde les commandes entrées
