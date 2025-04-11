@@ -9,44 +9,46 @@
 void coin(Lane* lane, int i){
     for(int x=0;x<VIEWLENGTH;x++){
         if((lane -> coin)[x]){
-            switch (lane -> type) {
-                case 'p': // Prairie
-                    if((lane -> coin)[x]){
-                        attron(COLOR_PAIR(11));
-                        mvprintw(i, x, "0");
-                        attroff(COLOR_PAIR(11));
-                    }
-                    break;
-                case 'l': // Lilypad
-                    if((lane -> coin)[x]){
-                        attron(COLOR_PAIR(12));
-                        mvprintw(i, x, "0");
-                        attroff(COLOR_PAIR(12));
-                    }
-                    break;
-                case 't': // Train
-                    if((lane -> coin)[x]){
-                        attron(COLOR_PAIR(13));
-                        mvprintw(i, x, "0");
-                        attroff(COLOR_PAIR(13));
-                    }
-                    break;
-                case 'r': // Voiture
-                    if((lane -> coin)[x]){
-                        attron(COLOR_PAIR(14));
-                        mvprintw(i, x, "0");
-                        attroff(COLOR_PAIR(14));
-                    }
-                    break;
-                case 'b': // Rondins
-                    if((lane -> coin)[x]){
-                        attron(COLOR_PAIR(15));
-                        mvprintw(i, x, "0");
-                        attroff(COLOR_PAIR(15));
-                    }
-                    break;
-                default:
-                    break;
+            if(!lane -> obstacle[x] || lane -> type == 'l'){
+                switch (lane -> type) {
+                    case 'p': // Prairie
+                        if((lane -> coin)[x]){
+                            attron(COLOR_PAIR(11));
+                            mvprintw(i, x, "0");
+                            attroff(COLOR_PAIR(11));
+                        }
+                        break;
+                    case 'l': // Lilypad
+                        if((lane -> coin)[x]){
+                            attron(COLOR_PAIR(12));
+                            mvprintw(i, x, "0");
+                            attroff(COLOR_PAIR(12));
+                        }
+                        break;
+                    case 't': // Train
+                        if((lane -> coin)[x]){
+                            attron(COLOR_PAIR(13));
+                            mvprintw(i, x, "0");
+                            attroff(COLOR_PAIR(13));
+                        }
+                        break;
+                    case 'r': // Voiture
+                        if((lane -> coin)[x]){
+                            attron(COLOR_PAIR(14));
+                            mvprintw(i, x, "0");
+                            attroff(COLOR_PAIR(14));
+                        }
+                        break;
+                    case 'b': // Rondins
+                        if((lane -> coin)[x]){
+                            attron(COLOR_PAIR(15));
+                            mvprintw(i, x, "0");
+                            attroff(COLOR_PAIR(15));
+                        }
+                        break;
+                    default:
+                        break;
+                }
             }
         }
     }
@@ -298,7 +300,7 @@ void afficher_bande_de_couleur(void) {
     // Continue jusqu'à ce que l'utilisateur appuie sur 'q'
     while (((ch = getch()) != 'q') && !mortPerso) {
         // Fait défiler une fois sur deux
-        if(passe==1){
+        if(passe==2){
             passe = 0;
             y +=1;
             score += 1;
@@ -307,13 +309,13 @@ void afficher_bande_de_couleur(void) {
         else{
             passe += 1;
         }
-        if(x < 1 || x > 14 || y > 14 || y < 2){
+        if(x < 1 || x > 14 || y > 13 || y < 2){
             break;
         }
         Lane* lan = obstacleLily(map,y);
-        bool* obs;
+        bool* obs = malloc(VIEWLENGTH * sizeof(bool));
         if(lan -> type == 'b'){
-            obs = lan -> type;
+            memcpy(obs, lan->obstacle, VIEWLENGTH * sizeof(bool));
         }
         avancement(map);
         lan = obstacleLily(map,y);
@@ -327,18 +329,31 @@ void afficher_bande_de_couleur(void) {
                 }
             }
         }
+        free(obs);
         // Regarde les commandes entrées
         switch (ch) {
             case KEY_UP:
+                if(y<2){
+                    break;
+                }
                 y = droit(map,x,y,1);
                 break;
             case KEY_DOWN:
+                if(y>13){
+                    break;
+                }
                 y = droit(map,x,y,2);
                 break;
             case KEY_LEFT:
+                if(x<2){
+                    break;
+                }
                 x = droit(map,x,y,3);
                 break;
             case KEY_RIGHT:
+                if(x>13){
+                    break;
+                }
                 x = droit(map,x,y,4);
                 break;
             default:

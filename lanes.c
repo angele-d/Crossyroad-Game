@@ -292,14 +292,13 @@ Lane* genereRondins(Map* map, int score){
 }
 
 void updateLane(Lane* l ,int time){
-    float * tab = l->coords;
     for(int i = 0;i<VIEWLENGTH;i++){
-        if(tab[i] != -1.){
+        if((l->coords)[i] != -1.){
             if(l->direction){
-                tab[i] = fmod((tab[i] + (l->speed) * 0.001 * time),150);// 
+                (l->coords)[i] = fmod(((l->coords)[i] + (l->speed) * 0.001 * time),150);// 
             }
             else{
-                tab[i] = fmod((tab[i] - (l->speed) * 0.001 * time),150);
+                (l->coords)[i] = fmod(((l->coords)[i] - (l->speed) * 0.001 * time),150);
                 }
         }
     }
@@ -315,12 +314,14 @@ void updateMap(Map* map,int time){
 }
 
 void coordsToObstacle(Lane* lane){
-    float* coords = lane->coords;
     int len = lane->lenObstacle;
     bool* obstacle = calloc(VIEWLENGTH,sizeof(bool)); // ! This line might not work
     for(int i = 0; i<VIEWLENGTH;i++){
-        if(coords[i] != -1.){
-            int pos = coords[i]/10;
+        if((lane->coords)[i] != -1.){
+            int pos = (lane->coords)[i]/10;
+            if(pos >= 15){
+                pos = 14;
+            }
             if(len == 1){
                 obstacle[pos] = true;
             }
