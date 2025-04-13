@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <time.h>
 #include <unistd.h>
+#include <string.h>
 #include "lanes.h"
 
 // Affiche les coins sur le terminal
@@ -320,7 +321,7 @@ void afficher_bande_de_couleur(void) {
         avancement(map);
         lan = obstacleLily(map,y);
         if(lan -> type == 'b'){
-            if(obs != lan -> obstacle){
+            if (memcmp(obs, lan->obstacle, VIEWLENGTH * sizeof(bool)) != 0){
                 if(lan -> direction){
                     x += 1;
                 }
