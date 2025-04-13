@@ -5,7 +5,7 @@
 
 void fond(SDL_Renderer *renderer,int i, int j ,SDL_Texture *texture){
     // Créer un rectangle pour mettre l'image du fond dedans
-    SDL_Rect rect = {4000+i-j*400,-800+300-i,3000,3000};
+    SDL_Rect rect = {4000+i-j*270,-800+300-i,3000,3000};
     SDL_RenderCopy(renderer, texture, NULL, &rect);
 }
 
@@ -115,7 +115,7 @@ int main(void){
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
         SDL_RenderClear(renderer);
         // Céer les multiples bandes
-        for(int j=20;j>0;j--){
+        for(int j=0;j<20;j++){
             fond(renderer,i,j, texture);
         }
         // Fait bouger le poulet avec le fond
