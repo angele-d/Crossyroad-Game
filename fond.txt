@@ -1,5 +1,5 @@
 fond{
-    param entrée : SDL_Renderer *renderer,int i, int j ,SDL_Texture *texture
+    param entrée : SDL_Renderer *renderer,int i (faire défiler l'image), int j (nombre de bande, position de la n-ième bande),SDL_Texture *texture
     param sortie : void
     Créer un rectangle pour mettre l'image du fond dedans
 }

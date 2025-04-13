@@ -39,7 +39,7 @@ int* sens_dep(int sens,int bond, int* coord){
 
 int* deplacement(SDL_Renderer *renderer, int sens, int* coord){
     //longueur du saut du poulet
-    int bond = 10;
+    int bond = 50;
     coord = sens_dep(sens,bond, coord);
     switch(*(coord+2)){
         case 1:
