@@ -10,6 +10,8 @@
 void coin(Lane* lane, int i){
     for(int x=0;x<VIEWLENGTH;x++){
         if((lane -> coin)[x]){
+            // Il n'y a pas de coin sur une obstacle sauf si c'est un lilypad 
+            // Il n'y a pas de coin sur un rondin
             if(!lane -> obstacle[x] || lane -> type == 'l'){
                 switch (lane -> type) {
                     case 'p': // Prairie
@@ -61,7 +63,9 @@ int coinObt(Map* map,int x,int y,int coin){
         map = map -> next;
         y-=1;
     }
+    // Regarde s'il y a un coin sur cette case
     if((map -> lane -> coin)[x]){
+        // Le coin est gagné donc on le retire de la map
         (map -> lane -> coin)[x] = false;
         return coin+1;
     }
@@ -76,6 +80,7 @@ bool mort(Map* map,int x,int y){
         map = map -> next;
         y-=1;
     }
+    // Le poulet est mort si il est sur une case où il y a un train ou une voiture
     if(map -> lane -> type != 'l' && map -> lane -> type != 'b'){
         return map -> lane -> obstacle[x];
     }
@@ -152,15 +157,14 @@ int couleur(Lane *lane){
 // Applique les entrées des flèches sur l'affichage
 void deplacement(int x, int y,Map *map){
     int i =0;
-    if(emptyMap(map) || map==NULL){
-        fprintf(stderr, "removeLaneFromMap: Map vide\n");
-        return;
-    }
     while(map->next != NULL){
         attron(COLOR_PAIR(couleur(map -> lane)));
         mvprintw(i, 0, "               ");
+        // Affiche les obstacles sur la map
         obstaType(i,map->lane);
+        // Affiche les coins sur la map
         coin(map->lane,i);
+        // Affiche le poulet
         if(i==y){
             mvprintw(i, x, "x");
         }
@@ -172,13 +176,16 @@ void deplacement(int x, int y,Map *map){
 
 // Fait défiler le fond de couleur toutes les 2 commandes tapées
 Map* fond_defil(Map *map,int y, int x,int score) {
+    // Choix du type de la nouvelle lane
     char nextLaneType = laneProba(0);
+    // Ajoute une nouvelle lane
     switch (nextLaneType){
         case 'p':
             map = addLaneToMap(map,generePrairie(map,score));
             break;
         case 'r':
             map = addLaneToMap(map,genereRoute(map,score));
+            // Traduit les coordonnées dans le tableau obstacle
             coordsToObstacle(map -> lane);
             break;
         case 'l':
@@ -186,6 +193,7 @@ Map* fond_defil(Map *map,int y, int x,int score) {
             break;
         case 'b':
             map = addLaneToMap(map,genereRondins(map,score));
+            // Traduit les coordonnées dans le tableau obstacle
             coordsToObstacle(map -> lane);
             break;
         case 't':
@@ -195,17 +203,20 @@ Map* fond_defil(Map *map,int y, int x,int score) {
             fprintf(stderr,"fond_defil(): switch case: Type non connu\n");
             break;
     }
+    // Supprime la dernière lane
     removeLaneFromMap(map);
-    // Fait défiler avec la nouvelle map
+    // Met à jour l'affichage
     deplacement(x,y, map);
     return map;
 }
 
 // Met à jour les routes et les rondins
 void avancement(Map* map){
+    // Met à jour les coordonnées des rondins et des voitures
     updateMap(map,1000);
     while(map != NULL){
         if(map -> lane -> type == 'r' || map -> lane -> type == 'b'){
+            // Met à jour le tableau obstacle
             coordsToObstacle(map->lane);
         }
         map = map -> next;
@@ -216,6 +227,7 @@ void avancement(Map* map){
 int droit(Map* map,int x,int y,int sens){
     int i;
     int u;
+    // Met à jou  les nouvelles coordonnées selon le sens
     switch(sens){
         case 1:
             i = y-1;
@@ -238,6 +250,7 @@ int droit(Map* map,int x,int y,int sens){
         map = map -> next;
         i-=1;
     }
+    // S'il y a un obstacle alors on ne bouge pas
     if((map -> lane -> type == 'p') && (map -> lane -> obstacle[u])){
         switch(sens){
             case 1://-y
@@ -253,6 +266,7 @@ int droit(Map* map,int x,int y,int sens){
                 return x;
         }
     }
+    // Sinon on se déplace
     else{
         switch(sens){
             case 1://-y
@@ -271,7 +285,7 @@ int droit(Map* map,int x,int y,int sens){
 }
 
 // Donne la lane y
-Lane* obstacleLily(Map* map,int y){
+Lane* laneY(Map* map,int y){
     while(y>0){
         map = map -> next;
         y--;
@@ -291,15 +305,18 @@ void afficher_bande_de_couleur(void) {
     // Nettoie l'écran
     clear();
 
+    // Met à jour les routes et les rondins
     avancement(map);
+    // Affiche la map
     deplacement(x, y, map);
     
     refresh();
     int ch;
     int passe = 0;
     bool mortPerso = false;
-    // Continue jusqu'à ce que l'utilisateur appuie sur 'q'
-    while (((ch = getch()) != 'q') && !mortPerso) {
+    // Continue jusqu'à ce que le poulet meurt
+    while (!mortPerso) {
+        ch = getch();
         // Fait défiler une fois sur deux
         if(passe==2){
             passe = 0;
@@ -310,16 +327,18 @@ void afficher_bande_de_couleur(void) {
         else{
             passe += 1;
         }
+        // Regarde si le poulet sort de la map
         if(x < 1 || x > 14 || y > 13 || y < 2){
             break;
         }
-        Lane* lan = obstacleLily(map,y);
+        // Fait avancer le poulet s'il est sur un rondin qui bouge
+        Lane* lan = laneY(map,y);
         bool* obs = malloc(VIEWLENGTH * sizeof(bool));
         if(lan -> type == 'b'){
             memcpy(obs, lan->obstacle, VIEWLENGTH * sizeof(bool));
         }
         avancement(map);
-        lan = obstacleLily(map,y);
+        lan = laneY(map,y);
         if(lan -> type == 'b'){
             if (memcmp(obs, lan->obstacle, VIEWLENGTH * sizeof(bool)) != 0){
                 if(lan -> direction){
@@ -361,15 +380,18 @@ void afficher_bande_de_couleur(void) {
                 break;
         }
         coin = coinObt(map,x,y,coin);
+        // Vérifie si le poulet est mort
         if(mort(map,x,y)){
             mortPerso = true;
             break;
         }
+        // Sinon met à jour l'affichage
         else{
             deplacement(x, y, map);
             refresh();
         }
     }
+    // On sort de la boucle
     clear();
     mvprintw(15, 10, "Voici votre score : %d",score);
     mvprintw(16, 10, "Voici vos pièces : %d",coin);
@@ -378,6 +400,7 @@ void afficher_bande_de_couleur(void) {
     removeMap(map);
 }
 
+// Affiche le menu principal
 void menu(void){
     mvprintw(16, 10, "Que voulez-vous faire ?");
     mvprintw(17, 10, "1 - Jouer");
@@ -411,6 +434,7 @@ int main(void) {
     menu();
     while (((ch = getch()) != '2')) {
         afficher_bande_de_couleur();
+        // Pour revenir au menu principal
         ch = getch();
         clear();
         menu();
