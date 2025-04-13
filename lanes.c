@@ -322,6 +322,9 @@ void coordsToObstacle(Lane* lane){
             if(pos >= 15){
                 pos = 14;
             }
+            if (pos<0){
+                pos = 0;
+            }
             if(len == 1){
                 obstacle[pos] = true;
             }
