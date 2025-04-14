@@ -82,8 +82,9 @@ Lane* genereTrain(void){
 void passageTrain(Lane* lane){ //temps de passage = 800 millisecondes
     if(lane->direction){
         for(int i = 0; i < VIEWLENGTH; i++){
-            //usleep(100*1000); //100 millisecondes
-            if (0<=i && i<=2) {lane->obstacle[i] = true;} //Debut passage train
+            if (0<=i && i<=2) {
+                lane->obstacle[i] = true;
+            } //Debut passage train
             else{
                 lane->obstacle[i-3] = false;
                 lane->obstacle[i] = true;
@@ -374,7 +375,7 @@ Lane* starterLane(){
     bool* obstacle = malloc(sizeof(bool)*VIEWLENGTH);
     for(int i = 0; i < VIEWLENGTH; i++){
         coin[i] = false;
-        if(i != 7){obstacle[i] = true;}
+        if(i > 10 && i<5){obstacle[i] = true;}
         else{obstacle[i] = false;}
     }
     Lane* lane = createLane('p', true, 0, 0, 0,coin,obstacle);

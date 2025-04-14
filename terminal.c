@@ -211,7 +211,7 @@ Map* fond_defil(Map *map,int y, int x,int score) {
 // Met à jour les routes et les rondins
 void avancement(Map* map){
     // Met à jour les coordonnées des rondins et des voitures
-    updateMap(map,1000);
+    updateMap(map,1500);
     while(map != NULL){
         if(map -> lane -> type == 'r' || map -> lane -> type == 'b'){
             // Met à jour le tableau obstacle
