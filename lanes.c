@@ -270,7 +270,7 @@ int lenObstacleProba(int score){
 // ! Ne prend pas en compte le score 
 char laneProba(Map* map, int score){
     int random = rand()%100+1;
-    if(map->next->lane->type == 'l' && map->lane->type=='l'){
+    if((map->next->lane->type == 'l' && map->lane->type=='l' && map->next->next->lane->type == 'l') || (map->next->lane->type == 'l' && map->lane->type=='p' )){
         while(random > 60 && random < 81){
             random = rand()%100+1;
         }
