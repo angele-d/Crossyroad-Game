@@ -109,15 +109,12 @@ void passageTrain(Lane* lane){ //temps de passage = 800 millisecondes
                 lane->obstacle[i] = true;
             }
         }
-        for(int i = VIEWLENGTH-1-2; i < VIEWLENGTH; i++) //Fin passage train
-        {
-            //usleep(100*1000); //100 millisecondes
+        for(int i = VIEWLENGTH-1-2; i < VIEWLENGTH; i++){//Fin passage train
             lane->obstacle[i] = false;
         }
     }
     else{
         for(int i = VIEWLENGTH-1; i >= 0; i--){
-            //usleep(100*1000); //100 millisecondes
             if (12<=i && i<=14) {lane->obstacle[i] = true;} //Debut passage train
             else{
                 lane->obstacle[i+3] = false;
