@@ -227,9 +227,8 @@ int lenObstacleProba(int score){
 
 // ! Ne prend pas en compte le score 
 char laneProba(Map* map, int score){
-    int random;
+    int random = rand()%100+1;
     if(map->next->lane->type == 'l' && map->lane->type=='l'){
-        random = rand()%100+1;
         while(random > 60 && random < 81){
             random = rand()%100+1;
         }
@@ -300,7 +299,7 @@ Lane* genereRondins(Map* map, int score){
                 direction = rand()%2;
             }
         }
-        if((bprevious->type == 'b') && (bbprevious->type = 'b')&& (previous->direction==direction)&&
+        if((bprevious->type == 'b') && (bbprevious->type == 'b')&& (previous->direction==direction)&&
         (bprevious->direction == direction)&&(bbprevious->direction == direction)){
             direction = !direction;    
         }
