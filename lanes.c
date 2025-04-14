@@ -48,6 +48,25 @@ Lane* generePrairie(Map* map,int score){
             }
         }
     }
+    else if((Prev->type) == 'l'){
+        bool pass = false;
+        for(int i = 0; i<VIEWLENGTH;i++){
+            if(Prev -> obstacle[i]){
+                obstacle[i] = false;
+            }
+            else{
+                obstacle[i] = (rand()%(VIEWLENGTH - (score/300))) == 1;
+            }
+            coin[i] = ((rand()%(FreqSpawnCoin) == 1) && !obstacle[i] && IndiceInLane(i));
+            pass = pass || (!obstacle[i] && !((Prev->obstacle)[i] && IndiceInLane(i))); // ? Je crois que ça marche, mais pas sur.
+        }
+        while(!pass){
+            int way = (rand()%LANELENGTH) + 3; // ! DO NOT MODIFY UNLESS YOU KNOW WHAT YOU ARE DOING
+            coin[way] = ((rand()%(FreqSpawnCoin) == 1) && IndiceInLane(way));
+            obstacle[way] = false;
+            pass = pass || (!obstacle[way] && !((Prev->obstacle)[way]));
+        }
+    }
     else{
         bool pass = false;
         for(int i = 0; i<VIEWLENGTH;i++){
@@ -121,7 +140,7 @@ Lane* genereRivièreLylipad(Map* map,int score){
     bool* obstacle = malloc(sizeof(bool)*VIEWLENGTH);
     bool pass = false;
     bool pass2 = false;
-    if(map -> next -> lane == 'l'){
+    if(map -> next -> lane -> type == 'l'){
         pass2 = true;
     }
     if((Prev->type) == 'l' && !pass2){
@@ -149,6 +168,28 @@ Lane* genereRivièreLylipad(Map* map,int score){
                 bool lily = ((rand()%5 ==4)) && IndiceInLane(i);
                 obstacle[i] = lily;
                 
+            }
+        }
+    }
+    else if((Prev->type) == 'p'){
+        for(int i = 0; i<VIEWLENGTH;i++){
+            if((Prev->obstacle)[i] && !pass && IndiceInLane(i)){
+                obstacle[i] = false; // ? On devrait peut être rajouter le fait de ne pas avoir des lilypads trop sur le coté
+                coin[i] = ((rand()%6) == 1);
+                
+            }
+            else{
+                bool lily = ((rand()%5 ==4)) && IndiceInLane(i);
+                obstacle[i] = lily;
+                pass = pass || lily;
+                
+            }
+        }
+        while(!pass){
+            int a = rand()%(LANELENGTH -1) +4;
+            if(!(Prev->obstacle)[a]){
+                obstacle[a] = true; // * S'assure que les lilypad soit plus probablement centré.
+                pass =true;
             }
         }
     }
@@ -319,7 +360,7 @@ void updateLane(Lane* l ,int time){
     for(int i = 0;i<VIEWLENGTH;i++){
         if((l->coords)[i] != -1.){
             if(l->direction){
-                (l->coords)[i] = fmod(((l->coords)[i] + (l->speed) * 0.001 * time),150);// 
+                (l->coords)[i] = fmod(((l->coords)[i] + (l->speed) * 0.001 * time),150);
             }
             else{
                 (l->coords)[i] = fmod(((l->coords)[i] - (l->speed) * 0.001 * time),150);
@@ -341,9 +382,9 @@ void coordsToObstacle(Lane* lane){
     int len = lane->lenObstacle;
     bool* obstacle = calloc(VIEWLENGTH,sizeof(bool)); // ! This line might not work
     for(int i = 0; i<VIEWLENGTH;i++){
-        if((lane->coords)[i] != -1.){
+        if((lane->coords)[i] > 0){
             int pos = (lane->coords)[i]/10;
-            if(pos >= 15){
+            if(pos >= VIEWLENGTH){
                 pos = 14;
             }
             if (pos<0){
@@ -375,7 +416,7 @@ Lane* starterLane(){
     bool* obstacle = malloc(sizeof(bool)*VIEWLENGTH);
     for(int i = 0; i < VIEWLENGTH; i++){
         coin[i] = false;
-        if(i > 10 && i<5){obstacle[i] = true;}
+        if(i > 10 || i<5){obstacle[i] = true;}
         else{obstacle[i] = false;}
     }
     Lane* lane = createLane('p', true, 0, 0, 0,coin,obstacle);

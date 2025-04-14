@@ -175,7 +175,7 @@ void deplacement(int x, int y,Map *map){
 }
 
 // Fait défiler le fond de couleur toutes les 2 commandes tapées
-Map* fond_defil(Map *map,int y, int x,int score) {
+Map* fond_defil(Map *map,int score) {
     // Choix du type de la nouvelle lane
     char nextLaneType = laneProba(map,0);
     // Ajoute une nouvelle lane
@@ -315,12 +315,12 @@ void afficher_bande_de_couleur(void) {
     // Continue jusqu'à ce que le poulet meurt
     while (!mortPerso) {
         ch = getch();
-        // Fait défiler une fois sur deux
+        // Fait défiler une fois sur trois 
         if(passe==2){
             passe = 0;
             y +=1;
             score += 1;
-            map = fond_defil(map,y,x,score);
+            map = fond_defil(map,score);
         }
         else{
             passe += 1;
