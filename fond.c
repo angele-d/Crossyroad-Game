@@ -13,22 +13,22 @@ int* sens_dep(int sens,int bond, int* coord){
     switch (sens){
         case 1:
             printf("Flèche droite pressée\n");
-            *coord += bond*2;
+            *coord += bond*1.5;
             *(coord+1) += bond;
             break;
         case 2:
             printf("Flèche gauche pressée\n");
-            *coord -= bond*2;
+            *coord -= bond*1.5;
             *(coord+1) -= bond;
             break;
         case 3:
             printf("Flèche haut pressée\n");
-            *coord += bond*2;
+            *coord += bond*1.5;
             *(coord+1) -= bond;
             break;
         case 4:
             printf("Flèche bas pressée\n");
-            *coord -= bond*2;
+            *coord -= bond*1.5;
             *(coord+1) += bond;
             break;
         default:
