@@ -1,0 +1,137 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <SDL2/SDL.h>
+#include <SDL2/SDL_image.h>
+#include "menuSDL.h"
+
+int checkRectAtPos(SDL_Point click){
+    /* Verifie quel "bouton" du menu a été pressé par la souris
+    Jouer: 0
+    Acheter poulet 1: 1
+    Acheter poulet 2: 2
+     etc...
+    Aucun de ceux là: -1
+    */
+   for(int i = 0; i < nbRects; i++){
+    if(SDL_PointInRect(&click, &allRects[i].rect))
+        return i;
+   }
+   return -1;
+}
+
+void addRect(SDL_Rect rect, SDL_Texture* texture){
+    if(nbRects >= 10) return;
+    allRects[nbRects].rect = rect;
+    allRects[nbRects].texture = texture;
+    nbRects++;
+}
+
+void drawRects(SDL_Renderer* renderer){
+    for(int i = 0; i < nbRects; i++){
+        SDL_RenderCopy(renderer, allRects[i].texture, NULL, &allRects[i].rect);
+    }
+}
+
+
+int menuSDL(){
+
+    //Initialisation
+    int statut = EXIT_FAILURE;
+
+    if(0 != SDL_Init(SDL_INIT_VIDEO))
+    {
+        fprintf(stderr, "Erreur SDL_Init : %s", SDL_GetError());
+        goto Quit;
+    }
+    SDL_Window* window = SDL_CreateWindow("Jeu de le poulet", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 800, 600, SDL_WINDOW_FULLSCREEN_DESKTOP | SDL_WINDOW_SHOWN);
+    if(NULL == window)
+    {
+        fprintf(stderr, "Erreur SDL_CreateWindow : %s", SDL_GetError());
+        goto Quit;
+    }
+
+    statut = EXIT_SUCCESS;
+
+    SDL_Renderer *renderer = NULL;
+    renderer = SDL_CreateRenderer(window, -1,SDL_RENDERER_PRESENTVSYNC);
+    if(NULL == renderer)
+    {
+        fprintf(stderr, "Erreur SDL_CreateRenderer : %s", SDL_GetError());
+        goto Quit;
+    }
+
+    SDL_Texture* fondMenu = IMG_LoadTexture(renderer, "templatesMenu/fondMenuTEMP.png");
+    if(NULL == fondMenu)
+    {
+        fprintf(stderr, "Erreur IMG_LoadTexture : %s", SDL_GetError());
+        goto Quit;
+    }
+    SDL_SetTextureBlendMode(fondMenu, SDL_BLENDMODE_BLEND);
+    SDL_SetTextureAlphaMod(fondMenu, 100);
+
+    //Creaction rectangles des differents bouttons
+    SDL_Texture* buttonPlay = IMG_LoadTexture(renderer,"templatesMenu/bouttonStart.png");
+    
+    int rendererWidth, rendererHeight;
+    SDL_GetRendererOutputSize(renderer, &rendererWidth, &rendererHeight);
+    SDL_Rect rectPlay = {(rendererWidth-500)/2,150,500,100};
+    addRect(rectPlay,buttonPlay);
+
+    /* AJOUTER TOUT CE QUI EST ACHAT DE POULETS */
+    
+
+
+
+    //Events
+
+    SDL_Event event;
+    SDL_bool leavePage = SDL_FALSE;
+
+    while(!leavePage){
+
+        SDL_RenderClear(renderer);
+        SDL_SetRenderDrawColor(renderer, 211, 211, 211, 255);
+        SDL_RenderCopy(renderer,fondMenu,NULL,NULL);
+        drawRects(renderer);
+
+        SDL_PollEvent(&event);
+        // Pour pouvoir quitter avec Echap
+        if(event.type == SDL_QUIT || event.key.keysym.sym == SDLK_ESCAPE)
+            leavePage = SDL_TRUE;
+        if(event.type == SDL_MOUSEBUTTONDOWN){//Bouton de la souris pressee
+            if(event.button.button == SDL_BUTTON_LEFT && event.button.state == SDL_PRESSED){
+                SDL_Point click = {event.button.x,event.button.y};
+                int buttonPressed = checkRectAtPos(click);
+                switch (buttonPressed){
+                    case 0: //Play
+                        printf("Lancement de partie\n");
+                        leavePage = SDL_TRUE;
+                        break;
+                    case 1: //Ajout poulet niv 1
+                        printf("Ajout poulet de niveau 1\n");
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+        // Met à jour la fenêtre
+        SDL_RenderPresent(renderer);
+    }
+
+Quit:
+    if(NULL != fondMenu)
+        SDL_DestroyTexture(fondMenu);
+    if(NULL != renderer)
+        SDL_DestroyRenderer(renderer);
+    if(NULL != window)
+        SDL_DestroyWindow(window);
+    SDL_Quit();
+    return statut;
+}
+
+
+int main(){
+    menuSDL();
+    return 0;
+}

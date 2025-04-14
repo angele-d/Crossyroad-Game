@@ -29,6 +29,9 @@ terminal: terminal.c structures.o lanes.o
 fond: fond.c
 	$(CC) fond.c $(SDLFLAGS) -lSDL2 $(IMA) $(FL) -o fond
 
+menuSDL: menuSDL.o
+	$(CC) menuSDL.c $(SDLFLAGS) -lSDL2 $(IMA) $(FL) -o menuSDL
+
 lanes: lanes.o structures.o
 	$(CC) $(FL) lanes.o structures.o -lm -o lanes
 lanes.o: lanes.c lanes.h
@@ -47,6 +50,8 @@ run_terminal:
 	./terminal
 run_fond:
 	./fond
+run_menuSDL:
+	./menuSDL
 run_lanes:
 	./lanes
 
@@ -56,4 +61,4 @@ run_test_lanes: test_lanes
 	./test_lanes
 
 clean:
-	rm -f structures affichage fond terminal test_structures test_lanes *.o *.h.pch *.h.gch
+	rm -f structures affichage fond menuSDL terminal test_structures test_lanes *.o *.h.pch *.h.gch
