@@ -177,7 +177,7 @@ void deplacement(int x, int y,Map *map){
 // Fait défiler le fond de couleur toutes les 2 commandes tapées
 Map* fond_defil(Map *map,int y, int x,int score) {
     // Choix du type de la nouvelle lane
-    char nextLaneType = laneProba(0);
+    char nextLaneType = laneProba(map,0);
     // Ajoute une nouvelle lane
     switch (nextLaneType){
         case 'p':
@@ -205,8 +205,6 @@ Map* fond_defil(Map *map,int y, int x,int score) {
     }
     // Supprime la dernière lane
     removeLaneFromMap(map);
-    // Met à jour l'affichage
-    deplacement(x,y, map);
     return map;
 }
 
@@ -328,7 +326,7 @@ void afficher_bande_de_couleur(void) {
             passe += 1;
         }
         // Regarde si le poulet sort de la map
-        if(x < 1 || x > 14 || y > 13 || y < 2){
+        if(x < 1 || x > 14 || y > 13 || y < 1){
             break;
         }
         // Fait avancer le poulet s'il est sur un rondin qui bouge

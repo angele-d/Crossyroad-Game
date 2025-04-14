@@ -119,9 +119,27 @@ Lane* genereRivièreLylipad(Map* map,int score){
     bool* coin = calloc(VIEWLENGTH,sizeof(bool));
     bool* obstacle = malloc(sizeof(bool)*VIEWLENGTH);
     bool pass = false;
-    if((Prev->type) == 'l'){
+    bool pass2 = false;
+    if(map -> next -> lane == 'l'){
+        pass2 = true;
+    }
+    if((Prev->type) == 'l' && !pass2){
         for(int i = 0; i<VIEWLENGTH;i++){
             if((Prev->obstacle)[i] && !pass && IndiceInLane(i)){
+                obstacle[i] = true; // ? On devrait peut être rajouter le fait de ne pas avoir des lilypads trop sur le coté
+                coin[i] = ((rand()%6) == 1);
+                pass =true;
+            }
+            else{
+                bool lily = ((rand()%5 ==4)) && IndiceInLane(i);
+                obstacle[i] = lily;
+                
+            }
+        }
+    }
+    else if((Prev->type) == 'l' && pass2){
+        for(int i = 0; i<VIEWLENGTH;i++){
+            if((Prev->obstacle)[i] && map -> next -> lane -> obstacle[i] && !pass && IndiceInLane(i)){
                 obstacle[i] = true; // ? On devrait peut être rajouter le fait de ne pas avoir des lilypads trop sur le coté
                 coin[i] = ((rand()%6) == 1);
                 pass =true;
@@ -208,8 +226,14 @@ int lenObstacleProba(int score){
 }
 
 // ! Ne prend pas en compte le score 
-char laneProba(int score){
-    int random = rand()%100+1;
+char laneProba(Map* map, int score){
+    int random;
+    if(map->next->lane->type == 'l' && map->lane->type=='l'){
+        random = rand()%100+1;
+        while(random > 60 && random < 81){
+            random = rand()%100+1;
+        }
+    }
     // Entre 1 et 35 -> Prairie 'p' 35%
     // Entre 36 et 60 -> Route 'r' 25%
     // Entre 61 et 80 -> Riviere Lylipad 'l' 20%
@@ -365,7 +389,7 @@ Map* startMap(){ //On part sur NbLanesPerMap lanes
     map = addLaneToMap(map,starterLane());
     int tempNbLanes = 3;
     while (tempNbLanes < NbLanesPerMap){
-        char nextLaneType = laneProba(0);
+        char nextLaneType = laneProba(map,0);
         switch (nextLaneType)
         {
         case 'p':
