@@ -112,25 +112,28 @@ int main(void){
                 *(coord_poulet+2) = 1;
             }
             switch (event.key.keysym.scancode){
-            case SDL_SCANCODE_RIGHT:
-                printf("Flèche droite pressée\n");
-                deplacement(renderer, 1, coord_poulet,cuisse);
-                break;
-            case SDL_SCANCODE_LEFT:
-                printf("Flèche gauche pressée\n");
-                deplacement(renderer, 2, coord_poulet,cuisse);
-                break;
-            case SDL_SCANCODE_UP:
-                printf("Flèche haut pressée\n");
-                deplacement(renderer, 3, coord_poulet,cuisse);
-                break;
-            case SDL_SCANCODE_DOWN:
-                printf("Flèche bas pressée\n");
-                deplacement(renderer, 4, coord_poulet,cuisse);
-                break;
-            default:
-                break;
-            }
+                case SDL_SCANCODE_RIGHT:
+                    printf("Flèche droite pressée\n");
+                    deplacement(renderer, 1, coord_poulet,cuisse);
+                    break;
+                case SDL_SCANCODE_LEFT:
+                    printf("Flèche gauche pressée\n");
+                    deplacement(renderer, 2, coord_poulet,cuisse);
+                    break;
+                case SDL_SCANCODE_UP: //ici à modifier pour aussi faire bouger le fond
+                    printf("Flèche haut pressée\n");
+                    deplacement(renderer, 3, coord_poulet,cuisse);
+                    i=i-23;
+                    *coord_poulet -= 23;
+                    *(coord_poulet+1) += 23;
+                    break;
+                case SDL_SCANCODE_DOWN:
+                    printf("Flèche bas pressée\n");
+                    deplacement(renderer, 4, coord_poulet,cuisse);
+                    break;
+                default:
+                    break;
+                }
             SDL_Rect cuisse_rect = {*coord_poulet,*(coord_poulet+1),300,300};
             SDL_RenderCopy(renderer, cuisse, NULL, &cuisse_rect);
         // Temps d'apparition de l'image à l'écran
