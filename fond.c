@@ -13,23 +13,23 @@ int* sens_dep(int sens,int bond, int* coord){
     switch (sens){
         case 1:
             printf("Flèche droite pressée\n");
-            *coord += bond*1.5;
-            *(coord+1) += bond;
+            *coord += bond*3;
+            *(coord+1) += bond*2;
             break;
         case 2:
             printf("Flèche gauche pressée\n");
-            *coord -= bond*1.5;
-            *(coord+1) -= bond;
+            *coord -= bond*3;
+            *(coord+1) -= bond*2;
             break;
         case 3:
             printf("Flèche haut pressée\n");
-            *coord += bond*1.5;
-            *(coord+1) -= bond;
+            *coord += bond*3;
+            *(coord+1) -= bond*2;
             break;
         case 4:
             printf("Flèche bas pressée\n");
-            *coord -= bond*1.5;
-            *(coord+1) += bond;
+            *coord -= bond*3;
+            *(coord+1) += bond*2;
             break;
         default:
             break;
@@ -39,7 +39,7 @@ int* sens_dep(int sens,int bond, int* coord){
 
 int* deplacement(SDL_Renderer *renderer, int sens, int* coord,SDL_Texture *cuisse){
     //longueur du saut du poulet
-    int bond = 50;
+    int bond = 23;
     coord = sens_dep(sens,bond, coord);
     SDL_Rect cuisse_rect = {*coord,*(coord+1),300,300};
     switch(*(coord+2)){
