@@ -1,0 +1,36 @@
+fond{
+    :param entrée:
+        SDL_Renderer : pour dessiner, int : i le déplacement d'un élément du fond, j le numéro (intervalle entre la dernière pièce et celle-ci) de la pièce déplacée, SDL_Texture : image/pièce en question
+    :param sortie: 
+        void
+    :description:
+    Affiche l'image dans sa nouvelle position déterminée par i et j
+}
+
+sens_dep{
+    :param entrée:
+        int : numéro qui détermine le sens de déplacement, int : de combien le poulet bouge, int* : contient x,y,animation n°i
+    :param sortie: 
+        int* : renvoit nouveau tableau x,y,animation n°i
+    :description:
+    Met à jour les coordonnées du poulet
+}
+
+deplacement{
+    :param entrée:
+        SDL_Renderer : pour dessiner, int : numéro qui détermine le sens de déplacement, int* : contient x,y,animation n°i, SDL_Texture : image/pièce en question
+    :param sortie: 
+        int* : contient x,y,animation n°i
+    :description:
+    Met à jour les coordonnées puis affiche la nouvelle situation
+}
+
+main{
+    :param entrée:
+        void
+    :param sortie: 
+        int : fin du programme
+    :description:
+    Fonction principale qui initialise, affiche le fond, fait bouger le poulet avec le fond,
+    prend en compte ce que fait le joueur, agit avec le temps
+}
