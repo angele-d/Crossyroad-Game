@@ -13,22 +13,22 @@ int* sens_dep(int sens,int bond, int* coord){
     switch (sens){
         case 1:
             printf("Flèche droite pressée\n");
-            *coord += bond;
+            *coord += bond*2;
             *(coord+1) += bond;
             break;
         case 2:
             printf("Flèche gauche pressée\n");
-            *coord -= bond;
+            *coord -= bond*2;
             *(coord+1) -= bond;
             break;
         case 3:
             printf("Flèche haut pressée\n");
-            *coord += bond;
+            *coord += bond*2;
             *(coord+1) -= bond;
             break;
         case 4:
             printf("Flèche bas pressée\n");
-            *coord -= bond;
+            *coord -= bond*2;
             *(coord+1) += bond;
             break;
         default:
@@ -37,39 +37,21 @@ int* sens_dep(int sens,int bond, int* coord){
     return coord;
 }
 
-int* deplacement(SDL_Renderer *renderer, int sens, int* coord){
+int* deplacement(SDL_Renderer *renderer, int sens, int* coord,SDL_Texture *cuisse){
     //longueur du saut du poulet
     int bond = 50;
     coord = sens_dep(sens,bond, coord);
+    SDL_Rect cuisse_rect = {*coord,*(coord+1),300,300};
     switch(*(coord+2)){
         case 1:
-            SDL_Texture* cuisse1 = IMG_LoadTexture(renderer, "cuisse.png");
-            SDL_Rect cuisse_rect1 = {*coord,*(coord+1),300,300};
-            SDL_RenderCopy(renderer, cuisse1, NULL, &cuisse_rect1);
-            *(coord+2) += 1;
-            break;
         case 2:
-            SDL_Texture* cuisse2 = IMG_LoadTexture(renderer, "cuisse.png");
-            SDL_Rect cuisse_rect2 = {*coord,*(coord+1),300,300};
-            SDL_RenderCopy(renderer, cuisse2, NULL, &cuisse_rect2);
-            *(coord+2) += 1;
-            break;
         case 3:
-            SDL_Texture* cuisse3 = IMG_LoadTexture(renderer, "cuisse.png");
-            SDL_Rect cuisse_rect3 = {*coord,*(coord+1),300,300};
-            SDL_RenderCopy(renderer, cuisse3, NULL, &cuisse_rect3);
-            *(coord+2) += 1;
-            break;
         case 4:
-            SDL_Texture* cuisse4 = IMG_LoadTexture(renderer, "cuisse.png");
-            SDL_Rect cuisse_rect4 = {*coord,*(coord+1),300,300};
-            SDL_RenderCopy(renderer, cuisse4, NULL, &cuisse_rect4);
+            SDL_RenderCopy(renderer, cuisse, NULL, &cuisse_rect);
             *(coord+2) += 1;
             break;
         case 5:
-            SDL_Texture* cuisse5 = IMG_LoadTexture(renderer, "cuisse.png");
-            SDL_Rect cuisse_rect5 = {*coord,*(coord+1),300,300};
-            SDL_RenderCopy(renderer, cuisse5, NULL, &cuisse_rect5);
+            SDL_RenderCopy(renderer, cuisse, NULL, &cuisse_rect);
             *(coord+2) = 0;
             break;
         default:
@@ -132,19 +114,19 @@ int main(void){
             switch (event.key.keysym.scancode){
             case SDL_SCANCODE_RIGHT:
                 printf("Flèche droite pressée\n");
-                deplacement(renderer, 1, coord_poulet);
+                deplacement(renderer, 1, coord_poulet,cuisse);
                 break;
             case SDL_SCANCODE_LEFT:
                 printf("Flèche gauche pressée\n");
-                deplacement(renderer, 2, coord_poulet);
+                deplacement(renderer, 2, coord_poulet,cuisse);
                 break;
             case SDL_SCANCODE_UP:
                 printf("Flèche haut pressée\n");
-                deplacement(renderer, 3, coord_poulet);
+                deplacement(renderer, 3, coord_poulet,cuisse);
                 break;
             case SDL_SCANCODE_DOWN:
                 printf("Flèche bas pressée\n");
-                deplacement(renderer, 4, coord_poulet);
+                deplacement(renderer, 4, coord_poulet,cuisse);
                 break;
             default:
                 break;
