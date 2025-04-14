@@ -11,7 +11,9 @@ typedef struct rectInfo{
 RectInfo allRects[10]; 
 int nbRects = 0;
 
-int checkPosOnMenu(SDL_Renderer* renderer,SDL_Point click);
+int checkRectAtPos(SDL_Point click);
+void addRect(SDL_Rect rect, SDL_Texture* texture);
+void drawRects(SDL_Renderer* renderer);
 int menuSDL();
 
 #endif
