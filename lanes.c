@@ -354,6 +354,14 @@ Lane* genereRondins(Map* map, int score){
 }
 
 void updateLane(Lane* l ,int time){
+    if(l->type == 't'){
+        if(l->timer - time <= 0){
+            l->timer = 15000;
+        }
+        else{
+            l->timer = l->timer - time;
+        }
+    }
     for(int i = 0;i<VIEWLENGTH;i++){
         if((l->coords)[i] != -1.){
             if(l->direction){
@@ -368,7 +376,7 @@ void updateLane(Lane* l ,int time){
 
 void updateMap(Map* map,int time){
     while(map->next != NULL){
-        if((map->lane)->type== 'r' || ((map->lane)->type) == 'b'){
+        if((map->lane)->type== 'r' || ((map->lane)->type) == 'b' || ((map->lane)->type)== 't'){
             updateLane(map->lane,time);
         }
         map = map->next;

@@ -11,6 +11,7 @@ int lenObstacle; //longueur de l'obstacle
 float* coords;
 bool* coin;
 bool* obstacle;
+int timer;
 } Lane;
 
 typedef struct map{

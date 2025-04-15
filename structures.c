@@ -45,6 +45,12 @@ Lane* createLane(char type, bool direction, int speed, int spacing,int length, b
     newlane->coords = createCoords(intervalle); // * createCoords est fait directement dans la fonction pas besoin de passer les coordonnées en paramètre.
     newlane->coin = coin;
     newlane->obstacle = obstacle;
+    if(type == 't'){
+        newlane->timer = rand()%10000;
+    }
+    else{
+        newlane->timer = -1;
+    }
     return newlane;
 }
 
