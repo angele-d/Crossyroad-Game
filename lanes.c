@@ -452,6 +452,7 @@ Map* startMap(){ //On part sur NbLanesPerMap lanes
             break;
         case 't':
             map = addLaneToMap(map,genereTrain());
+            map -> lane -> timer = 15000;
             break;    
         default:
             break;

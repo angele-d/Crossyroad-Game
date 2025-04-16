@@ -198,6 +198,7 @@ Map* fond_defil(Map *map,int score) {
             break;
         case 't':
             map = addLaneToMap(map,genereTrain());
+            map -> lane -> timer = 15000;
             break;    
         default:
             fprintf(stderr,"fond_defil(): switch case: Type non connu\n");
@@ -210,10 +211,13 @@ Map* fond_defil(Map *map,int score) {
 
 // Met à jour les routes et les rondins
 void avancement(Map* map){
+    if(map -> lane -> type == 't'){
+        map -> lane-> timer -= 5000;
+    }
     // Met à jour les coordonnées des rondins et des voitures
     updateMap(map,1500);
     while(map != NULL){
-        if(map -> lane -> type == 'r' || map -> lane -> type == 'b'){
+        if(map -> lane -> type == 'r' || map -> lane -> type == 'b' || map -> lane -> type == 't'){
             // Met à jour le tableau obstacle
             coordsToObstacle(map->lane);
         }
