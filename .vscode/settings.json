@@ -1,9 +1,0 @@
-{
-    "files.associations": {
-        "lanes.h": "c",
-        "sdl_image.h": "c",
-        "sdl.h": "c",
-        "structures.h": "c"
-    },
-    "zencoder.enableRepoIndexing": true
-}
