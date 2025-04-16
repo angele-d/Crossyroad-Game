@@ -24,10 +24,15 @@ float* createCoords(float intervalle){
         n = 10;
     }
     else{
-        n = 150. / intervalle;
+        n = 150. / ((int)intervalle%150) + 1;
     }
     for(int i = 0; i < n; i++){
-        coords[i] = fmod(startpoint + i*intervalle,150.);
+        if ((startpoint + i*intervalle,150.) <= 150.){
+            coords[i] = fmod(startpoint + i*intervalle,150.);
+        }
+        else{
+            coords[i] = -1.;
+        }
     }
     for(int i = n; i<15;i++){
         coords[i] = -1. ;}
