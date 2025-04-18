@@ -199,6 +199,7 @@ Map* fond_defil(Map *map,int score) {
         case 't':
             map = addLaneToMap(map,genereTrain());
             map -> lane -> timer = 15000;
+            coordsToObstacle(map -> lane);
             break;    
         default:
             fprintf(stderr,"fond_defil(): switch case: Type non connu\n");

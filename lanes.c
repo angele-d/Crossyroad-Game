@@ -357,21 +357,29 @@ void updateLane(Lane* l ,int time){
     if(l->type == 't'){
         if(l->timer - time <= 0){
             l->timer = 15000;
+            if((l->coords)[0] == 0.){
+                (l->coords)[0] = -1.;
+            }
+            else{
+                (l->coords)[0] = 0.;
+            }
         }
         else{
             l->timer = l->timer - time;
         }
     }
-    for(int i = 0;i<VIEWLENGTH;i++){
-        if((l->coords)[i] != -1.){
-            if(l->direction){
-                (l->coords)[i] = fmod(((l->coords)[i] + (l->speed) * 0.001 * time),150);
-            }
-            else{
-                (l->coords)[i] = fmod(((l->coords)[i] - (l->speed) * 0.001 * time),150);
+    else{
+        for(int i = 0;i<VIEWLENGTH;i++){
+            if((l->coords)[i] != -1.){
+                if(l->direction){
+                    (l->coords)[i] = fmod(((l->coords)[i] + (l->speed) * 0.001 * time),150);
                 }
+                else{
+                    (l->coords)[i] = fmod(((l->coords)[i] - (l->speed) * 0.001 * time),150);
+                    }
+            }
         }
-    }
+    } 
 }
 
 void updateMap(Map* map,int time){
@@ -395,18 +403,9 @@ void coordsToObstacle(Lane* lane){
             if (pos<0){
                 pos = 0;
             }
-            else if(lane -> direction){
-                for(int j=0; j<len;j++){
-                    if((pos+j) >=0 && (pos+j) < VIEWLENGTH){
-                        obstacle[pos+j] = true;
-                    }
-                }
-            }
-            else{
-                for(int j=0; j<len;j++){
-                    if((pos-j) >=0 && (pos-j) < VIEWLENGTH){
-                        obstacle[pos-j] = true;
-                    }
+            for(int j=0; j<len;j++){
+                if((pos+j) >=0 && (pos+j) < VIEWLENGTH){
+                    obstacle[pos+j] = true;
                 }
             }
         }

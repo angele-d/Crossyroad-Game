@@ -20,15 +20,26 @@ float* createCoords(float intervalle){
     float* coords = malloc(sizeof(float)*15);
     int startpoint = rand()%150;
     int n;
-    if(intervalle < 1.){
+    if(intervalle < 10.){
         n = 10;
     }
+    else if(intervalle > 75.){
+        n = 2;
+    }
     else{
-        n = 150. / ((int)intervalle%150) + 1;
+        n = 150. / ((int)intervalle%150) + 2;
     }
     for(int i = 0; i < n; i++){
         if ((startpoint + i*intervalle,150.) <= 150.){
-            coords[i] = fmod(startpoint + i*intervalle,150.);
+            if(intervalle < 10.){
+                coords[i] = fmod(startpoint + i*10.,150.);
+            }
+            else if(intervalle > 75.){
+                coords[i] = fmod(startpoint + i*75.,150.);
+            }
+            else{
+                coords[i] = fmod(startpoint + i*intervalle,150.);
+            }
         }
         else{
             coords[i] = -1.;
@@ -46,7 +57,7 @@ Lane* createLane(char type, bool direction, int speed, int spacing,int length, b
     newlane->speed = speed;
     newlane->spacing = spacing;
     newlane->lenObstacle= length;
-    float intervalle = 3* spacing * 3 * 2 * length; // ? Cette formule sort de mon postérieur 
+    float intervalle = 3* spacing * 3 * 3 * length; // ? Cette formule sort de mon postérieur 
     newlane->coords = createCoords(intervalle); // * createCoords est fait directement dans la fonction pas besoin de passer les coordonnées en paramètre.
     newlane->coin = coin;
     newlane->obstacle = obstacle;
