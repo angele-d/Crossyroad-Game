@@ -1,5 +1,5 @@
 generePrairie{
-    :param entrée: 
+    :param entree: 
         Map* map : map du jeu en cours
         int score : score du jeu en cours
     :param sortie: 
@@ -11,7 +11,7 @@ generePrairie{
 }
 
 genereTrain{
-    :param entrée:
+    :param entree:
         void
     :param sortie: 
         Lane* : lane de type "t"
@@ -22,7 +22,7 @@ genereTrain{
 }
 
 passageTrain{
-    :param entrée: 
+    :param entree: 
         Lane* lane : lane de type "t"
     :param sortie: 
         void
@@ -31,15 +31,139 @@ passageTrain{
         Durée du passage: 800 ms.
 }
 
-genereRivière{
-    :param entrée: 
+genereRivièreLylipad{
+    :param entree: 
         Map* map : map du jeu en cours
         int score : score du jeu en cours
     :param sortie: 
         Lane* : lane de type "l"
     :description:
-    Génère une lane de rivière
-        - Pas appelé si déjà 2 rivières d'affilé
-        - lylipads générés aléatoirement à une probabilité xxx
-        - coin générés aléatoirement à une probabilité (rand()%6)
+    Génère une lane de rivière de lylipads
+        - lylipads générés aléatoirement à une probabilité choisie (rand()%5)
+        - coin générés aléatoirement à une probabilité choisie (rand()%6)
+}
+
+speedProba{
+    :param entree:
+        char laneType : type de la lane
+        int scor : score du jeu en cours
+    :param sortie:
+        int : vitesse obtenue par proba
+    :description:
+    Renvoie une vitesse selon une probabilité
+}
+
+spacingProba{
+    :param entree:
+        char laneType : type de la lane
+        int scor : score du jeu en cours
+    :param sortie:
+        int : espace obtenue par proba
+    :description:
+    Renvoie un espace selon une probabilité
+}
+
+lenObstacleProba{
+    :param entree:
+        int score : score du jeu en cours
+    :param sortie:
+        int
+    :description:
+    Renvoie la taille de l'obstacle selon une probabilité
+}
+
+laneProba{
+    :param entree:
+        Map* map : map du jeu en cours
+        int score : score du jeu en cours
+    :param sortie:
+        char
+    :description:
+    Renvoie un type de lane sous format char selon une probabilité
+}
+
+genereRoute{
+    :param entree:
+        Map* map : map du jeu en cours
+        int score : score du jeu en cours
+    :param sortie:
+        Lane*
+    :description:
+    Genere une lane de route  
+        - voiture 1case
+        - voiture 2cases
+        - camion 3cases
+        3 vitesses : VitesseA, VitesseB, VitesseC
+        3 spacings : SpacingA, SpacingB, SpacingC
+}
+
+genereRondins{
+    :param entree:
+        Map* map : map du jeu en cours
+        int score : score du jeu en cours
+    :param sortie:
+        Lane* 
+    :description:
+    Genere une lane de rivière avec des rondins en mouvement
+        3 tailles d'obstacle
+        3 vitesses : VitesseA, VitesseB, VitesseC
+        3 spacings : SpacingA, SpacingB, SpacingC
+}
+
+updateLane{
+    :param entree:
+        Lane* l 
+        int time
+    :param sortie:
+        void
+    :description:
+    Modifier les coordonnées d'une lane qui est en mouvement
+    (rondins, train, voiture)
+}
+
+updateMap{
+    :param entree:
+        Map* map
+        int time
+    :param sortie:
+        void
+    :description:
+    Modifier une map en faisant évoluer ses lanes
+}
+
+coordsToObstacle{
+    :param entree:
+        Lane* lane
+    :param sortie:
+        void
+    :description:
+    Transforme les coords du tableau coords en un tableau à noter dans obstacle pour la transition dans terminal.c
+}
+
+starterLane{
+    :param entree:
+        void
+    :param sortie:
+        Lane*
+    :description:
+    Renvoie la lane de départ (avec des arbres partout sauf au milieu)
+}
+
+startMap{
+    :param entree:
+        void
+    :param sortie:
+        Map*
+    :description:
+    Crée la map présente au tout début du jeu 
+}
+
+fond_defil{
+    :param entree:
+        Map* map : map du jeu en cours
+        int score : score du jeu en cours
+    :param sortie:
+        Map*
+    :description:
+    Ajoute une nouvelle lane et supprime la dernière puis met à jour l'affichage
 }

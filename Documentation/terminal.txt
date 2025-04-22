@@ -55,14 +55,6 @@ deplacement{
     Fait l'affichage de la map avec le poulet au bon endroit
 }
 
-fond_defil{
-    :param entrée:
-        Map* : map actuelle, int : lane y case x sur la map, int : score actuel du poulet
-    :param sortie:
-        Map* : renvoit la nouvelle map
-    :description:
-    Ajoute une nouvelle lane et supprime la dernière puis met à jour l'affichage
-}
 
 avancement{
     :param entrée:

@@ -25,54 +25,29 @@ createCoords{
     Renvoie un tableau de coords initialisé aux valeurs -1.
 }
 
-removeCoords{
-    :param entrée: 
-        Coords* c
-    :param sortie: 
-        void
-    :description:
-    Libère la mémoire de la structure Coords en entrée
-}
-
 createLane{
     :param entrée: 
         char type
         bool direction
-        float speed
-        float spacing
+        int speed
+        int spacing
+        int length
         bool* coin
         bool* obstacle 
     :param sortie: 
         Lane* 
     :description:
     Crée une nouvelle lane avec ses arguments donnés en entrée
-}
-
-removeLane{
-    :param entrée: 
-        Lane* lane
-    :param sortie: 
-        void
-    :description:
-    Libère la mémoire de la structure Lane en entrée
+    ainsi que des coordonnées créées selon un intervalle calculé dans la fonction
 }
 
 createMap{
-    :param entrée: 
+    :param entrée:
         void
-    :param sortie: 
-        Map*
+    :param sortie:
+        Map* 
     :description:
-    Crée une map initialisée à NULL sur tous ses attributs
-}
-
-removeMap{
-    :param entrée: 
-        Map* map
-    :param sortie: 
-        void
-    :description:
-    Libère la mémoire de la structure Map en entrée
+    Crée une map initialisée à NULL sur tous ses paramètres
 }
 
 addLaneToMap{
@@ -85,6 +60,24 @@ addLaneToMap{
     Renvoie la map donnée en entrée à laquelle on a ajouté une lane.
 }
 
+nbrLane{
+    :param entrée:
+        Map* map
+    :param sortie:
+        int
+    :description:
+    Renvoie le nombre de lanes dans une map
+}
+
+removeLane{
+    :param entrée: 
+        Lane* lane
+    :param sortie: 
+        void
+    :description:
+    Libère la mémoire de la structure Lane en entrée
+}
+
 removeLaneFromMap{
     :param entrée: 
         Map* map
@@ -92,4 +85,31 @@ removeLaneFromMap{
         void
     :description:
     Supprime la dernière lane de la map en entrée
+}
+
+removeMap{
+    :param entrée: 
+        Map* map
+    :param sortie: 
+        void
+    :description:
+    Libère la mémoire de la structure Map en entrée
+}
+
+void printLane{
+    :param entrée:
+        Lane* lane
+    :param sortie:
+        void
+    :description:
+    Renvoie dans la sortie standard TOUS les paramètres de la lane 
+}
+
+void printMap{
+    :param entrée:
+        Map* map
+    :param sortie:
+        void
+    :description:
+    Renvoie dans la sortie standard l'execution de printLane() de chaque lane de la map
 }

@@ -130,7 +130,6 @@ void passageTrain(Lane* lane){ //temps de passage = 800 millisecondes
 }
 
 
-// ! Ne pas call la fonction trois fois d'affilee
 Lane* genereRivièreLylipad(Map* map,int score){
     Lane* Prev = map->lane;
     bool* coin = calloc(VIEWLENGTH,sizeof(bool));
