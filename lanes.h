@@ -35,5 +35,6 @@ void coordsToObstacle(Lane* lane);
 
 Lane* starterLane();
 Map* startMap();
+Map* fond_defil(Map* map, int score);
 
 #endif

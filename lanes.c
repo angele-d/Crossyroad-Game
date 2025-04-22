@@ -470,3 +470,38 @@ Map* startMap(){ //On part sur NbLanesPerMap lanes
     return map;
 }
 
+// Fait défiler le fond de couleur toutes les 2 commandes tapées
+Map* fond_defil(Map *map,int score) {/*Retire lane du bas et ajoute lane du haut*/
+    // Choix du type de la nouvelle lane
+    char nextLaneType = laneProba(map,0);
+    // Ajoute une nouvelle lane
+    switch (nextLaneType){
+        case 'p':
+            map = addLaneToMap(map,generePrairie(map,score));
+            break;
+        case 'r':
+            map = addLaneToMap(map,genereRoute(map,score));
+            // Traduit les coordonnées dans le tableau obstacle
+            coordsToObstacle(map -> lane);
+            break;
+        case 'l':
+            map = addLaneToMap(map,genereRivièreLylipad(map,score));
+            break;
+        case 'b':
+            map = addLaneToMap(map,genereRondins(map,score));
+            // Traduit les coordonnées dans le tableau obstacle
+            coordsToObstacle(map -> lane);
+            break;
+        case 't':
+            map = addLaneToMap(map,genereTrain());
+            map -> lane -> timer = 15000;
+            coordsToObstacle(map -> lane);
+            break;    
+        default:
+            fprintf(stderr,"fond_defil(): switch case: Type non connu\n");
+            break;
+    }
+    // Supprime la dernière lane
+    removeLaneFromMap(map);
+    return map;
+}
