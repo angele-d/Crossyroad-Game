@@ -34,8 +34,8 @@ void drawRects(SDL_Renderer* renderer){
 
 void libereAllRects(){
     for(int i = 0 ; i < nbRects; i++){
-        if(NULL != allRects[i]->texture)
-        SDL_DestroyTexture(allRects[i]->texture);
+        if(NULL != allRects[i].texture)
+        SDL_DestroyTexture(allRects[i].texture);
     }
 }
 
