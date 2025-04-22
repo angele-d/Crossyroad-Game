@@ -14,6 +14,7 @@ int nbRects = 0;
 int checkRectAtPos(SDL_Point click);
 void addRect(SDL_Rect rect, SDL_Texture* texture);
 void drawRects(SDL_Renderer* renderer);
+void libereAllRects();
 int menuSDL();
 
 #endif
