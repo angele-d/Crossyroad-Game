@@ -177,9 +177,6 @@ void deplacement(int x, int y,Map *map){
 
 // Met à jour les routes et les rondins
 void avancement(Map* map){
-    if(map -> lane -> type == 't'){
-        map -> lane-> timer -= 1000;
-    }
     // Met à jour les coordonnées des rondins et des voitures
     updateMap(map,1500);
     while(map != NULL){

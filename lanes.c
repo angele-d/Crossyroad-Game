@@ -308,6 +308,14 @@ Lane* genereRoute(Map* map, int score){
             }
         }
     }
+    if(previous->type == 'b'){
+        if(previous->direction == direction){
+            while(previous->speed == speed){
+                speed = speedProba('r',score);
+            }
+            
+        }
+    }
     bool* coin = malloc((sizeof(bool))*VIEWLENGTH);
     bool* obstacle = malloc(sizeof(bool)*VIEWLENGTH);
     for(int i = 0; i < VIEWLENGTH; i++){
@@ -328,7 +336,7 @@ Lane* genereRondins(Map* map, int score){
     int lenObstacle = rand()%3+1;
     int speed = speedProba('b',score);
     int spacing = spacingProba('b',score);
-    if((previous->type)=='b'){
+    if((previous->type)=='b' || (previous->type)=='r'){
         while(((previous->direction)==direction)&&((previous->speed)==speed)){
             if(rand()%2 == 0){
                 speed = speedProba('b',score);
@@ -337,7 +345,7 @@ Lane* genereRondins(Map* map, int score){
                 direction = rand()%2;
             }
         }
-        if((bprevious->type == 'b') && (bbprevious->type == 'b')&& (previous->direction==direction)&&
+        if(((bprevious->type == 'b') && (bbprevious->type == 'b') || (bprevious->type == 'r') && (bbprevious->type == 'r'))&& (previous->direction==direction)&&
         (bprevious->direction == direction)&&(bbprevious->direction == direction)){
             direction = !direction;    
         }
@@ -360,7 +368,7 @@ void updateLane(Lane* l ,int time){
                 (l->coords)[0] = -1.;
             }
             else{
-                l->timer = 15000;
+                l->timer = 5000;
                 (l->coords)[0] = 0.;
             }
         }
