@@ -3,7 +3,7 @@ FL = -fsanitize=address
 SDLFLAGS= $(shell sdl2-config --cflags --libs)
 IMA=-lSDL2_image
 NCUR = -lncurses
-CC = gcc
+CC = clang
 
 all: 
 
@@ -29,8 +29,8 @@ terminal: terminal.c structures.o lanes.o
 fond: fond.c
 	$(CC) fond.c $(SDLFLAGS) -lSDL2 $(IMA) $(FL) -o fond
 
-menuSDL: menuSDL.o
-	$(CC) menuSDL.c $(SDLFLAGS) -lSDL2 $(IMA) $(FL) -o menuSDL
+menuSDL: menuSDL.c
+	$(CC) $(CFLAGS) menuSDL.c $(SDLFLAGS) -lSDL2 $(IMA) $(FL) -o menuSDL
 
 lanes: lanes.o structures.o
 	$(CC) $(FL) lanes.o structures.o -lm -o lanes

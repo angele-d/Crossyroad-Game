@@ -44,13 +44,17 @@ int menuSDL(){
 
     //Initialisation
     int statut = EXIT_FAILURE;
+    SDL_Window* window = NULL;
+    SDL_Renderer* renderer = NULL;
+    SDL_Texture* fondMenu = NULL;
+    SDL_Texture* buttonPlay = NULL;
 
     if(0 != SDL_Init(SDL_INIT_VIDEO))
     {
         fprintf(stderr, "Erreur SDL_Init : %s", SDL_GetError());
         goto Quit;
     }
-    SDL_Window* window = SDL_CreateWindow("Jeu de le poulet", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 800, 600, SDL_WINDOW_FULLSCREEN_DESKTOP | SDL_WINDOW_SHOWN);
+    window = SDL_CreateWindow("Jeu de le poulet", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 800, 600, SDL_WINDOW_FULLSCREEN_DESKTOP | SDL_WINDOW_SHOWN);
     if(NULL == window)
     {
         fprintf(stderr, "Erreur SDL_CreateWindow : %s", SDL_GetError());
@@ -59,7 +63,6 @@ int menuSDL(){
 
     statut = EXIT_SUCCESS;
 
-    SDL_Renderer *renderer = NULL;
     renderer = SDL_CreateRenderer(window, -1,SDL_RENDERER_PRESENTVSYNC);
     if(NULL == renderer)
     {
@@ -67,7 +70,7 @@ int menuSDL(){
         goto Quit;
     }
 
-    SDL_Texture* fondMenu = IMG_LoadTexture(renderer, "templatesMenu/fondMenuTEMP.png");
+    fondMenu = IMG_LoadTexture(renderer, "templatesMenu/fondMenuTEMP.png");
     if(NULL == fondMenu)
     {
         fprintf(stderr, "Erreur IMG_LoadTexture : %s", SDL_GetError());
@@ -77,8 +80,13 @@ int menuSDL(){
     SDL_SetTextureAlphaMod(fondMenu, 100);
 
     //Creaction rectangles des differents bouttons
-    SDL_Texture* buttonPlay = IMG_LoadTexture(renderer,"templatesMenu/bouttonStart.png");
-    
+    buttonPlay = IMG_LoadTexture(renderer,"templatesMenu/bouttonStart.png");
+    if(NULL == buttonPlay)
+    {
+        fprintf(stderr, "Erreur IMG_LoadTexture : %s", SDL_GetError());
+        goto Quit;
+    }
+
     int rendererWidth, rendererHeight;
     SDL_GetRendererOutputSize(renderer, &rendererWidth, &rendererHeight);
     SDL_Rect rectPlay = {(rendererWidth-500)/2,150,500,100};
