@@ -285,20 +285,6 @@ void afficher_bande_de_couleur(void) {
     // Continue jusqu'à ce que le poulet meurt
     while (!mortPerso) {
         ch = getch();
-        // Fait défiler une fois sur trois 
-        if(passe==2){
-            passe = 0;
-            y +=1;
-            score += 1;
-            map = fond_defil(map,score);
-        }
-        else{
-            passe += 1;
-        }
-        // Regarde si le poulet sort de la map
-        if(x < 1 || x > 14 || y > 13 || y < 1){
-            break;
-        }
         // Fait avancer le poulet s'il est sur un rondin qui bouge
         Lane* lan = laneY(map,y);
         bool* obs = malloc(VIEWLENGTH * sizeof(bool));
@@ -348,6 +334,20 @@ void afficher_bande_de_couleur(void) {
                 break;
         }
         coin = coinObt(map,x,y,coin);
+        // Fait défiler une fois sur trois 
+        if(passe==2){
+            passe = 0;
+            y +=1;
+            score += 1;
+            map = fond_defil(map,score);
+        }
+        else{
+            passe += 1;
+        }
+        // Regarde si le poulet sort de la map
+        if(x < 1 || x > 14 || y > 13 || y < 1){
+            break;
+        }
         // Vérifie si le poulet est mort
         if(mort(map,x,y)){
             mortPerso = true;
