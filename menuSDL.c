@@ -20,7 +20,7 @@ int checkRectAtPos(SDL_Point click){
 }
 
 void addRect(SDL_Rect rect, SDL_Texture* texture){
-    if(nbRects >= 10) return;
+    if(nbRects >= LENALLRECTS) return;
     allRects[nbRects].rect = rect;
     allRects[nbRects].texture = texture;
     nbRects++;
@@ -39,6 +39,17 @@ void libereAllRects(){
     }
 }
 
+void makeIATextures(SDL_Renderer* renderer, int rendererWidth, int rendererHeight){
+    SDL_Texture* IA = NULL;
+    for(int i = 0; i < 10; i++){ //10 poulets IA differents
+        IA = IMG_LoadTexture(renderer,"templatesMenu/pouletIATEMP.png");
+        if(NULL == IA){fprintf(stderr, "Erreur IMG_LoadTexture : %s", SDL_GetError());}
+        else{
+            SDL_Rect rectIA = {(rendererWidth)/20+180*i,(rendererHeight)/3,120,120};
+            addRect(rectIA,IA);
+        }
+    }
+}
 
 int menuSDL(){
 
@@ -80,22 +91,18 @@ int menuSDL(){
     SDL_SetTextureAlphaMod(fondMenu, 100);
 
     //Creaction rectangles des differents bouttons
+    int rendererWidth, rendererHeight; //Taille du renderer
+    SDL_GetRendererOutputSize(renderer, &rendererWidth, &rendererHeight);
+
     buttonPlay = IMG_LoadTexture(renderer,"templatesMenu/bouttonStart.png");
     if(NULL == buttonPlay)
-    {
-        fprintf(stderr, "Erreur IMG_LoadTexture : %s", SDL_GetError());
-        goto Quit;
-    }
-
-    int rendererWidth, rendererHeight;
-    SDL_GetRendererOutputSize(renderer, &rendererWidth, &rendererHeight);
+    {fprintf(stderr, "Erreur IMG_LoadTexture : %s", SDL_GetError());
+        goto Quit;}
     SDL_Rect rectPlay = {(rendererWidth-500)/2,150,500,100};
     addRect(rectPlay,buttonPlay);
 
     /* AJOUTER TOUT CE QUI EST ACHAT DE POULETS */
-    
-
-
+    makeIATextures(renderer,rendererWidth,rendererHeight);
 
     //Events
 

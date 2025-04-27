@@ -8,7 +8,8 @@ typedef struct rectInfo{
 } RectInfo;
 
 //Tableau de stockage des rectangles
-RectInfo allRects[10]; 
+RectInfo allRects[15]; 
+#define LENALLRECTS 15
 int nbRects = 0;
 
 int checkRectAtPos(SDL_Point click);
