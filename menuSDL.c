@@ -39,6 +39,17 @@ void libereAllRects(){
     }
 }
 
+void drawPurshasedIA(SDL_Renderer* renderer, int rendererHeight){
+    int nbPurshasedIA = 0;
+    for(int i = 0; i < 10; i++){
+        for(int j = 1 ; j <= purchasedIA[i] ; j++){
+            SDL_Rect rect = {20+110*(nbPurshasedIA%17),2*rendererHeight/3+110*(nbPurshasedIA/17),100,100};
+            SDL_RenderCopy(renderer,allRects[i+1].texture, NULL, &rect);
+            nbPurshasedIA += 1;
+        }
+    }
+}
+
 void makeIATextures(SDL_Renderer* renderer, int rendererWidth, int rendererHeight){
     SDL_Texture* IA = NULL;
     for(int i = 0; i < 10; i++){ //10 poulets IA differents
@@ -47,6 +58,18 @@ void makeIATextures(SDL_Renderer* renderer, int rendererWidth, int rendererHeigh
         else{
             SDL_Rect rectIA = {(rendererWidth)/20+180*i,(rendererHeight)/3,120,120};
             addRect(rectIA,IA);
+        }
+    }
+}
+
+void makeIADestroyTextures(SDL_Renderer* renderer, int rendererWidth, int rendererHeight){
+    SDL_Texture* IADestroyer = NULL;
+    for(int i = 0; i < 10; i++){ //10 destroyers de poulet IA differents
+        IADestroyer = IMG_LoadTexture(renderer,"templatesMenu/IADestroyerTEMP.png");
+        if(NULL == IADestroyer){fprintf(stderr, "Erreur IMG_LoadTexture : %s", SDL_GetError());}
+        else{
+            SDL_Rect rectIA = {(rendererWidth)/20+180*i+10,(rendererHeight)/3+130,100,60};
+            addRect(rectIA,IADestroyer);
         }
     }
 }
@@ -101,8 +124,9 @@ int menuSDL(){
     SDL_Rect rectPlay = {(rendererWidth-500)/2,150,500,100};
     addRect(rectPlay,buttonPlay);
 
-    /* AJOUTER TOUT CE QUI EST ACHAT DE POULETS */
+    //Achat de pouletos
     makeIATextures(renderer,rendererWidth,rendererHeight);
+    makeIADestroyTextures(renderer,rendererWidth,rendererHeight);
 
     //Events
 
@@ -115,6 +139,7 @@ int menuSDL(){
         SDL_SetRenderDrawColor(renderer, 211, 211, 211, 255);
         SDL_RenderCopy(renderer,fondMenu,NULL,NULL);
         drawRects(renderer);
+        drawPurshasedIA(renderer,rendererHeight);
 
         SDL_PollEvent(&event);
         // Pour pouvoir quitter avec Echap
@@ -129,10 +154,16 @@ int menuSDL(){
                         printf("Lancement de partie\n");
                         leavePage = SDL_TRUE;
                         break;
-                    case 1: //Ajout poulet niv 1
-                        printf("Ajout poulet de niveau 1\n");
-                        break;
                     default:
+                        if(1 <= buttonPressed && buttonPressed <= 10){
+                            printf("Add poulet de niveau %d\n",buttonPressed);
+                            purchasedIA[buttonPressed-1] += 1;
+                        }
+                        if(11 <= buttonPressed && buttonPressed <= 20){
+                            printf("Remove poulet de niveau %d\n",buttonPressed);
+                            if(purchasedIA[buttonPressed-10-1]>0) 
+                                purchasedIA[buttonPressed-10-1] -= 1;
+                        }
                         break;
                 }
             }
