@@ -364,7 +364,7 @@ void updateLane(Lane* l ,int time){
     if(l->type == 't'){
         if(l->timer - time <= 0){
             if((l->coords)[0] == 0.){
-                l->timer = 5000;
+                l->timer = 2000;
                 (l->coords)[0] = -1.;
             }
             else{
