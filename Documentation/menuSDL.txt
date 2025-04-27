@@ -1,0 +1,45 @@
+checkRectAtPos{
+    :param entree:
+        SDL_Point click
+    :param sortie:
+        int
+    :description:
+    Verifie s'il y a un rectangle au niveau du point click
+}
+
+addRect{
+    :param entree:
+        SDL_Rect rect
+        SDL_Texture* texture
+    :param sortie:
+        void
+    :description:
+    Ajoute un rectangle au tableau global allRects
+}
+
+drawRects{
+    :param entree:
+        SDL_Renderer* renderer
+    :param sortie:
+        void
+    :description:
+    Dessine les rectangles de allRects dans le renderer
+}
+
+libereAllRects{
+    :param entree:
+        void
+    :param sortie:
+        void
+    :description:
+    Libère la mémoire des textures de chaque rectangle de allRects
+}
+
+menuSDL{
+    :param entree:
+        void
+    :param sortie: 
+        int : renvoie 0 si programme réussi
+    :description:
+    Execute le code pour afficher la fenêtre à l'écran avec tous ce qu'on veut afficher
+}
