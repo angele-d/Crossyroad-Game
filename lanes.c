@@ -345,7 +345,7 @@ Lane* genereRondins(Map* map, int score){
                 direction = rand()%2;
             }
         }
-        if(((bprevious->type == 'b') && (bbprevious->type == 'b') || (bprevious->type == 'r') && (bbprevious->type == 'r'))&& (previous->direction==direction)&&
+        if(((bprevious->type == 'b') && (bbprevious->type == 'b'))&& (previous->direction==direction)&&
         (bprevious->direction == direction)&&(bbprevious->direction == direction)){
             direction = !direction;    
         }
@@ -440,7 +440,7 @@ void coordsToObstacle(Lane* lane){
     free(old_obstacle);
 }
 
-Lane* starterLane(){
+Lane* starterLane(void){
     bool* coin = malloc((sizeof(bool))*VIEWLENGTH);
     bool* obstacle = malloc(sizeof(bool)*VIEWLENGTH);
     for(int i = 0; i < VIEWLENGTH; i++){
@@ -452,7 +452,7 @@ Lane* starterLane(){
     return lane;
 }
 
-Map* startMap(){ //On part sur NbLanesPerMap lanes
+Map* startMap(void){ //On part sur NbLanesPerMap lanes
     Map* map = createMap();
     map = addLaneToMap(map,starterLane());
     map = addLaneToMap(map,starterLane());
