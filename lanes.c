@@ -237,17 +237,15 @@ int spacingProba(char laneType, int score){
             // Entre 1 et 20 -> VitesseA = 20%
             // Entre 21 et 70 -> VitesseB = 50%
             // Entre 71 et 100 -> VitesseC = 30%
-            if(BETWEEN(random,1,20)){return SpacingA;} 
-            if(BETWEEN(random,21,70)){return SpacingB;}
+            if(BETWEEN(random,1,60)){return SpacingB;}
             else{return SpacingC;}
         case 'b': //rondins
             random = rand()%100+1;
             // Entre 1 et 20 -> VitesseA = 20%
             // Entre 21 et 70 -> VitesseB = 50%
             // Entre 71 et 100 -> VitesseC = 30%
-            if(BETWEEN(random,1,20)){return SpacingA;} 
-            if(BETWEEN(random,21,70)){return SpacingB;}
-            else{return SpacingC;}
+            if(BETWEEN(random,1,40)){return SpacingA;} 
+            else{return SpacingB;}
         default: //aucun des types precedents -> pas de vitesse a attribuer
             return 0;
     }
@@ -350,7 +348,7 @@ Lane* genereRondins(Map* map, int score){
             direction = !direction;    
         }
     }
-    bool* coin = malloc((sizeof(bool))*VIEWLENGTH);
+    bool* coin = malloc(sizeof(bool)*VIEWLENGTH);
     bool* obstacle = malloc(sizeof(bool)*VIEWLENGTH);
     for(int i = 0; i < VIEWLENGTH; i++){
         coin[i] = false;
@@ -364,11 +362,11 @@ void updateLane(Lane* l ,int time){
     if(l->type == 't'){
         if(l->timer - time <= 0){
             if((l->coords)[0] == 0.){
-                l->timer = 5000;
+                l->timer = 7500;
                 (l->coords)[0] = -1.;
             }
             else{
-                l->timer = 2000;
+                l->timer = 3000;
                 (l->coords)[0] = 0.;
             }
         }

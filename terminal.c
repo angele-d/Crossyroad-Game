@@ -92,7 +92,7 @@ bool mort(Map* map,int x,int y){
 // Affiche les obstacles
 void obstaType(int i,Lane *lane){
     for(int x=0;x<VIEWLENGTH;x++){
-        switch (lane -> type) {
+        switch (lane -> type){
             case 'p': // Prairie
                 if((lane -> obstacle)[x]){
                     attron(COLOR_PAIR(1));
@@ -282,25 +282,6 @@ void afficher_bande_de_couleur(void) {
     // Continue jusqu'à ce que le poulet meurt
     while (!mortPerso) {
         ch = getch();
-        // Fait avancer le poulet s'il est sur un rondin qui bouge
-        Lane* lan = laneY(map,y);
-        bool* obs = malloc(VIEWLENGTH * sizeof(bool));
-        if(lan -> type == 'b'){
-            memcpy(obs, lan->obstacle, VIEWLENGTH * sizeof(bool));
-        }
-        avancement(map);
-        lan = laneY(map,y);
-        if(lan -> type == 'b'){
-            if (memcmp(obs, lan->obstacle, VIEWLENGTH * sizeof(bool)) != 0){
-                if(lan -> direction){
-                    x += 1;
-                }
-                else{
-                    x -= 1;
-                }
-            }
-        }
-        free(obs);
         // Regarde les commandes entrées
         switch (ch) {
             case KEY_UP:
@@ -341,6 +322,51 @@ void afficher_bande_de_couleur(void) {
         else{
             passe += 1;
         }
+        // Fait avancer le poulet s'il est sur un rondin qui bouge
+        Lane* lan = laneY(map,y);
+        bool* obs = malloc(VIEWLENGTH * sizeof(bool));
+        int i;
+        if(lan -> type == 'b'){
+            memcpy(obs, lan->obstacle, VIEWLENGTH * sizeof(bool));
+        }
+        avancement(map);
+        lan = laneY(map,y);
+        if(lan -> type == 'b'){
+            if (memcmp(obs, lan->obstacle, VIEWLENGTH * sizeof(bool)) != 0){
+                if(x < 2){
+                    if(obs[1]!=lan->obstacle[1]||obs[2]!=lan->obstacle[2]){
+                        if(lan -> direction){
+                            x += 1;
+                        }
+                        else{
+                            x -= 1;
+                        }
+                    }
+                }
+                else if(x > 13){
+                    if(obs[14]!=lan->obstacle[14]||obs[13]!=lan->obstacle[13]){
+                        if(lan -> direction){
+                            x += 1;
+                        }
+                        else{
+                            x -= 1;
+                        }
+                    }
+                }
+                else{
+                    if(obs[x+1]!=lan->obstacle[x+1]||obs[x]!=lan->obstacle[x]||obs[x-1]!=lan->obstacle[x-1]){
+                        if(lan -> direction){
+                            x += 1;
+                        }
+                        else{
+                            x -= 1;
+                        }
+                    }
+                }
+                
+            }
+        }
+        free(obs);
         // Regarde si le poulet sort de la map
         if(x < 1 || x > 14 || y > 13 || y < 1){
             break;
