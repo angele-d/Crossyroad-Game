@@ -357,11 +357,10 @@ void afficher_bande_de_couleur(void) {
         }
     }
     // On sort de la boucle
-    clear();
-    mvprintw(15, 10, "Voici votre score : %d",score);
-    mvprintw(16, 10, "Voici vos pièces : %d",coin);
-    mvprintw(17, 10, "Appuyer sur 'Echap'");
-    refresh();
+    mvprintw(14, 20, "Vous êtes mort");
+    mvprintw(15, 20, "Voici votre score : %d",score);
+    mvprintw(16, 20, "Voici vos pièces : %d",coin);
+    mvprintw(17, 20, "Appuyer sur 'Echap'");
     removeMap(map);
 }
 
