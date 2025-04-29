@@ -12,7 +12,7 @@ void coin(Lane* lane, int i){
         if((lane -> coin)[x]){
             // Il n'y a pas de coin sur une obstacle sauf si c'est un lilypad 
             // Il n'y a pas de coin sur un rondin
-            if(!lane -> obstacle[x] || lane -> type == 'l'){
+            if(!lane -> obstacle[x] || (lane -> type == 'l' && lane -> obstacle[x])){
                 switch (lane -> type) {
                     case 'p': // Prairie
                         if((lane -> coin)[x]){
