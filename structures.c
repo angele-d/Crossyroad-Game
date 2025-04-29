@@ -57,6 +57,8 @@ Lane* createLane(char type, bool direction, int speed, int spacing,int length, b
     newlane->obstacle = obstacle;
     if(type == 't'){
         newlane->timer = rand()%10000;
+        newlane->coords[0] = -1.;
+
     }
     else{
         newlane->timer = -1;

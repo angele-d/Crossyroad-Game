@@ -364,11 +364,11 @@ void updateLane(Lane* l ,int time){
     if(l->type == 't'){
         if(l->timer - time <= 0){
             if((l->coords)[0] == 0.){
-                l->timer = 2000;
+                l->timer = 5000;
                 (l->coords)[0] = -1.;
             }
             else{
-                l->timer = 5000;
+                l->timer = 2000;
                 (l->coords)[0] = 0.;
             }
         }
@@ -404,14 +404,14 @@ void coordsToObstacle(Lane* lane){
     bool* obstacle = calloc(VIEWLENGTH,sizeof(bool)); // ! This line might not work
     for(int i = 0; i<VIEWLENGTH;i++){
         if(lane -> type == 't'){
-            if(lane->coords[0]){
+            if(lane->coords[0] >= 0.){
                 obstacle[i] = true;
             }
             else{
                 obstacle[i] = false;
             }
         }
-        if((lane->coords)[i] > 0){
+        else if((lane->coords)[i] > 0){
             int pos = (lane->coords)[i]/10;
             if(pos >= VIEWLENGTH){
                 pos = 14;
