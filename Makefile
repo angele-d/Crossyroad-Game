@@ -26,8 +26,8 @@ terminal: terminal.c structures.o lanes.o
 	$(CC) terminal.c $(NCUR) $(FL) $(CFLAGS) structures.o lanes.o -lm -o terminal
 
 
-fond: fond.c
-	$(CC) fond.c $(SDLFLAGS) -lSDL2 $(IMA) $(FL) -o fond
+jeu: jeu.c
+	$(CC) jeu.c $(SDLFLAGS) -lSDL2 $(IMA) $(FL) -o jeu
 
 menuSDL: menuSDL.c
 	$(CC) $(CFLAGS) menuSDL.c $(SDLFLAGS) -lSDL2 $(IMA) $(FL) -o menuSDL
@@ -48,8 +48,8 @@ run_affichage:
 	./affichage
 run_terminal:
 	./terminal
-run_fond:
-	./fond
+run_jeu:
+	./jeu
 run_menuSDL:
 	./menuSDL
 run_lanes:
@@ -61,4 +61,4 @@ run_test_lanes: test_lanes
 	./test_lanes
 
 clean:
-	rm -f structures affichage fond menuSDL terminal test_structures test_lanes *.o *.h.pch *.h.gch
+	rm -f structures affichage jeu menuSDL terminal test_structures test_lanes *.o *.h.pch *.h.gch
