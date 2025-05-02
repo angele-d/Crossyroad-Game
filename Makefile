@@ -41,6 +41,10 @@ test_lanes: lanes.o test_lanes.o structures.o
 test_lanes.o: test_lanes.c
 	$(CC) -c $(CFLAGS) test_lanes.c
 
+IA: IA.o lanes.o structures.o
+	$(CC) $(FL) IA.o lanes.o structures.o -lm -o IA
+IA.o: IA.c IA.h
+	$(CC) -c $(CFLAGS) IA.c IA.h
 
 run_struct:
 	./structures
@@ -61,4 +65,4 @@ run_test_lanes: test_lanes
 	./test_lanes
 
 clean:
-	rm -f structures affichage jeu menuSDL terminal test_structures test_lanes *.o *.h.pch *.h.gch
+	rm -f structures affichage jeu menuSDL terminal test_structures test_lanes IA *.o *.h.pch *.h.gch

@@ -75,15 +75,6 @@ droit{
         -> si oui, renvoit la nouvelle coordonnée x ou y
 }
 
-laneY{
-    :param entrée:
-        Map* : map actuelle, int : lane y
-    :param sortie: 
-        Lane* : renvoit la lane voulue
-    :description:
-    Va chercher la lane y
-}
-
 afficher_bande_de_couleur{
     :param entrée:
         void

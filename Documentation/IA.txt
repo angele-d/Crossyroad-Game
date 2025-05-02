@@ -1,0 +1,23 @@
+
+IA_1{
+    :param entree:
+        Map* map
+        int xPoulet
+        int yPoulet
+    :param sortie:
+        int* : tab de taille 2 des nouvelles coords x et y du poulet
+    :description:
+    Poulet bête qui veut juste aller tout droit (et qui se bloque si arbre devant)
+}
+
+IA_2{
+    :param entree:
+        Map* map
+        int xPoulet
+        int yPoulet
+    :param sortie:
+        int* : tab de taille 2 des nouvelles coords x et y du poulet
+    :description:
+    Poulet qui va tout droit et va vers le centre si il y a un obstacle devant
+}
+

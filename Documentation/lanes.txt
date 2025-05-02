@@ -140,6 +140,16 @@ coordsToObstacle{
     Transforme les coords du tableau coords en un tableau à noter dans obstacle pour la transition dans terminal.c
 }
 
+laneY{
+    :param entree:
+        Map* map
+        int y
+    :param sortie:
+        Lane*
+    :description:
+    Renvoie la lane y de la map
+}
+
 starterLane{
     :param entree:
         void

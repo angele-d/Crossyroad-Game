@@ -249,15 +249,6 @@ int droit(Map* map,int x,int y,int sens){
     }
 }
 
-// Donne la lane y
-Lane* laneY(Map* map,int y){
-    while(y>0){
-        map = map -> next;
-        y--;
-    }
-    return map -> lane;
-}
-
 // Fonction principale prenant en compte les commandes entrées
 void afficher_bande_de_couleur(void) {
     int score = 0;

@@ -439,6 +439,15 @@ void coordsToObstacle(Lane* lane){
     free(old_obstacle);
 }
 
+// Donne la lane y
+Lane* laneY(Map* map,int y){
+    while(y>0){
+        map = map -> next;
+        y--;
+    }
+    return map -> lane;
+}
+
 Lane* starterLane(void){
     bool* coin = malloc((sizeof(bool))*VIEWLENGTH);
     bool* obstacle = malloc(sizeof(bool)*VIEWLENGTH);
