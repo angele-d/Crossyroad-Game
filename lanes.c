@@ -13,12 +13,13 @@
     - voiture 1case
     - camion 3cases
     3 vitesses : VitesseA, VitesseB, VitesseC
-    3 spacings : SpacingA, SpacingB, SpacingC
+    2 spacings : SpacingB, SpacingC
 - train 't'
     - 3cases ultra rapide
 - riviere lylipad 'l' : 1case
 - riviere bout de bois 'b' : 2+cases
-    2 vitesse: VitesseA, VitesseB
+    3 vitesses: VitesseA, VitesseB, VitesseC
+    2 spacings: SpacingA, SpacingB
 */
 
 Lane* generePrairie(Map* map,int score){
