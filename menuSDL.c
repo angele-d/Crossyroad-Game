@@ -32,7 +32,7 @@ void drawRects(SDL_Renderer* renderer){
     }
 }
 
-void libereAllRects(){
+void libereAllRects(void){
     for(int i = 0 ; i < nbRects; i++){
         if(NULL != allRects[i].texture)
         SDL_DestroyTexture(allRects[i].texture);
@@ -74,7 +74,7 @@ void makeIADestroyTextures(SDL_Renderer* renderer, int rendererWidth, int render
     }
 }
 
-int menuSDL(){
+int menuSDL(void){
 
     //Initialisation
     int statut = EXIT_FAILURE;
@@ -185,7 +185,7 @@ Quit:
 }
 
 
-int main(){
+int main(void){
     menuSDL();
     return 0;
 }

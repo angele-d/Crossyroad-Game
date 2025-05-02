@@ -16,7 +16,7 @@ int purchasedIA[10] = {0,0,0,0,0,0,0,0,0,0};
 int checkRectAtPos(SDL_Point click);
 void addRect(SDL_Rect rect, SDL_Texture* texture);
 void drawRects(SDL_Renderer* renderer);
-void libereAllRects();
-int menuSDL();
+void libereAllRects(void);
+int menuSDL(void);
 
 #endif

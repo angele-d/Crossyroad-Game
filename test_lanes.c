@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include "lanes.h"
 
-Map* init3LanesToMap(){
+Map* init3LanesToMap(void){
     Map* map = createMap();
 
     bool* tab1 = malloc(sizeof(bool)*15); 
@@ -27,7 +27,7 @@ Map* init3LanesToMap(){
     return map;
 }
 
-int main(){
+int main(void){
     Map* map = init3LanesToMap();
 
     /*Fonctions testees:
