@@ -2,10 +2,24 @@
 #include <SDL2/SDL_image.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
+#include "lanes.h"
+#define RAND_MAX = 1 ;
+
+int random(void){
+    srand(time(NULL));
+    int num=rand();
+    if (num >= 0.5){
+        return 1;
+    }
+    else{
+        return 0;
+    }
+}
 
 void fond(SDL_Renderer *renderer,int i, int j ,SDL_Texture *texture){
     // Créer un rectangle pour mettre l'image du fond dedans
-    SDL_Rect rect = {4000+i-j*270,-800+300-i,3000,3000};
+    SDL_Rect rect = {4000+i-j*270,-800+500-i,3000,3000};
     SDL_RenderCopy(renderer, texture, NULL, &rect);
 }
 
@@ -60,6 +74,47 @@ int* deplacement(SDL_Renderer *renderer, int sens, int* coord,SDL_Texture *cuiss
     return coord;
 }
 
+//. Pour le début de la partie, on peut initialiser avec trois lanes de prairies, avec le poulet sur le seconde, au milieu. Et seulement ensuite on fait l'aléatoire
+
+void laneSdlHerbe(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_herbe_fleurie, SDL_Texture* texture_herbe, SDL_Texture* texture_caillou, SDL_Texture* texture_arbre, Lane* lane){
+    bool* obstacles = lane->obstacle;
+    
+    for (int k=0; k<VIEWLENGTH; k++){
+        SDL_Rect rect = {4000+i-j*270-k*50,-800+500-i+k*100+j*100,315,315};
+        if (*(obstacles+k)){
+            if(random()==1){
+                SDL_RenderCopy(renderer, texture_arbre, NULL, &rect);
+            }
+            else{
+                SDL_RenderCopy(renderer, texture_caillou, NULL, &rect);
+            }
+        }
+        else{
+            if(random()==1){
+                SDL_RenderCopy(renderer, texture_herbe, NULL, &rect);
+            }
+            else{
+                SDL_RenderCopy(renderer, texture_herbe_fleurie, NULL, &rect);
+            }
+        }
+    }
+}
+
+void laneSdlRiviereLylipad(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_eau, SDL_Texture* texture_nenuphar, Lane* lane){
+    bool* obstacles = lane->obstacle;
+    for (int k=0; k<VIEWLENGTH; k++){
+        if (*(obstacles+k)){
+            SDL_Rect rect = {4000+i-j*270-k*50,-800+500-i+k*100+j*100,315,315};
+            SDL_RenderCopy(renderer, texture_eau, NULL, &rect);
+        }
+        else{
+            SDL_Rect rect = {4000+i-j*270-k*50,-800+500-i+k*100+j*100,315,315};
+            SDL_RenderCopy(renderer, texture_nenuphar, NULL, &rect);
+        }
+    }
+}
+
+
 int main(void){
     // Initialise la fenêtre
     SDL_Renderer *renderer = NULL;
@@ -83,7 +138,16 @@ int main(void){
     renderer = SDL_CreateRenderer(window, -1,SDL_RENDERER_PRESENTVSYNC);
 
     SDL_Texture* texture = IMG_LoadTexture(renderer, "tiles.png");
-    SDL_Texture* cuisse = IMG_LoadTexture(renderer, "cuisse.png");
+    SDL_Texture* cuisse = IMG_LoadTexture(renderer, "sprites/cuisse.png");
+
+    //.Importation des textures 
+    SDL_Texture* texture_herbe = IMG_LoadTexture(renderer, "sprites/herbe.png");
+    SDL_Texture* texture_herbe_fleurie = IMG_LoadTexture(renderer, "sprite/herbe_fleurs.png");
+    SDL_Texture* texture_arbre = IMG_LoadTexture(renderer, "sprites/arbre.png");
+    SDL_Texture* texture_caillou = IMG_LoadTexture(renderer, "sprite/caillou.png");
+    SDL_Texture* texture_eau = IMG_LoadTexture(renderer, "sprites/eau.png");
+    SDL_Texture* texture_nenuphar = IMG_LoadTexture(renderer, "sprites/nenuphar.png");
+    
     SDL_Rect cuisse_rect = {-200,-200,300,300};
     SDL_Event event;
     SDL_bool leavePage = SDL_FALSE;

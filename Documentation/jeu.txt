@@ -1,3 +1,12 @@
+random{
+    :param entrée:
+        void
+    :param sortie:
+        int : soit 1 soit 0
+    :descritpion:
+        permet de renvoyer aléatoirement 0 ou 1 avec la même probabilité (utlie pour les obstacles caillou ou arbre)
+}
+
 fond{
     :param entrée:
         SDL_Renderer : pour dessiner, int : i le déplacement d'un élément du fond, j le numéro (intervalle entre la dernière pièce et celle-ci) de la pièce déplacée, SDL_Texture : image/pièce en question
@@ -23,6 +32,36 @@ deplacement{
         int* : contient x,y,animation n°i
     :description:
     Met à jour les coordonnées puis affiche la nouvelle situation
+}
+
+laneSdlHerbe{
+    :param entrée:
+        SDL_Renderer* renderer : pour dessiner 
+        int i : le défilement de l'image (la vitesse de scrolling)
+        int j : le numéro (position de la lane par rapport à la première)
+        SDL_Texture* texture_herbe_fleurie : texture de l'herbe fleurie
+        SDL_Texture* texture_herbe : texture de l'herbe standard
+        SDL_Texture* texture_caillou : texture de caillou
+        SDL_Texture* texture_arbre : texture d'arbre
+        Lane* lane : lane que l'on veut afficher
+    :param sortie:
+        void
+    :description:
+    Affiche l'image de la lane donnée en argument (pour lane prairie)
+}
+
+laneSdlRiviereLylipad{
+    :param entrée:
+        SDL_Renderer* renderer : pour dessiner 
+        int i : le défilement de l'image (la vitesse de scrolling)
+        int j : le numéro (position de la lane par rapport à la première)
+        SDL_Texture* texture_nenuphar : texture des nénuphars
+        SDL_Texture* texture_eau : texture de l'eau
+        Lane* lane : lane que l'on veut afficher
+    :param sortie:
+        void
+    :description:
+    Affiche l'image de la lane donnée en argument (pour lane lylipad)
 }
 
 main{
