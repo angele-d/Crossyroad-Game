@@ -4,9 +4,9 @@
 #include <stdlib.h>
 #include <time.h>
 #include "lanes.h"
-#define RAND_MAX = 1 ;
+#define RAND_MAX 1
 
-int random(void){
+int randomNb(void){
     srand(time(NULL));
     int num=rand();
     if (num >= 0.5){
@@ -14,6 +14,19 @@ int random(void){
     }
     else{
         return 0;
+    }
+}
+
+void test(SDL_Renderer *renderer,int i, int j ,SDL_Texture *texture_herbe, SDL_Texture* texture_herbe_fleurie){
+    // Créer un rectangle pour mettre l'image du fond dedans
+    for(int k=0; k<VIEWLENGTH; k++){
+        SDL_Rect rect = {4000+i-j*270-k*120,-800+500-i+k*50,300,450};
+        if(randomNb()==1){
+            SDL_RenderCopy(renderer, texture_herbe, NULL, &rect);
+        }
+        else{
+            SDL_RenderCopy(renderer, texture_herbe_fleurie, NULL, &rect);
+        }
     }
 }
 
@@ -82,7 +95,7 @@ void laneSdlHerbe(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_her
     for (int k=0; k<VIEWLENGTH; k++){
         SDL_Rect rect = {4000+i-j*270-k*50,-800+500-i+k*100+j*100,315,315};
         if (*(obstacles+k)){
-            if(random()==1){
+            if(randomNb()==1){
                 SDL_RenderCopy(renderer, texture_arbre, NULL, &rect);
             }
             else{
@@ -90,7 +103,7 @@ void laneSdlHerbe(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_her
             }
         }
         else{
-            if(random()==1){
+            if(randomNb()==1){
                 SDL_RenderCopy(renderer, texture_herbe, NULL, &rect);
             }
             else{
@@ -162,7 +175,7 @@ int main(void){
         SDL_RenderClear(renderer);
         // Céer les multiples bandes
         for(int j=0;j<20;j++){
-            fond(renderer,i,j, texture);
+            test(renderer,i,j, texture_herbe, texture_herbe);
         }
         // Fait bouger le poulet avec le fond
         *coord_poulet -= 1;
