@@ -30,9 +30,16 @@ void coin(Lane* lane, int i){
                         break;
                     case 't': // Train
                         if((lane -> coin)[x]){
-                            attron(COLOR_PAIR(13));
-                            mvprintw(i, x, "0");
-                            attroff(COLOR_PAIR(13));
+                            if((lane->coords)[0] >= 0. && lane -> timer <= 1500){
+                                attron(COLOR_PAIR(18));
+                                mvprintw(i, x, "0");
+                                attroff(COLOR_PAIR(18));
+                            }
+                            else{
+                                attron(COLOR_PAIR(13));
+                                mvprintw(i, x, "0");
+                                attroff(COLOR_PAIR(13));
+                            }
                         }
                         break;
                     case 'r': // Voiture
@@ -144,7 +151,12 @@ int couleur(Lane *lane){
         case 'l': // Lilypad
             return 2;
         case 't': // Train
-            return 3;
+            if((lane->coords)[0] >= 0. && lane -> timer <= 1500){
+                return 8;
+            }
+            else{
+                return 3;
+            }
         case 'r': // Voiture
             return 4;
         case 'b': // Rondins
@@ -316,7 +328,6 @@ void afficher_bande_de_couleur(void) {
         // Fait avancer le poulet s'il est sur un rondin qui bouge
         Lane* lan = laneY(map,y);
         bool* obs = malloc(VIEWLENGTH * sizeof(bool));
-        int i;
         if(lan -> type == 'b'){
             memcpy(obs, lan->obstacle, VIEWLENGTH * sizeof(bool));
         }
@@ -400,12 +411,14 @@ int main(void) {
     init_pair(3, COLOR_BLACK, COLOR_WHITE);// Train
     init_pair(4, COLOR_WHITE, COLOR_BLACK);// Voiture
     init_pair(5, COLOR_WHITE, COLOR_BLUE);// Rondins
+    init_pair(8, COLOR_BLACK, COLOR_RED);// Train
 
     init_pair(11, COLOR_YELLOW, COLOR_GREEN);// Prairie
     init_pair(12, COLOR_YELLOW, COLOR_BLUE);// Lilypad
     init_pair(13, COLOR_YELLOW, COLOR_WHITE);// Train
     init_pair(14, COLOR_YELLOW, COLOR_BLACK);// Voiture
     init_pair(15, COLOR_YELLOW, COLOR_BLUE);// Rondins
+    init_pair(18, COLOR_YELLOW, COLOR_RED);// Train
 
     // Désactive le traitement normal des entrées clavier
     raw();
