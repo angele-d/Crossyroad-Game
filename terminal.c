@@ -151,7 +151,7 @@ int couleur(Lane *lane){
         case 'l': // Lilypad
             return 2;
         case 't': // Train
-            if((lane->coords)[0] >= 0. && lane -> timer <= 1500){
+            if((lane->coords)[0] < 0. && lane -> timer <= 1500){
                 return 8;
             }
             else{
