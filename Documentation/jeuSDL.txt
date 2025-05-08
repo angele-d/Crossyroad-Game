@@ -1,0 +1,48 @@
+randomNb{
+    :param entrée:
+        int n
+    :param sortie:
+        int : soit 1 soit 0
+    :descritpion:
+        Permet de renvoyer aléatoirement un nombre dans |[0,n]| avec la même probabilité (utlie pour les obstacles caillou ou arbre)
+}
+
+laneSdlRiviereLylipad{
+    :param entrée:
+        SDL_Renderer* renderer : pour dessiner 
+        int i : le défilement de l'image (la vitesse de scrolling)
+        int j : le numéro (position de la lane par rapport à la première)
+        SDL_Texture* texture_nenuphar : texture des nénuphars
+        SDL_Texture* texture_eau : texture de l'eau
+        Lane* lane : lane que l'on veut afficher
+    :param sortie:
+        void
+    :description:
+    Affiche l'image de la lane donnée en argument (pour lane lylipad)
+}
+
+int* laneVisuSdlHerbe(Lane* lane){
+    :param entrée:
+        Lane* lane : lane de prairie
+    :param sortie:
+        int* : tableau de taille VIEWLENGHT contenant les valeurs 1 ou 2 (si c'est de l'herbe ou de l'herbe fleurie), ou 3 ou 4 (si l'obstacle est un caillou ou un arbre)
+    :description:
+        Pour un lane donnée, permet de fixer les textures de la lane aléatoirement.
+}
+
+laneSdlHerbe{
+    :param entrée:
+        SDL_Renderer* renderer : pour dessiner 
+        int i : le défilement de l'image (la vitesse de scrolling)
+        int j : le numéro (position de la lane par rapport à la première)
+        SDL_Texture* texture_herbe_fleurie : texture de l'herbe fleurie
+        SDL_Texture* texture_herbe : texture de l'herbe standard
+        SDL_Texture* texture_caillou : texture de caillou
+        SDL_Texture* texture_arbre : texture d'arbre
+        int* tabVisu : tableau créer par la fonction laneVisuSdlHerbe pour la lane que l'on veut générer
+    :param sortie:
+        void
+    :description:
+    Affiche l'image de la lane donnée en argument (pour lane prairie)
+}
+
