@@ -57,7 +57,7 @@ int* laneVisuSdlHerbe(Lane* lane){
 
 void fond(SDL_Renderer *renderer,int i, int j ,SDL_Texture *texture){
     // Créer un rectangle pour mettre l'image du fond dedans
-    SDL_Rect rect = {3000+i-j*270-(15-j)*135,-600+500-i-(15-j)*90,3000,3000};
+    SDL_Rect rect = {2500+i-j*270-(15-j)*135,-100+500-i-(15-j)*90,3000,3000};
     SDL_RenderCopy(renderer, texture, NULL, &rect);
 }
 
@@ -96,6 +96,38 @@ void laneSdlRiviereLylipad(SDL_Renderer* renderer, int i, int j, SDL_Texture* te
             SDL_Rect rect = {4000+i-j*270-k*50,-800+500-i+k*100+j*100,315,315};
             SDL_RenderCopy(renderer, texture_nenuphar, NULL, &rect);
         }
+    }
+}
+
+void lanesSdlRouteMultiple(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_route1, SDL_Texture* texture_route2, SDL_Texture* texture_route3, Lane* lane){
+    for(int k=0; k<VIEWLENGTH; k++){
+        SDL_Rect rect = {4000+i-j*270-k*50,-800+500-i+k*100+j*100,315,315};
+        switch(k&3){
+            case (0):
+                SDL_RenderCopy(renderer, texture_route1, NULL, &rect);
+            case (1):
+                SDL_RenderCopy(renderer, texture_route2, NULL, &rect);
+            case (2):
+                SDL_RenderCopy(renderer, texture_route3, NULL, &rect);
+        }
+    }
+    // + voir comment gérer les voitures
+
+}
+
+void lanesSdlRouteSimple(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_route, Lane* lane){
+    for(int k=0; k<VIEWLENGTH; k++){
+        SDL_Rect rect = {4000+i-j*270-k*50,-800+500-i+k*100+j*100,315,315};
+        SDL_RenderCopy(renderer, texture_route, NULL, &rect);
+    }
+
+    // + voir comment gérer les voitures
+}
+
+void lanesSdlRondins(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_eau, Lane* lane){
+    for(int k=0; k<VIEWLENGTH; k++){
+        SDL_Rect rect = {4000+i-j*270-k*50,-800+500-i+k*100+j*100,315,315};
+        SDL_RenderCopy(renderer, texture_eau, NULL, &rect);
     }
 }
 
@@ -187,6 +219,11 @@ int main(void){
     SDL_Texture* texture_route_deb1 = IMG_LoadTexture(renderer, "sprites/route_debut_1.png");
     SDL_Texture* texture_route_deb2 = IMG_LoadTexture(renderer, "sprites/route_debut_2.png");
     SDL_Texture* texture_route_deb3 = IMG_LoadTexture(renderer, "sprites/route_debut_3.png");
+    SDL_Texture* texture_route_unique = IMG_LoadTexture(renderer, "sprites/route_unique.png");
+    SDL_Texture* texture_route_milieu1 = IMG_LoadTexture(renderer, "sprites/route_milieu_1.png");
+    SDL_Texture* texture_route_milieu2 = IMG_LoadTexture(renderer, "sprites/route_milieu_2.png");
+    SDL_Texture* texture_route_milieu3 = IMG_LoadTexture(renderer, "sprites/route_milieu_3.png");
+    SDL_Texture* texture_route_fin = IMG_LoadTexture(renderer, "sprites/route_fin.png");
     
     SDL_Rect cuisse_rect = {-200,-200,300,300};
     SDL_Event event;
@@ -206,10 +243,26 @@ int main(void){
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
         SDL_RenderClear(renderer);
 
-        // Céer les multiples bandes
-        //. Qu'on va modifier pour faire afficher le fond du jeu avec la fonction afficher map ?
+        // Céer les multiples bandes de la map
+
         for(int j=0;j<15;j++){
-            fond(renderer, i, j, texture);
+            Lane* lane ; // doit prendre la j-ième lane de la map
+            switch(lane->type){
+                case('p'):
+                    laneSdlHerbe(renderer, i, j, texture_herbe_fleurie, texture_herbe, texture_caillou, texture_arbre, tabvisu associé à la lane);
+                case('t'):
+                case('l'):
+                    laneSdlRiviereLylipad(renderer ,i , j, texture_eau, texture_nenuphar,lane);
+                case('r'): 
+                    if("oulala c'est une route unique"){
+                        // à voir de distninguer les fin de route et les routes toute seules  lanesSdlRouteSimple(renderer, i, j, texture_route_unique, lane);
+                    }
+                    else{
+                        // là ça depend de si début ou milieu de route
+                    }
+                case('b'):
+                    lanesSdlRondins(renderer, i, j, texture_eau, lane);
+    }
         }
 
         // Fait bouger le poulet avec le fond
