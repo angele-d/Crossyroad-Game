@@ -5,7 +5,9 @@ typedef struct tabVisu{
     struct tabVisu* next;
 } TabVisu;
 
-TabVisu* genereTabVisu(Map* map);
+TabVisu* genereTabVisuMap(Map* map, TabVisu* tab);
+
+int* genereTabVisuLane(Lane* lane);
 
 TabVisu* majTabVisu(TabVisu* tab, Lane* lane);
 
@@ -21,5 +23,5 @@ void laneSdlRiviereLylipad(SDL_Renderer* renderer, int i, int j, SDL_Texture* te
 
 int* laneVisuSdlHerbe(Lane* lane);
 
-void laneSdlHerbe(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_herbe_fleurie, SDL_Texture* texture_herbe, SDL_Texture* texture_caillou, SDL_Texture* texture_arbre, int* tabVisu);
+void laneSdlHerbe(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_herbe_fleurie, SDL_Texture* texture_herbe, SDL_Texture* texture_caillou, SDL_Texture* texture_arbre, SDL_Texture* texture_souche, int* tabVisu);
 

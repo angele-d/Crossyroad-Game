@@ -1,13 +1,30 @@
-genereTabVisu{
+genereTabVisuMap{
     :param entrée:
-        Map* map : map dont on veut obtenir la table de visualisation des textures aléatoirement
+        Map* map : map dont on veut obtenir la table de visualisation des textures aléatoires
     :param sortie :
         TabVisu* : table générée
     :description:
-        Renvoit la table des textures aléatoire de la map donnée en paramètre
+        Renvoit la table des textures aléatoire de la map donnée en paramètre (NULL pour les lanes qui ne sont pas de prairies)
 }
 
-TabVisu* majTabVisu(TabVisu* tab, Lane* lane);
+int* genereTabVisuLane(Lane* lane){
+    :param entrée:
+        Lane* lane : lane dont on veut la table des textures aléatoires
+    :param sortie:
+        int* : table des textures aléatoire
+    :description:
+        Renvoit la liste des textures aléatoire (NULL qi pas une lane prairie, et sinon : 0 = herbe, 1 = herbe fleurie, 2 = caillou, 3 = arbre, 4 = souche)
+}
+
+majTabVisu{
+    :param entrée:
+        TabVisu* tab : tab à mettre à jour
+        Lane* lane : lane qu'on ajoute
+    :param sortie:
+        TabVisu * : table des textures aléatoires mise à jour
+    :description:
+        Met à jour la table des textures : enlève la plus ancienne et y ajoute une nouvelle (lane en paramètre)
+}
 
 randomNb{
     :param entrée:

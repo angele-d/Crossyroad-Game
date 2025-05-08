@@ -5,12 +5,62 @@
 #include "lanes.h"
 #include "jeuSDL.h"
 
-TabVisu* genereTabVisu(Map* map){
-
+TabVisu* genereTabVisuMap(Map* map, TabVisu* tab){
+    if(map==NULL){
+        return tab;
+    }
+    else{
+        if(map->lane==NULL){
+            return tab;
+        }
+        else{
+            tab->tab = genereTabVisuLane(map->lane);
+            genereTabVisuMap(map->next, tab->next);
+        }
+    } 
 }
 
-TabVisu* majTabVisu(TabVisu* tab, Lane* lane){
+int* genereTabVisuLane(Lane* lane){
+    if(lane->type == 'p'){
+        int* t = malloc(sizeof(int)*15);
+        for(int i=0; i<15; i++){
+            if(*(lane->obstacle+i)){
+                *(t+i)=randomNb(3)+2;
+            }
+            else{
+                *(t+i)=randomNb(2);
+            }
+        }
+        return t;
+    }
+    else{
+        return NULL;
+    }
+}
 
+TabVisu* majTabVisu(TabVisu* tab, Lane* lane){ // on ajoute la lane là, donc d'abord on va faire de la place (on le fait normalement que avec des maps d'environ 15 lanes de long)
+    if(tab==NULL){
+        tab->tab = genereTabVisuLane(lane);
+        tab->next = NULL;
+    }
+    else{
+        if(tab->next==NULL){
+            tab->next = tab;
+            tab->tab = genereTabVisuLane(lane);
+        }
+        else{
+            // on enlève la première lane qu'on avait ajouté
+            TabVisu* tbis = tab->next;
+            while(tbis->next != NULL){
+                tbis = tbis->next;
+            }
+            free(tbis->tab);
+            // on ajoute la nouvelle
+            tab->next = tab;
+            tab->tab = genereTabVisuLane(lane);
+        }
+    }
+    return tab;
 }
 
 int randomNb(int mod){
@@ -82,24 +132,20 @@ int* laneVisuSdlHerbe(Lane* lane){
     return res;
 }
 
-void laneSdlHerbe(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_herbe_fleurie, SDL_Texture* texture_herbe, SDL_Texture* texture_caillou, SDL_Texture* texture_arbre, int* tabVisu){
+void laneSdlHerbe(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_herbe_fleurie, SDL_Texture* texture_herbe, SDL_Texture* texture_caillou, SDL_Texture* texture_arbre, SDL_Texture* texture_souche, int* tabVisu){
     for (int k=0; k<VIEWLENGTH; k++){
         SDL_Rect rect = {4000+i-j*270-k*50,-800+500-i+k*100+j*100,315,315};
-        if (*(tabVisu+k)==1){
-            SDL_RenderCopy(renderer, texture_herbe, NULL, &rect);
-        }
-        else{
-            if(*(tabVisu+k)==2){
+        switch(*(tabVisu +k)){
+            case 0 :
+                SDL_RenderCopy(renderer, texture_herbe, NULL, &rect);
+            case 1 :
                 SDL_RenderCopy(renderer, texture_herbe_fleurie, NULL, &rect);
-            }
-            else{
-                if(*(tabVisu+k)==3){
-                    SDL_RenderCopy(renderer, texture_caillou, NULL, &rect);
-                }
-                else{
-                    SDL_RenderCopy(renderer, texture_arbre, NULL, &rect);
-                }
-            }
+            case 2 : 
+                SDL_RenderCopy(renderer, texture_caillou, NULL, &rect);
+            case 3 :
+                SDL_RenderCopy(renderer, texture_arbre, NULL, &rect);
+            case 4 :
+                SDL_RenderCopy(renderer, texture_souche, NULL, &rect);
         }
     }
 }
