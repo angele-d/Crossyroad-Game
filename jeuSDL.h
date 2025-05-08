@@ -1,5 +1,14 @@
 #include <stdbool.h>
 
+typedef struct tabVisu{
+    int* tab;
+    struct tabVisu* next;
+} TabVisu;
+
+TabVisu* genereTabVisu(Map* map);
+
+TabVisu* majTabVisu(TabVisu* tab, Lane* lane);
+
 int randomNb(int mod);
 
 void lanesSdlRondins(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_eau, Lane* lane);

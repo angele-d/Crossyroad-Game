@@ -5,6 +5,14 @@
 #include "lanes.h"
 #include "jeuSDL.h"
 
+TabVisu* genereTabVisu(Map* map){
+
+}
+
+TabVisu* majTabVisu(TabVisu* tab, Lane* lane){
+
+}
+
 int randomNb(int mod){
     int num=rand();
     printf("dans fonc : %d \n", num);

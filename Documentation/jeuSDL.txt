@@ -1,3 +1,14 @@
+genereTabVisu{
+    :param entrée:
+        Map* map : map dont on veut obtenir la table de visualisation des textures aléatoirement
+    :param sortie :
+        TabVisu* : table générée
+    :description:
+        Renvoit la table des textures aléatoire de la map donnée en paramètre
+}
+
+TabVisu* majTabVisu(TabVisu* tab, Lane* lane);
+
 randomNb{
     :param entrée:
         int n
@@ -17,7 +28,7 @@ lanesSdlRondins{
     :param sortie:
         void
     :description:
-    Affiche l'image de la lane mise en paramètre (pour rivière avec rondins)
+        Affiche l'image de la lane mise en paramètre (pour rivière avec rondins)
 }
 
 lanesSdlRouteMultiple{
@@ -32,7 +43,7 @@ lanesSdlRouteMultiple{
     :param sortie:
         void
     :description:
-    Affiche l'image de la lane mise en paramètre (pour routes qui se décomposent en trois morceaux (début de route multiple et milieu de route multiple))
+        Affiche l'image de la lane mise en paramètre (pour routes qui se décomposent en trois morceaux (début de route multiple et milieu de route multiple))
 }
 
 void lanesSdlRouteSimple{
@@ -45,7 +56,7 @@ void lanesSdlRouteSimple{
     :param sortie:
         void
     :description:
-    Affiche l'image de la lane mise en paramètre (pour routes qui se décomposent en un seul morceaux (fin de route multiple et route unique))
+        Affiche l'image de la lane mise en paramètre (pour routes qui se décomposent en un seul morceaux (fin de route multiple et route unique))
 }
 
 
@@ -60,7 +71,7 @@ laneSdlRiviereLylipad{
     :param sortie:
         void
     :description:
-    Affiche l'image de la lane donnée en argument (pour lane lylipad)
+        Affiche l'image de la lane donnée en argument (pour lane lylipad)
 }
 
 int* laneVisuSdlHerbe(Lane* lane){
@@ -85,6 +96,5 @@ laneSdlHerbe{
     :param sortie:
         void
     :description:
-    Affiche l'image de la lane donnée en argument (pour lane prairie)
+        Affiche l'image de la lane donnée en argument (pour lane prairie)
 }
-
