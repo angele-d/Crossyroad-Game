@@ -7,6 +7,48 @@ randomNb{
         Permet de renvoyer aléatoirement un nombre dans |[0,n]| avec la même probabilité (utlie pour les obstacles caillou ou arbre)
 }
 
+lanesSdlRondins{
+    :param entrée:
+        SDL_Renderer* renderer : pour dessiner
+        int i : défilement de l'image
+        int j : position de la lane par rapport à la première
+        SDL_Texture* texture_eau : texture de l'eau
+        Lane* lane : lane qu'on ajoute
+    :param sortie:
+        void
+    :description:
+    Affiche l'image de la lane mise en paramètre (pour rivière avec rondins)
+}
+
+lanesSdlRouteMultiple{
+    :param entrée:
+        SDL_Renderer* renderer : pour dessiner
+        int i : défilement de l'image
+        int j : position de la lane par rapport à la première
+        SDL_Texture* texture_route1 : texture n°1 de la route
+        SDL_Texture* texture_route2 : texture n°2 de la route
+        SDL_Texture* texture_route3 : texture n°3 de la route
+        Lane* lane : lane qu'on ajoute
+    :param sortie:
+        void
+    :description:
+    Affiche l'image de la lane mise en paramètre (pour routes qui se décomposent en trois morceaux (début de route multiple et milieu de route multiple))
+}
+
+void lanesSdlRouteSimple{
+    :param entrée:
+        SDL_Renderer* renderer : pour dessiner
+        int i : défilement de l'image
+        int j : position de la lane par rapport à la première
+        SDL_Texture* texture_route : texture de la route
+        Lane* lane : lane qu'on ajoute
+    :param sortie:
+        void
+    :description:
+    Affiche l'image de la lane mise en paramètre (pour routes qui se décomposent en un seul morceaux (fin de route multiple et route unique))
+}
+
+
 laneSdlRiviereLylipad{
     :param entrée:
         SDL_Renderer* renderer : pour dessiner 
