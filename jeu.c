@@ -4,36 +4,99 @@
 #include <stdlib.h>
 #include <time.h>
 #include "lanes.h"
-#define RAND_MAX 1
 
-int randomNb(void){
-    srand(time(NULL));
+int randomNb(int mod){
     int num=rand();
-    if (num >= 0.5){
-        return 1;
-    }
-    else{
-        return 0;
-    }
+    printf("dans fonc : %d \n", num);
+    return num%mod;
 }
 
-void test(SDL_Renderer *renderer,int i, int j ,SDL_Texture *texture_herbe, SDL_Texture* texture_herbe_fleurie){
+void test(SDL_Renderer *renderer,int i, int j ,SDL_Texture *texture_herbe, SDL_Texture* texture_herbe_fleurie, SDL_Texture* texture_souche ,SDL_Texture* texture_arbre, SDL_Texture* texture_caillou){
     // Créer un rectangle pour mettre l'image du fond dedans
     for(int k=0; k<VIEWLENGTH; k++){
         SDL_Rect rect = {4000+i-j*270-k*120,-800+500-i+k*50,300,450};
-        if(randomNb()==1){
-            SDL_RenderCopy(renderer, texture_herbe, NULL, &rect);
+        int m = randomNb(2);
+        if(m==0){
+            m=randomNb(2);
+            if(m==0){
+                SDL_RenderCopy(renderer, texture_herbe, NULL, &rect);
+            }
+            else{
+                SDL_RenderCopy(renderer, texture_herbe_fleurie, NULL, &rect);
+            }
         }
         else{
-            SDL_RenderCopy(renderer, texture_herbe_fleurie, NULL, &rect);
+            m=randomNb(3);
+            if(m==0){
+                SDL_RenderCopy(renderer, texture_arbre, NULL, &rect);
+            }
+            else{
+                if (m==1){
+                    SDL_RenderCopy(renderer, texture_souche, NULL, &rect);
+                }
+                else{
+                    SDL_RenderCopy(renderer, texture_caillou, NULL, &rect);
+                }
+            }
         }
     }
+}
+
+int* laneVisuSdlHerbe(Lane* lane){
+    int* res = malloc(sizeof(int)*VIEWLENGTH);
+    for(int i=0; i<VIEWLENGTH; i++){
+        if(*(lane->obstacle+i)){
+            *(res+i)=randomNb(2)+2;
+        }
+        else{
+            *(res+i)=randomNb(2);
+        }
+    }
+    return res;
 }
 
 void fond(SDL_Renderer *renderer,int i, int j ,SDL_Texture *texture){
     // Créer un rectangle pour mettre l'image du fond dedans
-    SDL_Rect rect = {4000+i-j*270,-800+500-i,3000,3000};
+    SDL_Rect rect = {3000+i-j*270-(15-j)*135,-600+500-i-(15-j)*90,3000,3000};
     SDL_RenderCopy(renderer, texture, NULL, &rect);
+}
+
+// Pour le début de la partie, on peut initialiser avec trois lanes de prairies, avec le poulet sur le seconde, au milieu. Et seulement ensuite on fait l'aléatoire
+
+void laneSdlHerbe(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_herbe_fleurie, SDL_Texture* texture_herbe, SDL_Texture* texture_caillou, SDL_Texture* texture_arbre, int* tabVisu){
+    for (int k=0; k<VIEWLENGTH; k++){
+        SDL_Rect rect = {4000+i-j*270-k*50,-800+500-i+k*100+j*100,315,315};
+        if (*(tabVisu+k)==1){
+            SDL_RenderCopy(renderer, texture_herbe, NULL, &rect);
+        }
+        else{
+            if(*(tabVisu+k)==2){
+                SDL_RenderCopy(renderer, texture_herbe_fleurie, NULL, &rect);
+            }
+            else{
+                if(*(tabVisu+k)==3){
+                    SDL_RenderCopy(renderer, texture_caillou, NULL, &rect);
+                }
+                else{
+                    SDL_RenderCopy(renderer, texture_arbre, NULL, &rect);
+                }
+            }
+        }
+    }
+}
+
+void laneSdlRiviereLylipad(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_eau, SDL_Texture* texture_nenuphar, Lane* lane){
+    bool* obstacles = lane->obstacle;
+    for (int k=0; k<VIEWLENGTH; k++){
+        if (*(obstacles+k)){
+            SDL_Rect rect = {4000+i-j*270-k*50,-800+500-i+k*100+j*100,315,315};
+            SDL_RenderCopy(renderer, texture_eau, NULL, &rect);
+        }
+        else{
+            SDL_Rect rect = {4000+i-j*270-k*50,-800+500-i+k*100+j*100,315,315};
+            SDL_RenderCopy(renderer, texture_nenuphar, NULL, &rect);
+        }
+    }
 }
 
 int* sens_dep(int sens,int bond, int* coord){
@@ -87,48 +150,8 @@ int* deplacement(SDL_Renderer *renderer, int sens, int* coord,SDL_Texture *cuiss
     return coord;
 }
 
-//. Pour le début de la partie, on peut initialiser avec trois lanes de prairies, avec le poulet sur le seconde, au milieu. Et seulement ensuite on fait l'aléatoire
-
-void laneSdlHerbe(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_herbe_fleurie, SDL_Texture* texture_herbe, SDL_Texture* texture_caillou, SDL_Texture* texture_arbre, Lane* lane){
-    bool* obstacles = lane->obstacle;
-    
-    for (int k=0; k<VIEWLENGTH; k++){
-        SDL_Rect rect = {4000+i-j*270-k*50,-800+500-i+k*100+j*100,315,315};
-        if (*(obstacles+k)){
-            if(randomNb()==1){
-                SDL_RenderCopy(renderer, texture_arbre, NULL, &rect);
-            }
-            else{
-                SDL_RenderCopy(renderer, texture_caillou, NULL, &rect);
-            }
-        }
-        else{
-            if(randomNb()==1){
-                SDL_RenderCopy(renderer, texture_herbe, NULL, &rect);
-            }
-            else{
-                SDL_RenderCopy(renderer, texture_herbe_fleurie, NULL, &rect);
-            }
-        }
-    }
-}
-
-void laneSdlRiviereLylipad(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_eau, SDL_Texture* texture_nenuphar, Lane* lane){
-    bool* obstacles = lane->obstacle;
-    for (int k=0; k<VIEWLENGTH; k++){
-        if (*(obstacles+k)){
-            SDL_Rect rect = {4000+i-j*270-k*50,-800+500-i+k*100+j*100,315,315};
-            SDL_RenderCopy(renderer, texture_eau, NULL, &rect);
-        }
-        else{
-            SDL_Rect rect = {4000+i-j*270-k*50,-800+500-i+k*100+j*100,315,315};
-            SDL_RenderCopy(renderer, texture_nenuphar, NULL, &rect);
-        }
-    }
-}
-
-
 int main(void){
+    srand(time(NULL));
     // Initialise la fenêtre
     SDL_Renderer *renderer = NULL;
     int statut = EXIT_FAILURE;
@@ -153,30 +176,42 @@ int main(void){
     SDL_Texture* texture = IMG_LoadTexture(renderer, "tiles.png");
     SDL_Texture* cuisse = IMG_LoadTexture(renderer, "sprites/cuisse.png");
 
-    //.Importation des textures 
+    // Importation des textures 
     SDL_Texture* texture_herbe = IMG_LoadTexture(renderer, "sprites/herbe.png");
-    SDL_Texture* texture_herbe_fleurie = IMG_LoadTexture(renderer, "sprite/herbe_fleurs.png");
+    SDL_Texture* texture_herbe_fleurie = IMG_LoadTexture(renderer, "sprites/herbe_fleurs.png");
     SDL_Texture* texture_arbre = IMG_LoadTexture(renderer, "sprites/arbre.png");
-    SDL_Texture* texture_caillou = IMG_LoadTexture(renderer, "sprite/caillou.png");
+    SDL_Texture* texture_caillou = IMG_LoadTexture(renderer, "sprites/caillou.png");
+    SDL_Texture* texture_souche = IMG_LoadTexture(renderer, "sprites/souche_arbre.png");
     SDL_Texture* texture_eau = IMG_LoadTexture(renderer, "sprites/eau.png");
     SDL_Texture* texture_nenuphar = IMG_LoadTexture(renderer, "sprites/nenuphar.png");
+    SDL_Texture* texture_route_deb1 = IMG_LoadTexture(renderer, "sprites/route_debut_1.png");
+    SDL_Texture* texture_route_deb2 = IMG_LoadTexture(renderer, "sprites/route_debut_2.png");
+    SDL_Texture* texture_route_deb3 = IMG_LoadTexture(renderer, "sprites/route_debut_3.png");
     
     SDL_Rect cuisse_rect = {-200,-200,300,300};
     SDL_Event event;
     SDL_bool leavePage = SDL_FALSE;
     int i=300;
-    // Coordonnées du poulet
+    // Coordonnées du poulet initiales
     int coord_poulet[] = {300, -100, 0};
     SDL_RenderCopy(renderer, cuisse, NULL, &cuisse_rect);
+
+// Pour faire le défilement et mettre à jour la map, on va faire attention au défilement i, à chaque fois que la lane a atteint la position initiale de la suivant, on réinitialisa i et on avance les lanes sur la map
+// il faut juste déterminer ce i pour qu'il n'y ait pas de saut
+// et faier attention à chaque fois qu'on génère une nouvelle lane, si c'est de la prairie de bien avoir le tableau associé et de bien le conserver puis de bien le free
+// pour la map, faire plus que nécessaire, ie ne pas générer toutes les lanes de la map pour pouvoir anticiper celles d'avant (cf routes)
 
     while(!leavePage){
         // Nettoie la page avant de faire apparaître le reste
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
         SDL_RenderClear(renderer);
+
         // Céer les multiples bandes
-        for(int j=0;j<20;j++){
-            test(renderer,i,j, texture_herbe, texture_herbe);
+        //. Qu'on va modifier pour faire afficher le fond du jeu avec la fonction afficher map ?
+        for(int j=0;j<15;j++){
+            fond(renderer, i, j, texture);
         }
+
         // Fait bouger le poulet avec le fond
         *coord_poulet -= 1;
         *(coord_poulet+1) += 1;
