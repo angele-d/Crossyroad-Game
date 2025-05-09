@@ -7,12 +7,12 @@
 #define NbLanesPerMap 15 //Nb de lanes à chaque fois dans la map
 #define IndiceInLane(i) (3<=i && i<=11) //Utile pour spawn coin
 #define FreqSpawnCoin (2*LANELENGTH)
-#define VitesseA 2
-#define VitesseB 3
-#define VitesseC 4
-#define SpacingA 2
-#define SpacingB 3
-#define SpacingC 4
+#define VitesseA 1
+#define VitesseB 2
+#define VitesseC 3
+#define SpacingA 1
+#define SpacingB 2
+#define SpacingC 3
 #define BETWEEN(x,inf,sup) (inf <= x && x <= sup)
 
 Lane* generePrairie(Map* map,int score);

@@ -383,7 +383,10 @@ void updateLane(Lane* l ,int time){
                 }
                 else{
                     (l->coords)[i] = fmod(((l->coords)[i] - (l->speed) * 0.001 * time),150);
-                    }
+                }
+                if ((l->coords)[i] < 0){
+                    (l->coords)[i] += 150.0;
+                }
             }
         }
     } 
@@ -410,7 +413,7 @@ void coordsToObstacle(Lane* lane){
                 obstacle[i] = false;
             }
         }
-        else if((lane->coords)[i] > 0){
+        else if((lane->coords)[i] >= 0.){
             int pos = (lane->coords)[i]/10;
             if(pos >= VIEWLENGTH){
                 pos = 14;

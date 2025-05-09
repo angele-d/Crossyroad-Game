@@ -30,7 +30,7 @@ void coin(Lane* lane, int i){
                         break;
                     case 't': // Train
                         if((lane -> coin)[x]){
-                            if((lane->coords)[0] >= 0. && lane -> timer <= 1500){
+                            if((lane->coords)[0] <= 0. && lane -> timer <= 1500){
                                 attron(COLOR_PAIR(18));
                                 mvprintw(i, x, "0");
                                 attroff(COLOR_PAIR(18));
