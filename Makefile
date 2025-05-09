@@ -1,4 +1,4 @@
-CFLAGS = -std=c99 -Wall -Wextra -pedantic -fsanitize=address -g
+CFLAGS = -std=c99 -Wall -Wextra -pedantic -g
 FL = -fsanitize=address
 SDLFLAGS= $(shell sdl2-config --cflags --libs)
 IMA=-lSDL2_image
@@ -41,8 +41,10 @@ test_lanes: lanes.o test_lanes.o structures.o
 test_lanes.o: test_lanes.c
 	$(CC) -c $(CFLAGS) test_lanes.c
 
-IA: IA.o lanes.o structures.o
-	$(CC) $(FL) IA.o lanes.o structures.o -lm -o IA
+test_IA: IA.o test_IA.o lanes.o structures.o
+	$(CC) $(FL) test_IA.o lanes.o IA.o structures.o -lm -o test_IA
+test_IA.o: test_IA.c
+	$(CC) -c $(CFLAGS) test_IA.c
 IA.o: IA.c IA.h
 	$(CC) -c $(CFLAGS) IA.c IA.h
 
@@ -63,6 +65,8 @@ run_test_structures: test_structures
 	./test_structures
 run_test_lanes: test_lanes
 	./test_lanes
+run_test_IA: test_IA
+	./test_IA
 
 clean:
-	rm -f structures affichage jeu menuSDL terminal test_structures test_lanes IA *.o *.h.pch *.h.gch
+	rm -f structures test_IA affichage jeu menuSDL terminal test_structures test_lanes IA *.o *.h.pch *.h.gch

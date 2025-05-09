@@ -42,27 +42,51 @@ int* IA_2(Map* map,int xPoulet, int yPoulet){
     }
 }
 
-/*
-// IA 
-int* IA_3(Map* map,int xPoulet, int yPoulet){}
+// IA avance si pas de voitures ou rondins ou pas train
+int* IA_3(Map* map,int xPoulet, int yPoulet){
+    int* coordsReturn = malloc(sizeof(int)*2);
+    coordsReturn[0] = xPoulet;
+    Lane* laneSuiv = laneY(map,yPoulet+1);
+    if((laneSuiv->type == 'p') && (laneSuiv->obstacle[xPoulet])){ //Si arbre devant
+        coordsReturn[1] = yPoulet;
+    }
+    else if((laneSuiv->type == 'b') && (!laneSuiv->obstacle[xPoulet])){ //Si aucun rondins devant
+        coordsReturn[1] = yPoulet;
+    }
+    else if((laneSuiv->type == 'r') && (laneSuiv->obstacle[xPoulet])){ //Si voiture devant
+        coordsReturn[1] = yPoulet;
+    }
+    else if((laneSuiv->type == 't') && (laneSuiv->coords[0]) >= 0.){ //Si train en marche
+        coordsReturn[1] = yPoulet;
+    }
+    else{
+        coordsReturn[1] = yPoulet+1;
+    }
+    return coordsReturn;
+}
 
+/*
+// IA avance si pas de voitures ou rondins ou pas train et se dirige vers nénuphar et contourne arbre
 int* IA_4(Map* map,int xPoulet, int yPoulet){}
 
+// IA avance si pas de voitures ou rondins ou pas train et se dirige vers chemin nénuphar et contourne arbre
 int* IA_5(Map* map,int xPoulet, int yPoulet){}
 
+// IA Min/Max
 int* IA_6(Map* map,int xPoulet, int yPoulet){}
 
+// IA Neat(algo dispo sur drive 1A)
 int* IA_7(Map* map,int xPoulet, int yPoulet){}
 
-int* IA_8(Map* map,int xPoulet, int yPoulet){}
-
-int* IA_9(Map* map,int xPoulet, int yPoulet){}
-
-int* IA_10(Map* map,int xPoulet, int yPoulet){}
+// IA Dijkstra
+int* IA_8(Map* map,int xPoulet, int yPoulet){
+int* coordsReturn = malloc(sizeof(int)*2);
+    coordsReturn[0] = xPoulet;
+    Lane* laneSuiv = laneY(map,yPoulet+1);
+    if((laneSuiv->type == 'p') && (laneSuiv->obstacle[xPoulet])){ //Si arbre devant
+        coordsReturn[1] = yPoulet;
+    }
+    else{coordsReturn[1] = yPoulet+1;}
+    return coordsReturn;}
 
 */
-
-
-int main(void){
-    return 0;
-}

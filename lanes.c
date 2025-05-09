@@ -389,7 +389,7 @@ void updateLane(Lane* l ,int time){
                 }
             }
         }
-    } 
+    }
 }
 
 void updateMap(Map* map,int time){
