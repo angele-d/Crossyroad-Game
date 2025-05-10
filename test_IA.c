@@ -5,7 +5,7 @@
 
 int main(void){
     Map* map = startMap();
-    int* p = IA_3(map,6, 8);
+    int* p = IA_4(map,6, 8);
     printf("%d, %d \n", p[0],p[1]);
     removeMap(map);
     free(p);
