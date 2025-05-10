@@ -12,6 +12,15 @@ int droit(Map* map, int x, int y){
     }
 }
 
+int max(int a, int b){
+    if(a<=b){
+        return b;
+    }
+    else{
+        return a;
+    }
+}
+
 // IA qui va tout droit
 int* IA_1(Map* map,int xPoulet, int yPoulet){
     /*Va toujours tout droit peu importe s'il y a un obstacle (arbre etc..) devant*/
@@ -175,6 +184,7 @@ int* IA_6(Map* map,int xPoulet, int yPoulet){
     int b2;
     int c2;
     int d2;
+    int* coordsReturn = malloc(sizeof(int)*2);
     // Poulet peut aller à droite ?
     int a = droit(map,xPoulet+1, yPoulet);
     // Poulet peut aller à gauche ?
@@ -193,6 +203,21 @@ int* IA_6(Map* map,int xPoulet, int yPoulet){
         c1 = droit(map,xPoulet+1, yPoulet+1);
         // Poulet peut aller en bas ?
         d1 = droit(map,xPoulet+1, yPoulet-1);
+        int x = max(a1,b1);
+        int y = max(x,c1);
+        int z = max(d1,y);
+        if(a1 == z){
+            a += a1;
+        }
+        else if(b1 == z){
+            a += b1;
+        }
+        else if(c1 == z){
+            a += c1+1;
+        }
+        else{
+            a += d1-1;
+        }
     }
     if(b > 0){
         // Poulet peut aller à droite ?
@@ -203,6 +228,21 @@ int* IA_6(Map* map,int xPoulet, int yPoulet){
         c1 = droit(map,xPoulet-1, yPoulet+1);
         // Poulet peut aller en bas ?
         d1 = droit(map,xPoulet-1, yPoulet-1);
+        int x = max(a1,b1);
+        int y = max(x,c1);
+        int z = max(d1,y);
+        if(a1 == z){
+            b += a1;
+        }
+        else if(b1 == z){
+            b += b1;
+        }
+        else if(c1 == z){
+            b += c1+1;
+        }
+        else{
+            b += d1-1;
+        }
     }
     if(c > 0){
         c += 1;
@@ -214,6 +254,21 @@ int* IA_6(Map* map,int xPoulet, int yPoulet){
         c1 = droit(map,xPoulet, yPoulet+2);
         // Poulet peut aller en bas ?
         d1 = droit(map,xPoulet, yPoulet);
+        int x = max(a1,b1);
+        int y = max(x,c1);
+        int z = max(d1,y);
+        if(a1 == z){
+            c += a1;
+        }
+        else if(b1 == z){
+            c += b1;
+        }
+        else if(c1 == z){
+            c += c1+1;
+        }
+        else{
+            c += d1-1;
+        }
     }
     if(d > 0){
         d -= 1;
@@ -225,7 +280,42 @@ int* IA_6(Map* map,int xPoulet, int yPoulet){
         c1 = droit(map,xPoulet, yPoulet);
         // Poulet peut aller en bas ?
         d1 = droit(map,xPoulet, yPoulet-2);
+        int x = max(a1,b1);
+        int y = max(x,c1);
+        int z = max(d1,y);
+        if(a1 == z){
+            d += a1;
+        }
+        else if(b1 == z){
+            d += b1;
+        }
+        else if(c1 == z){
+            d += c1+1;
+        }
+        else{
+            d += d1-1;
+        }
     }
+    int x = max(a,b);
+    int y = max(x,c);
+    int z = max(d,y);
+    if(a == z){
+        coordsReturn[0]= xPoulet+1;
+        coordsReturn[1]= yPoulet;
+    }
+    else if(b == z){
+        coordsReturn[0]= xPoulet-1;
+        coordsReturn[1]= yPoulet;
+    }
+    else if(c == z){
+        coordsReturn[0]= xPoulet;
+        coordsReturn[1]= yPoulet+1;
+    }
+    else{
+        coordsReturn[0]= xPoulet;
+        coordsReturn[1]= yPoulet-1;
+    }
+    return coordsReturn;
 }
 /*
 // IA Neat(algo dispo sur drive 1A)
