@@ -34,6 +34,7 @@ void updateMap(Map* map,int time);
 void coordsToObstacle(Lane* lane);
 Lane* laneY(Map* map,int y);
 
+void avancement(Map* map);
 Lane* starterLane(void);
 Map* startMap(void);
 Map* fond_defil(Map* map, int score);

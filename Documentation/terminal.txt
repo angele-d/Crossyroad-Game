@@ -56,15 +56,6 @@ deplacement{
 }
 
 
-avancement{
-    :param entrée:
-        Map* : map actuelle
-    :param sortie: 
-        void
-    :description:
-    Met à jour les positions des rondins et des voitures
-}
-
 droit{
     :param entrée:
         Map* : map actuelle, int : lane y case x sur la map, int : sens dans lequel le poulet se déplace

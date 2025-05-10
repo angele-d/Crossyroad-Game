@@ -2,6 +2,16 @@
 #include <stdlib.h>
 #include "lanes.h"
 
+int droit(Map* map, int x, int y){
+    Lane* lane = laneY(map,y);
+    if(lane->type != 'b' && lane->type != 'l' && lane->obstacle[x]){
+        return -2;
+    }
+    else{
+        return 2;
+    }
+}
+
 // IA qui va tout droit
 int* IA_1(Map* map,int xPoulet, int yPoulet){
     /*Va toujours tout droit peu importe s'il y a un obstacle (arbre etc..) devant*/
@@ -154,10 +164,70 @@ int* IA_5(Map* map,int xPoulet, int yPoulet){int* coordsReturn = malloc(sizeof(i
     }
     return coordsReturn;
     }
-/*
-// IA Min/Max
-int* IA_6(Map* map,int xPoulet, int yPoulet){}
 
+// IA Min/Max
+int* IA_6(Map* map,int xPoulet, int yPoulet){
+    int a1;
+    int b1;
+    int c1;
+    int d1;
+    int a2;
+    int b2;
+    int c2;
+    int d2;
+    // Poulet peut aller à droite ?
+    int a = droit(map,xPoulet+1, yPoulet);
+    // Poulet peut aller à gauche ?
+    int b = droit(map,xPoulet-1, yPoulet);
+    // Poulet peut aller en haut ?
+    int c = droit(map,xPoulet, yPoulet+1);
+    // Poulet peut aller en bas ?
+    int d = droit(map,xPoulet, yPoulet-1);
+    avancement(map);
+    if(a > 0){
+        // Poulet peut aller à droite ?
+        a1 = droit(map,xPoulet+2, yPoulet);
+        // Poulet peut aller à gauche ?
+        b1 = droit(map,xPoulet, yPoulet);
+        // Poulet peut aller en haut ?
+        c1 = droit(map,xPoulet+1, yPoulet+1);
+        // Poulet peut aller en bas ?
+        d1 = droit(map,xPoulet+1, yPoulet-1);
+    }
+    if(b > 0){
+        // Poulet peut aller à droite ?
+        a1 = droit(map,xPoulet, yPoulet);
+        // Poulet peut aller à gauche ?
+        b1 = droit(map,xPoulet-2, yPoulet);
+        // Poulet peut aller en haut ?
+        c1 = droit(map,xPoulet-1, yPoulet+1);
+        // Poulet peut aller en bas ?
+        d1 = droit(map,xPoulet-1, yPoulet-1);
+    }
+    if(c > 0){
+        c += 1;
+        // Poulet peut aller à droite ?
+        a1 = droit(map,xPoulet+1, yPoulet+1);
+        // Poulet peut aller à gauche ?
+        b1 = droit(map,xPoulet-1, yPoulet+1);
+        // Poulet peut aller en haut ?
+        c1 = droit(map,xPoulet, yPoulet+2);
+        // Poulet peut aller en bas ?
+        d1 = droit(map,xPoulet, yPoulet);
+    }
+    if(d > 0){
+        d -= 1;
+        // Poulet peut aller à droite ?
+        a1 = droit(map,xPoulet+1, yPoulet-1);
+        // Poulet peut aller à gauche ?
+        b1 = droit(map,xPoulet-1, yPoulet-1);
+        // Poulet peut aller en haut ?
+        c1 = droit(map,xPoulet, yPoulet);
+        // Poulet peut aller en bas ?
+        d1 = droit(map,xPoulet, yPoulet-2);
+    }
+}
+/*
 // IA Neat(algo dispo sur drive 1A)
 int* IA_7(Map* map,int xPoulet, int yPoulet){}
 

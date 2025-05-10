@@ -150,6 +150,15 @@ laneY{
     Renvoie la lane y de la map
 }
 
+avancement{
+    :param entrée:
+        Map* : map actuelle
+    :param sortie: 
+        void
+    :description:
+    Met à jour les positions des rondins et des voitures
+}
+
 starterLane{
     :param entree:
         void

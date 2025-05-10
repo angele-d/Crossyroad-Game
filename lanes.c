@@ -451,6 +451,19 @@ Lane* laneY(Map* map,int y){
     return map -> lane;
 }
 
+// Met à jour les routes et les rondins
+void avancement(Map* map){
+    // Met à jour les coordonnées des rondins et des voitures
+    updateMap(map,1500);
+    while(map != NULL){
+        if(map -> lane -> type == 'r' || map -> lane -> type == 'b' || map -> lane -> type == 't'){
+            // Met à jour le tableau obstacle
+            coordsToObstacle(map->lane);
+        }
+        map = map -> next;
+    }
+}
+
 Lane* starterLane(void){
     bool* coin = malloc((sizeof(bool))*VIEWLENGTH);
     bool* obstacle = malloc(sizeof(bool)*VIEWLENGTH);
