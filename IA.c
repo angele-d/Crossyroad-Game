@@ -67,7 +67,7 @@ int* IA_3(Map* map,int xPoulet, int yPoulet){
 
 // IA avance si pas de voitures ou rondins ou pas train et se dirige vers nénuphar et contourne arbre
 int* IA_4(Map* map,int xPoulet, int yPoulet){
-int* coordsReturn = malloc(sizeof(int)*2);
+    int* coordsReturn = malloc(sizeof(int)*2);
     coordsReturn[0] = xPoulet;
     Lane* lane = laneY(map,yPoulet);
     Lane* laneSuiv = laneY(map,yPoulet+1);
@@ -80,13 +80,7 @@ int* coordsReturn = malloc(sizeof(int)*2);
         }
         coordsReturn[1] = yPoulet;
     }
-    else if((laneSuiv->type == 'b') && (!laneSuiv->obstacle[xPoulet])){ //Si aucun rondins devant
-        coordsReturn[1] = yPoulet;
-    }
-    else if((laneSuiv->type == 'r') && (laneSuiv->obstacle[xPoulet])){ //Si voiture devant
-        coordsReturn[1] = yPoulet;
-    }
-    else if((laneSuiv->type == 't') && (laneSuiv->coords[0]) >= 0.){ //Si train en marche
+    else if(((laneSuiv->type == 'b') && (!laneSuiv->obstacle[xPoulet])) || ((laneSuiv->type == 'r') && (laneSuiv->obstacle[xPoulet])) || ((laneSuiv->type == 't') && (laneSuiv->coords[0]) >= 0.)){
         coordsReturn[1] = yPoulet;
     }
     else if(laneSuiv->type == 'l' && (!laneSuiv->obstacle[xPoulet])){ //Cherche lilypad
@@ -94,17 +88,11 @@ int* coordsReturn = malloc(sizeof(int)*2);
         while((!laneSuiv->obstacle[i]) && !(lane->type == 'b')){
             i++;
         }
-        if(lane->obstacle[xPoulet-1] && !(lane->type == 'b')){
+        if((lane->obstacle[xPoulet-1] && !(lane->type == 'b')) || (i>xPoulet && !(lane->type == 'b'))){
             coordsReturn[0] = xPoulet+1;
         }
-        else if((lane->obstacle[xPoulet+1] && !(lane->type == 'b'))){
+        else if(((lane->obstacle[xPoulet+1] && !(lane->type == 'b'))) || (i<xPoulet && !(lane->type == 'b'))){
             coordsReturn[0] = xPoulet-1;
-        }
-        else if(i<xPoulet && !(lane->type == 'b')){
-            xPoulet -= 1;
-        }
-        else if(i>xPoulet && !(lane->type == 'b')){
-            xPoulet += 1;
         }
         coordsReturn[1] = yPoulet;
     }
@@ -112,10 +100,61 @@ int* coordsReturn = malloc(sizeof(int)*2);
         coordsReturn[1] = yPoulet+1;
     }
     return coordsReturn;}
-/*
-// IA avance si pas de voitures ou rondins ou pas train et se dirige vers chemin nénuphar et contourne arbre
-int* IA_5(Map* map,int xPoulet, int yPoulet){}
 
+// IA avance si pas de voitures ou rondins ou pas train et se dirige vers chemin nénuphar et contourne arbre
+int* IA_5(Map* map,int xPoulet, int yPoulet){int* coordsReturn = malloc(sizeof(int)*2);
+    coordsReturn[0] = xPoulet;
+    Lane* lane = laneY(map,yPoulet);
+    Lane* laneSuiv = laneY(map,yPoulet+1);
+    Lane* laneSuivSu = laneY(map,yPoulet+2);
+    Lane* laneSuivSuSu = laneY(map,yPoulet+3);
+    if((laneSuiv->type == 'p') && (laneSuiv->obstacle[xPoulet])){ //Si arbre devant
+        if((lane->obstacle[xPoulet-1] && !(lane->type == 'b')) || yPoulet<5){
+            coordsReturn[0] = xPoulet+1;
+        }
+        else if((lane->obstacle[xPoulet+1] && !(lane->type == 'b')) || yPoulet>7){
+            coordsReturn[0] = xPoulet-1;
+        }
+        coordsReturn[1] = yPoulet;
+    }
+    else if(((laneSuiv->type == 'b') && (!laneSuiv->obstacle[xPoulet])) || ((laneSuiv->type == 'r') && (laneSuiv->obstacle[xPoulet])) || ((laneSuiv->type == 't') && (laneSuiv->coords[0]) >= 0.)){
+        coordsReturn[1] = yPoulet;
+    }
+    else if(laneSuiv->type == 'l'){ //Cherche chemin lilypad
+        int i = 3;
+        if(laneSuivSu -> type == 'l' && laneSuivSuSu -> type == 'l'){
+            while(((!laneSuiv->obstacle[i]) || (!laneSuivSu->obstacle[i]) || (!laneSuivSuSu->obstacle[i])) && !(lane->type == 'b')){
+                i++;
+            }
+        }
+        else if(laneSuivSu -> type == 'l'){
+            while(((!laneSuiv->obstacle[i]) || (!laneSuivSu->obstacle[i])) && !(lane->type == 'b')){
+                i++;
+            }
+        }
+        else{
+            while((!laneSuiv->obstacle[i]) && !(lane->type == 'b')){
+                i++;
+            }
+        }
+        if(i == xPoulet){
+            coordsReturn[1] += 1;
+        }
+        else if((lane->obstacle[xPoulet-1] && !(lane->type == 'b')) || (i>xPoulet && !(lane->type == 'b'))){
+            coordsReturn[0] = xPoulet+1;
+            coordsReturn[1] = yPoulet;
+        }
+        else if(((lane->obstacle[xPoulet+1] && !(lane->type == 'b'))) || (i<xPoulet && !(lane->type == 'b'))){
+            coordsReturn[0] = xPoulet-1;
+            coordsReturn[1] = yPoulet;
+        }
+    }
+    else{
+        coordsReturn[1] = yPoulet+1;
+    }
+    return coordsReturn;
+    }
+/*
 // IA Min/Max
 int* IA_6(Map* map,int xPoulet, int yPoulet){}
 
@@ -123,14 +162,6 @@ int* IA_6(Map* map,int xPoulet, int yPoulet){}
 int* IA_7(Map* map,int xPoulet, int yPoulet){}
 
 // IA Dijkstra
-int* IA_8(Map* map,int xPoulet, int yPoulet){
-int* coordsReturn = malloc(sizeof(int)*2);
-    coordsReturn[0] = xPoulet;
-    Lane* laneSuiv = laneY(map,yPoulet+1);
-    if((laneSuiv->type == 'p') && (laneSuiv->obstacle[xPoulet])){ //Si arbre devant
-        coordsReturn[1] = yPoulet;
-    }
-    else{coordsReturn[1] = yPoulet+1;}
-    return coordsReturn;}
+int* IA_8(Map* map,int xPoulet, int yPoulet){}
 
 */
