@@ -476,13 +476,13 @@ Lane* starterLane(void){
     return lane;
 }
 
-Map* startMap(void){ //On part sur NbLanesPerMap lanes
+Map* startMap(int nb){ //On part sur NbLanesPerMap lanes
     Map* map = createMap();
     map = addLaneToMap(map,starterLane());
     map = addLaneToMap(map,starterLane());
     map = addLaneToMap(map,starterLane());
     int tempNbLanes = 3;
-    while (tempNbLanes < NbLanesPerMap){
+    while (tempNbLanes < nb){
         char nextLaneType = laneProba(map,0);
         switch (nextLaneType)
         {

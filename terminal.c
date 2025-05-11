@@ -251,7 +251,7 @@ int droit(Map* map,int x,int y,int sens){
 void afficher_bande_de_couleur(void) {
     int score = 0;
     int coin = 0;
-    Map *map = startMap();
+    Map *map = startMap(NbLanesPerMap);
 
 
     int x = 7;
