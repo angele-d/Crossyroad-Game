@@ -6,6 +6,19 @@
 #include "jeuSDL.h"
 #include "structures.h"
 
+void removeTabVisu(TabVisu* tab){
+    if(tab->next==NULL && tab->tab==NULL){
+        free(tab);
+    }
+    else{
+        removeTabVisu(tab->next);
+        if(tab->tab != NULL){
+            free(tab->tab);
+        }
+        free(tab);
+    }
+}
+
 TabVisu* genereTabVisuMap(Map* map, TabVisu* tab){
     if(map==NULL){
         return tab;

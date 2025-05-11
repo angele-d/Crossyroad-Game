@@ -148,6 +148,7 @@ int main(void){
     Map* map = startMap(17);
     TabVisu* tab = malloc(sizeof(TabVisu));
     tab = genereTabVisuMap(map, tab);
+    int routeEnCours = 0;
 
     while(!leavePage){
         // Nettoie la page avant de faire apparaître le reste
@@ -177,11 +178,27 @@ int main(void){
                 case('l'):
                     laneSdlRiviereLylipad(renderer ,i , j, texture_eau, texture_nenuphar,lane);
                 case('r'): 
-                    if("oulala c'est une route unique"){
-                        // à voir de distninguer les fin de route et les routes toute seules  lanesSdlRouteSimple(renderer, i, j, texture_route_unique, lane);
+                    if(mapIntermediaire->next->lane->type == 'r'){
+                        if(routeEnCours==0){
+                            // Aucune route n'est encore commencé, donc on est sur une route unique
+                            lanesSdlRouteSimple(renderer, i, j, texture_route_unique, lane);
+                        }
+                        else{
+                            // fin de route
+                            lanesSdlRouteSimple(renderer, i, j, texture_route_fin, lane);
+                            routeEnCours=0; // on indique qu'on arrête la route
+                        }
                     }
                     else{
-                        // là ça depend de si début ou milieu de route
+                        if(routeEnCours==0){
+                            // début de route
+                            lanesSdlRouteMultiple(renderer, i, j, texture_route_deb1, texture_route_deb2, texture_route_deb3, lane);
+                            routeEnCours=1;
+                        }
+                        else{
+                            // milieu de route
+                            lanesSdlRouteMultiple(renderer, i, j, texture_route_milieu1, texture_route_milieu2, texture_route_milieu3, lane);
+                        }
                     }
                 case('b'):
                     lanesSdlRondins(renderer, i, j, texture_eau, lane);
@@ -234,6 +251,8 @@ int main(void){
     }
     // Une fois qu'on a appuyé sur Echap
 Quit:
+    removeTabVisu(tab);
+    removeMap(map);
     if (texture != NULL) {
         SDL_DestroyTexture(texture);
     }

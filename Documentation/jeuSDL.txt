@@ -1,3 +1,13 @@
+void removeTabVisu(TabVisu* tab){
+    :param entrée:
+        TabVisu* tab 
+    :param sortie:
+        void
+    :description:
+        Free la tab mise en paramètre
+}
+
+
 genereTabVisuMap{
     :param entrée:
         Map* map : map dont on veut obtenir la table de visualisation des textures aléatoires

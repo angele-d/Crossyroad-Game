@@ -11,6 +11,8 @@ typedef struct tabVisu{
     struct tabVisu* next;
 } TabVisu;
 
+void removeTabVisu(TabVisu* tab);
+
 TabVisu* genereTabVisuMap(Map* map, TabVisu* tab);
 
 int* genereTabVisuLane(Lane* lane);
