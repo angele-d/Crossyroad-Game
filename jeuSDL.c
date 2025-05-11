@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include "lanes.h"
 #include "jeuSDL.h"
+#include "structures.h"
 
 TabVisu* genereTabVisuMap(Map* map, TabVisu* tab){
     if(map==NULL){
@@ -65,7 +66,6 @@ TabVisu* majTabVisu(TabVisu* tab, Lane* lane){ // on ajoute la lane là, donc d'
 
 int randomNb(int mod){
     int num=rand();
-    printf("dans fonc : %d \n", num);
     return num%mod;
 }
 

@@ -41,7 +41,7 @@ test_lanes: lanes.o test_lanes.o structures.o
 test_lanes.o: test_lanes.c
 	$(CC) -c $(CFLAGS) test_lanes.c
 
-jeuSDL : jeuSDL.o lanes.o
+jeuSDL : jeuSDL.o lanes.o structures.o
 	$(CC) $(FL) jeuSDL.o lanes.o
 jeuSDL.o : jeuSDL.c jeuSDL.h
 	$(CC) -c $(CFLAGS) jeuSDL.c jeuSDL.h

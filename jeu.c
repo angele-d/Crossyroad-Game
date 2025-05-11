@@ -145,28 +145,31 @@ int main(void){
     int coord_poulet[] = {300, -100, 0};
     SDL_RenderCopy(renderer, cuisse, NULL, &cuisse_rect);
 
-// Pour faire le défilement et mettre à jour la map, on va faire attention au défilement i, à chaque fois que la lane a atteint la position initiale de la suivant, on réinitialisa i et on avance les lanes sur la map
-// il faut juste déterminer ce i pour qu'il n'y ait pas de saut
-// et faier attention à chaque fois qu'on génère une nouvelle lane, si c'est de la prairie de bien avoir le tableau associé et de bien le conserver puis de bien le free
-// pour la map, faire plus que nécessaire, ie ne pas générer toutes les lanes de la map pour pouvoir anticiper celles d'avant (cf routes)
+    Map* map = startMap(17);
+    TabVisu* tab = malloc(sizeof(TabVisu));
+    tab = genereTabVisuMap(map, tab);
 
     while(!leavePage){
         // Nettoie la page avant de faire apparaître le reste
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
         SDL_RenderClear(renderer);
 
-        if(i==45675){ // valeur à déterminer par tatonement
-            i=300;
+        if(i>=600){ // valeur à déterminer par tatonement
             // on re-génère la map en faisant bouger toutes les lanes d'un cran, et en en ajoutant une
+            updateMap(map, i);
+            tab = genereTabVisuMap(map, tab);
+            i=300;
         }
 
         // Céer les multiples bandes de la map
 
+        Map* mapIntermediaire = map;
+
         for(int j=0;j<15;j++){
-            Lane* lane ; // doit prendre la j-ième lane de la map
+            Lane* lane = mapIntermediaire->lane; // doit prendre la j-ième lane de la map
             switch(lane->type){
                 case('p'):
-                    laneSdlHerbe(renderer, i, j, texture_herbe_fleurie, texture_herbe, texture_caillou, texture_arbre, tab visu associé à la lane);
+                    laneSdlHerbe(renderer, i, j, texture_herbe_fleurie, texture_herbe, texture_caillou, texture_arbre, texture_souche, tab);
                 case('t'):
                 case('l'):
                     laneSdlRiviereLylipad(renderer ,i , j, texture_eau, texture_nenuphar,lane);
@@ -179,7 +182,8 @@ int main(void){
                     }
                 case('b'):
                     lanesSdlRondins(renderer, i, j, texture_eau, lane);
-    }
+            }
+            mapIntermediaire = mapIntermediaire->next;
         }
 
         // Fait bouger le poulet avec le fond
