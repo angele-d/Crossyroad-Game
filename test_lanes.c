@@ -27,7 +27,7 @@ Map* init3LanesToMap(void){
     return map;
 }
 
-int main(void){
+int classicTest(void){
     Map* map = init3LanesToMap();
 
     /*Fonctions testees:
@@ -58,14 +58,48 @@ int main(void){
 
     Lane* laneStart = starterLane();
     printLane(laneStart);
-
+    /*
     Map* mapStart = startMap();
     printMap(mapStart);
     
+    removeMap(mapStart);*/
     removeMap(map);
-    removeMap(mapStart);
     removeLane(lanec);
     removeLane(laneStart);
+    return 0;
+}
+
+int testRondins(void){
+    Map* map = createMap();
+    bool* tab1 = malloc(sizeof(bool)*15); 
+    for(int i=0;i<15;i++){tab1[i] = false;}
+    bool* tab2 = malloc(sizeof(bool)*15); 
+    for(int i=0;i<15;i++){tab2[i] = false;}
+    Lane* lane1 = createLane('b',1,VitesseB,SpacingA,2,tab1,tab2);
+    map = addLaneToMap(map,lane1);
+
+    bool* tab1a = malloc(sizeof(bool)*15);
+    for(int i=0;i<15;i++){tab1a[i] = false;}
+    bool* tab2a = malloc(sizeof(bool)*15);
+    for(int i=0;i<15;i++){tab2a[i] = false;}
+    Lane* lane2 = createLane('p',false,1,1,1,tab1a,tab2a);
+    map = addLaneToMap(map,lane2);
+
+    int count = 0;
+    while(count <= 10){
+        printf("Count: %d\n",count);
+        avancement(map);
+        printLane(map->next->lane);
+        sleep(5);
+        count+=1;
+    }
+    removeMap(map);
+    return 0;
+}
+
+int main(void){
+    //classicTest();
+    testRondins();
     return 0;
 }
 
