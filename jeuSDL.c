@@ -16,7 +16,8 @@ TabVisu* genereTabVisuMap(Map* map, TabVisu* tab){
         }
         else{
             tab->tab = genereTabVisuLane(map->lane);
-            genereTabVisuMap(map->next, tab->next);
+            tab->next = genereTabVisuMap(map->next, tab->next);
+            return tab;
         }
     } 
 }

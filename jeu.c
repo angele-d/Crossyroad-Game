@@ -164,12 +164,15 @@ int main(void){
         // Céer les multiples bandes de la map
 
         Map* mapIntermediaire = map;
+        TabVisu* tabIntermediaire = tab;
+        int* tabVisuInt;
 
         for(int j=0;j<15;j++){
             Lane* lane = mapIntermediaire->lane; // doit prendre la j-ième lane de la map
+            tabVisuInt = tabIntermediaire->tab;
             switch(lane->type){
                 case('p'):
-                    laneSdlHerbe(renderer, i, j, texture_herbe_fleurie, texture_herbe, texture_caillou, texture_arbre, texture_souche, tab);
+                    laneSdlHerbe(renderer, i, j, texture_herbe_fleurie, texture_herbe, texture_caillou, texture_arbre, texture_souche, tabVisuInt);
                 case('t'):
                 case('l'):
                     laneSdlRiviereLylipad(renderer ,i , j, texture_eau, texture_nenuphar,lane);
@@ -184,6 +187,7 @@ int main(void){
                     lanesSdlRondins(renderer, i, j, texture_eau, lane);
             }
             mapIntermediaire = mapIntermediaire->next;
+            tabIntermediaire = tabIntermediaire->next;
         }
 
         // Fait bouger le poulet avec le fond
