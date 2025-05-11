@@ -26,7 +26,7 @@ terminal: terminal.c structures.o lanes.o
 	$(CC) terminal.c $(NCUR) $(FL) $(CFLAGS) structures.o lanes.o -lm -o terminal
 
 
-jeu: jeu.c
+jeu: jeu.c lanes.o jeuSDL.o
 	$(CC) jeu.c $(SDLFLAGS) -lSDL2 $(IMA) $(FL) -o jeu
 
 menuSDL: menuSDL.c
@@ -40,6 +40,11 @@ test_lanes: lanes.o test_lanes.o structures.o
 	$(CC) $(FL) test_lanes.o lanes.o structures.o -lm -o test_lanes
 test_lanes.o: test_lanes.c
 	$(CC) -c $(CFLAGS) test_lanes.c
+
+jeuSDL : jeuSDL.o lanes.o
+	$(CC) $(FL) jeuSDL.o lanes.o
+jeuSDL.o : jeuSDL.c jeuSDL.h
+	$(CC) -c $(CFLAGS) jeuSDL.c jeuSDL.h
 
 test_IA: IA.o test_IA.o lanes.o structures.o
 	$(CC) $(FL) test_IA.o lanes.o IA.o structures.o -lm -o test_IA
