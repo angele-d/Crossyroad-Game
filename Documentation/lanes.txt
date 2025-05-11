@@ -170,7 +170,7 @@ starterLane{
 
 startMap{
     :param entree:
-        void
+        int nb : nombre de lanes à mettre initialement dans la map
     :param sortie:
         Map*
     :description:
