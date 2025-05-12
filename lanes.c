@@ -359,6 +359,24 @@ Lane* genereRondins(Map* map, int score){
     return createLane('b', direction, speed, spacing, lenObstacle, coin, obstacle);
 }
 
+int getFirstVide(float* tab){
+    for(int i=0;i<VIEWLENGTH;i++){
+        if(tab[i] < 0.){
+            return i;
+        }
+    }
+    return 0;
+}
+
+int getPlus(float* tab){
+    for(int i=0;i<VIEWLENGTH;i++){
+        if(tab[i] >= 0.){
+            return i;
+        }
+    }
+    return 0;
+}
+
 void updateLane(Lane* l ,int time){
     if(l->type == 't'){
         if(l->timer - time <= 0){
