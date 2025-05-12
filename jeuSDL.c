@@ -28,8 +28,16 @@ TabVisu* genereTabVisuMap(Map* map, TabVisu* tab){
             return tab;
         }
         else{
-            tab->tab = genereTabVisuLane(map->lane);
-            tab->next = genereTabVisuMap(map->next, tab->next);
+            if(tab==NULL){
+                tab = malloc(sizeof(TabVisu));
+            }
+            printf("%p",tab->tab);
+            int* test = genereTabVisuLane(map->lane);
+            tab->tab = test;
+            if(map->next != NULL){
+                tab->next = NULL;
+                tab->next = genereTabVisuMap(map->next, tab->next);
+            }
             return tab;
         }
     } 

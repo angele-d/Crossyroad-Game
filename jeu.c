@@ -39,7 +39,7 @@ void test(SDL_Renderer *renderer,int i, int j ,SDL_Texture *texture_herbe, SDL_T
 
 void fond(SDL_Renderer *renderer,int i, int j ,SDL_Texture *texture){
     // Créer un rectangle pour mettre l'image du fond dedans
-    SDL_Rect rect = {2500+i-j*270-(15-j)*135,-100+500-i-(15-j)*90,3000,3000};
+    SDL_Rect rect = {2500+1500+i-j*270-(15-j)*135,-100-700+500-i-(15-j)*90,3000,3000};
     SDL_RenderCopy(renderer, texture, NULL, &rect);
 }
 
@@ -149,6 +149,8 @@ int main(void){
     TabVisu* tab = malloc(sizeof(TabVisu));
     tab = genereTabVisuMap(map, tab);
     int routeEnCours = 0;
+    Map* mapIntermediaire;
+    TabVisu* tabIntermediaire;
 
     while(!leavePage){
         // Nettoie la page avant de faire apparaître le reste
@@ -164,8 +166,8 @@ int main(void){
 
         // Céer les multiples bandes de la map
 
-        Map* mapIntermediaire = map;
-        TabVisu* tabIntermediaire = tab;
+        mapIntermediaire = map;
+        tabIntermediaire = tab;
         int* tabVisuInt;
 
         for(int j=0;j<15;j++){
