@@ -4,7 +4,7 @@
 
 int droit(Map* map, int x, int y){
     Lane* lane = laneY(map,y);
-    if(lane->type != 'b' && lane->type != 'l' && lane->obstacle[x]){
+    if(x<3 || x>9 || y<0 || y>14 || (lane->type != 'b' && lane->type != 'l' && lane->obstacle[x])){
         return -2;
     }
     else{
@@ -19,6 +19,25 @@ int max(int a, int b){
     else{
         return a;
     }
+}
+
+int val(int a, int a2, int b2, int c2, int d2){
+    int x = max(a2,b2);
+    int y = max(x,c2);
+    int z = max(d2,y);
+    if(a2 == z){
+        a += a2;
+    }
+    else if(b2 == z){
+        a += b2;
+    }
+    else if(c2 == z){
+        a += c2+1;
+    }
+    else{
+        a += d2-1;
+    }   
+    return a;          
 }
 
 // IA qui va tout droit
@@ -176,6 +195,8 @@ int* IA_5(Map* map,int xPoulet, int yPoulet){int* coordsReturn = malloc(sizeof(i
 
 // IA Min/Max
 int* IA_6(Map* map,int xPoulet, int yPoulet){
+    // Recopier la map
+    Map* map2 = map;
     int a1;
     int b1;
     int c1;
@@ -194,107 +215,229 @@ int* IA_6(Map* map,int xPoulet, int yPoulet){
     // Poulet peut aller en bas ?
     int d = droit(map,xPoulet, yPoulet-1);
     avancement(map);
+    avancement(map2);
+    avancement(map2);
     if(a > 0){
         // Poulet peut aller à droite ?
         a1 = droit(map,xPoulet+2, yPoulet);
+        if(a1 > 0){
+            // Poulet peut aller à droite ?
+            a2 = droit(map2,xPoulet+3, yPoulet);
+            // Poulet peut aller à gauche ?
+            b2 = droit(map2,xPoulet+1, yPoulet);
+            // Poulet peut aller en haut ?
+            c2 = droit(map2,xPoulet+2, yPoulet+1);
+            // Poulet peut aller en bas ?
+            d2 = droit(map2,xPoulet+2, yPoulet-1);
+            a1 = val(a1, a2, b2, c2, d2);
+        }
         // Poulet peut aller à gauche ?
         b1 = droit(map,xPoulet, yPoulet);
+        if(b1 > 0){
+            // Poulet peut aller à droite ?
+            a2 = droit(map2,xPoulet+1, yPoulet);
+            // Poulet peut aller à gauche ?
+            b2 = droit(map2,xPoulet-1, yPoulet);
+            // Poulet peut aller en haut ?
+            c2 = droit(map2,xPoulet, yPoulet+1);
+            // Poulet peut aller en bas ?
+            d2 = droit(map2,xPoulet, yPoulet-1);
+            b1 = val(b1, a2, b2, c2, d2);
+        }
         // Poulet peut aller en haut ?
         c1 = droit(map,xPoulet+1, yPoulet+1);
+        if(c1 > 0){
+            // Poulet peut aller à droite ?
+            a2 = droit(map2,xPoulet+2, yPoulet+1);
+            // Poulet peut aller à gauche ?
+            b2 = droit(map2,xPoulet, yPoulet+1);
+            // Poulet peut aller en haut ?
+            c2 = droit(map2,xPoulet+1, yPoulet+2);
+            // Poulet peut aller en bas ?
+            d2 = droit(map2,xPoulet+1, yPoulet);
+            c1 = val(c1, a2, b2, c2, d2);
+        }
         // Poulet peut aller en bas ?
         d1 = droit(map,xPoulet+1, yPoulet-1);
-        int x = max(a1,b1);
-        int y = max(x,c1);
-        int z = max(d1,y);
-        if(a1 == z){
-            a += a1;
+        if(d1 > 0){
+            // Poulet peut aller à droite ?
+            a2 = droit(map2,xPoulet+2, yPoulet-1);
+            // Poulet peut aller à gauche ?
+            b2 = droit(map2,xPoulet, yPoulet-1);
+            // Poulet peut aller en haut ?
+            c2 = droit(map2,xPoulet+1, yPoulet);
+            // Poulet peut aller en bas ?
+            d2 = droit(map2,xPoulet+1, yPoulet-2);
+            d1 = val(d1, a2, b2, c2, d2);
         }
-        else if(b1 == z){
-            a += b1;
-        }
-        else if(c1 == z){
-            a += c1+1;
-        }
-        else{
-            a += d1-1;
-        }
+        a = val(a, a1, b1, c1, d1);
     }
     if(b > 0){
         // Poulet peut aller à droite ?
         a1 = droit(map,xPoulet, yPoulet);
+        if(a1 > 0){
+            // Poulet peut aller à droite ?
+            a2 = droit(map2,xPoulet+1, yPoulet);
+            // Poulet peut aller à gauche ?
+            b2 = droit(map2,xPoulet-1, yPoulet);
+            // Poulet peut aller en haut ?
+            c2 = droit(map2,xPoulet, yPoulet+1);
+            // Poulet peut aller en bas ?
+            d2 = droit(map2,xPoulet, yPoulet-1);
+            a1 = val(a1, a2, b2, c2, d2);
+        }
         // Poulet peut aller à gauche ?
         b1 = droit(map,xPoulet-2, yPoulet);
+        if(b1 > 0){
+            // Poulet peut aller à droite ?
+            a2 = droit(map2,xPoulet-1, yPoulet);
+            // Poulet peut aller à gauche ?
+            b2 = droit(map2,xPoulet-3, yPoulet);
+            // Poulet peut aller en haut ?
+            c2 = droit(map2,xPoulet-2, yPoulet+1);
+            // Poulet peut aller en bas ?
+            d2 = droit(map2,xPoulet-2, yPoulet-1);
+            b1 = val(b1, a2, b2, c2, d2);
+        }
         // Poulet peut aller en haut ?
         c1 = droit(map,xPoulet-1, yPoulet+1);
+        if(c1 > 0){
+            // Poulet peut aller à droite ?
+            a2 = droit(map2,xPoulet, yPoulet+1);
+            // Poulet peut aller à gauche ?
+            b2 = droit(map2,xPoulet-2, yPoulet+1);
+            // Poulet peut aller en haut ?
+            c2 = droit(map2,xPoulet-1, yPoulet+2);
+            // Poulet peut aller en bas ?
+            d2 = droit(map2,xPoulet-1, yPoulet);
+            c1 = val(c1, a2, b2, c2, d2);
+        }
         // Poulet peut aller en bas ?
         d1 = droit(map,xPoulet-1, yPoulet-1);
-        int x = max(a1,b1);
-        int y = max(x,c1);
-        int z = max(d1,y);
-        if(a1 == z){
-            b += a1;
+        if(d1 > 0){
+            // Poulet peut aller à droite ?
+            a2 = droit(map2,xPoulet, yPoulet-1);
+            // Poulet peut aller à gauche ?
+            b2 = droit(map2,xPoulet-2, yPoulet-1);
+            // Poulet peut aller en haut ?
+            c2 = droit(map2,xPoulet-1, yPoulet);
+            // Poulet peut aller en bas ?
+            d2 = droit(map2,xPoulet-1, yPoulet-2);
+            d1 = val(d1, a2, b2, c2, d2);
         }
-        else if(b1 == z){
-            b += b1;
-        }
-        else if(c1 == z){
-            b += c1+1;
-        }
-        else{
-            b += d1-1;
-        }
+        b = val(b, a1, b1, c1, d1);
     }
     if(c > 0){
         c += 1;
         // Poulet peut aller à droite ?
         a1 = droit(map,xPoulet+1, yPoulet+1);
+        if(a1 > 0){
+            // Poulet peut aller à droite ?
+            a2 = droit(map2,xPoulet+2, yPoulet+1);
+            // Poulet peut aller à gauche ?
+            b2 = droit(map2,xPoulet, yPoulet+1);
+            // Poulet peut aller en haut ?
+            c2 = droit(map2,xPoulet+1, yPoulet+2);
+            // Poulet peut aller en bas ?
+            d2 = droit(map2,xPoulet+1, yPoulet);
+            a1 = val(a1, a2, b2, c2, d2);
+        }
         // Poulet peut aller à gauche ?
         b1 = droit(map,xPoulet-1, yPoulet+1);
+        if(b1 > 0){
+            // Poulet peut aller à droite ?
+            a2 = droit(map2,xPoulet, yPoulet+1);
+            // Poulet peut aller à gauche ?
+            b2 = droit(map2,xPoulet-2, yPoulet+1);
+            // Poulet peut aller en haut ?
+            c2 = droit(map2,xPoulet-1, yPoulet+2);
+            // Poulet peut aller en bas ?
+            d2 = droit(map2,xPoulet-1, yPoulet);
+            b1 = val(b1, a2, b2, c2, d2);
+        }
         // Poulet peut aller en haut ?
         c1 = droit(map,xPoulet, yPoulet+2);
+        if(c1 > 0){
+            // Poulet peut aller à droite ?
+            a2 = droit(map2,xPoulet+1, yPoulet+2);
+            // Poulet peut aller à gauche ?
+            b2 = droit(map2,xPoulet-1, yPoulet+2);
+            // Poulet peut aller en haut ?
+            c2 = droit(map2,xPoulet, yPoulet+3);
+            // Poulet peut aller en bas ?
+            d2 = droit(map2,xPoulet, yPoulet+1);
+            c1 = val(c1, a2, b2, c2, d2);
+        }
         // Poulet peut aller en bas ?
         d1 = droit(map,xPoulet, yPoulet);
-        int x = max(a1,b1);
-        int y = max(x,c1);
-        int z = max(d1,y);
-        if(a1 == z){
-            c += a1;
+        if(d1 > 0){
+            // Poulet peut aller à droite ?
+            a2 = droit(map2,xPoulet+1, yPoulet);
+            // Poulet peut aller à gauche ?
+            b2 = droit(map2,xPoulet-1, yPoulet);
+            // Poulet peut aller en haut ?
+            c2 = droit(map2,xPoulet, yPoulet+1);
+            // Poulet peut aller en bas ?
+            d2 = droit(map2,xPoulet, yPoulet-1);
+            d1 = val(d1, a2, b2, c2, d2);
         }
-        else if(b1 == z){
-            c += b1;
-        }
-        else if(c1 == z){
-            c += c1+1;
-        }
-        else{
-            c += d1-1;
-        }
+        c = val(c, a1, b1, c1, d1);
     }
     if(d > 0){
         d -= 1;
         // Poulet peut aller à droite ?
         a1 = droit(map,xPoulet+1, yPoulet-1);
+        if(a1 > 0){
+            // Poulet peut aller à droite ?
+            a2 = droit(map2,xPoulet+2, yPoulet-1);
+            // Poulet peut aller à gauche ?
+            b2 = droit(map2,xPoulet, yPoulet-1);
+            // Poulet peut aller en haut ?
+            c2 = droit(map2,xPoulet+1, yPoulet);
+            // Poulet peut aller en bas ?
+            d2 = droit(map2,xPoulet+1, yPoulet-2);
+            a1 = val(a1, a2, b2, c2, d2);
+        }
         // Poulet peut aller à gauche ?
         b1 = droit(map,xPoulet-1, yPoulet-1);
+        if(b1 > 0){
+            // Poulet peut aller à droite ?
+            a2 = droit(map2,xPoulet, yPoulet-1);
+            // Poulet peut aller à gauche ?
+            b2 = droit(map2,xPoulet-2, yPoulet-1);
+            // Poulet peut aller en haut ?
+            c2 = droit(map2,xPoulet-1, yPoulet);
+            // Poulet peut aller en bas ?
+            d2 = droit(map2,xPoulet-1, yPoulet-2);
+            b1 = val(b1, a2, b2, c2, d2);
+        }
         // Poulet peut aller en haut ?
         c1 = droit(map,xPoulet, yPoulet);
+        if(c1 > 0){
+            // Poulet peut aller à droite ?
+            a2 = droit(map2,xPoulet+1, yPoulet);
+            // Poulet peut aller à gauche ?
+            b2 = droit(map2,xPoulet-1, yPoulet);
+            // Poulet peut aller en haut ?
+            c2 = droit(map2,xPoulet, yPoulet+1);
+            // Poulet peut aller en bas ?
+            d2 = droit(map2,xPoulet, yPoulet-1);
+            c1 = val(c1, a2, b2, c2, d2);
+        }
         // Poulet peut aller en bas ?
         d1 = droit(map,xPoulet, yPoulet-2);
-        int x = max(a1,b1);
-        int y = max(x,c1);
-        int z = max(d1,y);
-        if(a1 == z){
-            d += a1;
+        if(d1 > 0){
+            // Poulet peut aller à droite ?
+            a2 = droit(map2,xPoulet+1, yPoulet-2);
+            // Poulet peut aller à gauche ?
+            b2 = droit(map2,xPoulet-1, yPoulet-2);
+            // Poulet peut aller en haut ?
+            c2 = droit(map2,xPoulet, yPoulet-1);
+            // Poulet peut aller en bas ?
+            d2 = droit(map2,xPoulet, yPoulet-3);
+            d1 = val(d1, a2, b2, c2, d2);
         }
-        else if(b1 == z){
-            d += b1;
-        }
-        else if(c1 == z){
-            d += c1+1;
-        }
-        else{
-            d += d1-1;
-        }
+        d = val(d, a1, b1, c1, d1);
     }
     int x = max(a,b);
     int y = max(x,c);
