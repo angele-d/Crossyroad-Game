@@ -74,4 +74,4 @@ run_test_IA: test_IA
 	./test_IA
 
 clean:
-	rm -f structures test_IA affichage jeu menuSDL terminal test_structures test_lanes IA *.o *.h.pch *.h.gch
+	rm -f structures test_IA affichage jeu menuSDL terminal test_structures test_lanes IA jeuSDL *.o *.h.pch *.h.gch
