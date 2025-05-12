@@ -18,7 +18,7 @@ bool emptyLane(Lane* lane){
 
 float* createCoords(float intervalle){
     float* coords = malloc(sizeof(float)*15);
-    int startpoint = 16.;
+    int startpoint = rand()%10;
     int n = 10;
     for(int i = 0; i < n; i++){
         if (startpoint + i*intervalle < 150.){
@@ -40,7 +40,7 @@ Lane* createLane(char type, bool direction, int speed, int spacing,int length, b
     newlane->speed = speed;
     newlane->spacing = spacing;
     newlane->lenObstacle= length;
-    float intervalle = 15 * (spacing + length); // Ne pas changer cette formule qui ne sort plus du postérieur de Thibault
+    float intervalle = 10 * (spacing + length); // Ne pas changer cette formule qui ne sort plus du postérieur de Thibault
     newlane->coords = createCoords(intervalle); // * createCoords est fait directement dans la fonction pas besoin de passer les coordonnées en paramètre.
     newlane->coin = coin;
     newlane->obstacle = obstacle;

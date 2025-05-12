@@ -128,7 +128,7 @@ int testRondins(void){
         printf("Count: %d\n",count);
         avancement(map);
         printLane(map->lane);
-        sleep(2);
+        //sleep(2);
         count+=1;
     }
     removeMap(map);

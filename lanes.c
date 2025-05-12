@@ -379,13 +379,50 @@ void updateLane(Lane* l ,int time){
         for(int i = 0;i<VIEWLENGTH;i++){
             if((l->coords)[i] != -1.){
                 if(l->direction){
-                    (l->coords)[i] = fmod(((l->coords)[i] + (l->speed) * 0.001 * time),150);
+                    (l->coords)[i] =(l->coords)[i] + (l->speed) * 0.001 * time;
+                    int j = 0;
+                    if((l->coords)[i] >= 150 || (l->coords)[i] < -1.5){
+                        (l->coords)[i] = -2.;
+                        for(i=0;i<(l->lenObstacle + l->spacing);i++){
+                            if(l->obstacle[i]==true){
+                                j = 1;
+                            }
+                        }
+                        if(j == 0){
+                            if(i != 0){
+                                (l->coords)[i] = fmod((l->coords)[0],10);
+                            }
+                            else{
+                                (l->coords)[i] = fmod((l->coords)[1],10);
+                            }
+                            if((l->coords)[i]<0.){
+                                (l->coords)[i] += 10;
+                            }
+                        }
+                    }
                 }
                 else{
                     (l->coords)[i] = fmod(((l->coords)[i] - (l->speed) * 0.001 * time),150);
-                }
-                if ((l->coords)[i] < 0){
-                    (l->coords)[i] += 150.0;
+                    int j;
+                    if((l->coords)[i] < 0){
+                        (l->coords)[i] = -2.;
+                        for(i=0;i<(l->lenObstacle + l->spacing);i++){
+                            if(l->obstacle[i]==true){
+                                j = 1;
+                            }
+                        }
+                        if(j == 0){
+                            if(i != 0){
+                                (l->coords)[i] = fmod((l->coords)[0],10);
+                            }
+                            else{
+                                (l->coords)[i] = fmod((l->coords)[1],10);
+                            }
+                            if((l->coords)[i]<0.){
+                                (l->coords)[i] += 10;
+                            }
+                        }
+                    }
                 }
             }
         }
