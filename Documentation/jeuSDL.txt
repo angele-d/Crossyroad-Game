@@ -125,3 +125,14 @@ laneSdlHerbe{
     :description:
         Affiche l'image de la lane donnée en argument (pour lane prairie)
 }
+
+SDL_Rect genereRect(int i, int j, int k){
+    :param entrée:
+        int i;
+        int j;
+        int k;
+    :param sortie:
+        SDL_Rect
+    :description:
+        renvoie un SDL_Rect pour les coordonnées de la tile données en arguments.
+}

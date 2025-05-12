@@ -93,7 +93,7 @@ int randomNb(int mod){
 
 void lanesSdlRondins(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_eau, Lane* lane){
     for(int k=0; k<VIEWLENGTH; k++){
-        SDL_Rect rect = {4000+i-j*270-k*50,-800+500-i+k*100+j*100,315,315};
+        SDL_Rect rect = genereRect(i, j, k);
         SDL_RenderCopy(renderer, texture_eau, NULL, &rect);
     }
 
@@ -102,7 +102,7 @@ void lanesSdlRondins(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_
 
 void lanesSdlRouteMultiple(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_route1, SDL_Texture* texture_route2, SDL_Texture* texture_route3, Lane* lane){
     for(int k=0; k<VIEWLENGTH; k++){
-        SDL_Rect rect = {4000+i-j*270-k*50,-800+500-i+k*100+j*100,315,315};
+        SDL_Rect rect = genereRect(i, j, k);
         switch(k&3){
             case (0):
                 SDL_RenderCopy(renderer, texture_route1, NULL, &rect);
@@ -118,7 +118,7 @@ void lanesSdlRouteMultiple(SDL_Renderer* renderer, int i, int j, SDL_Texture* te
 
 void lanesSdlRouteSimple(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_route, Lane* lane){
     for(int k=0; k<VIEWLENGTH; k++){
-        SDL_Rect rect = {4000+i-j*270-k*50,-800+500-i+k*100+j*100,315,315};
+        SDL_Rect rect = genereRect(i, j, k);
         SDL_RenderCopy(renderer, texture_route, NULL, &rect);
     }
 
@@ -129,11 +129,11 @@ void laneSdlRiviereLylipad(SDL_Renderer* renderer, int i, int j, SDL_Texture* te
     bool* obstacles = lane->obstacle;
     for (int k=0; k<VIEWLENGTH; k++){
         if (*(obstacles+k)){
-            SDL_Rect rect = {4000+i-j*270-k*50,-800+500-i+k*100+j*100,315,315};
+            SDL_Rect rect = genereRect(i, j, k);
             SDL_RenderCopy(renderer, texture_eau, NULL, &rect);
         }
         else{
-            SDL_Rect rect = {4000+i-j*270-k*50,-800+500-i+k*100+j*100,315,315};
+            SDL_Rect rect = genereRect(i, j, k);
             SDL_RenderCopy(renderer, texture_nenuphar, NULL, &rect);
         }
     }
@@ -156,7 +156,7 @@ int* laneVisuSdlHerbe(Lane* lane){
 
 void laneSdlHerbe(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_herbe_fleurie, SDL_Texture* texture_herbe, SDL_Texture* texture_caillou, SDL_Texture* texture_arbre, SDL_Texture* texture_souche, int* tabVisu){
     for (int k=0; k<VIEWLENGTH; k++){
-        SDL_Rect rect = {4000+i-j*270-k*50,-800+500-i+k*100+j*100,315,315};
+        SDL_Rect rect = genereRect(i, j, k);
         switch(*(tabVisu +k)){
             case 0 :
                 SDL_RenderCopy(renderer, texture_herbe, NULL, &rect);
@@ -172,3 +172,7 @@ void laneSdlHerbe(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_her
     }
 }
 
+SDL_Rect genereRect(int i, int j, int k){
+    SDL_Rect rect = {4000+i-j*270-k*50,-800+500-i+k*100+j*100,315,315};
+    return rect;
+}
