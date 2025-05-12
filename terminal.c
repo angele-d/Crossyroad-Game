@@ -275,24 +275,28 @@ void afficher_bande_de_couleur(void) {
         switch (ch) {
             case KEY_UP:
                 if(y<2){
+                    mortPerso = true;
                     break;
                 }
                 y = droit(map,x,y,1);
                 break;
             case KEY_DOWN:
                 if(y>13){
+                    mortPerso = true;
                     break;
                 }
                 y = droit(map,x,y,2);
                 break;
             case KEY_LEFT:
                 if(x<2){
+                    mortPerso = true;
                     break;
                 }
                 x = droit(map,x,y,3);
                 break;
             case KEY_RIGHT:
                 if(x>13){
+                    mortPerso = true;
                     break;
                 }
                 x = droit(map,x,y,4);
@@ -357,12 +361,11 @@ void afficher_bande_de_couleur(void) {
         free(obs);
         // Regarde si le poulet sort de la map
         if(x < 1 || x > 14 || y > 13 || y < 1){
-            break;
+            mortPerso = true;
         }
         // Vérifie si le poulet est mort
         if(mort(map,x,y)){
             mortPerso = true;
-            break;
         }
         // Sinon met à jour l'affichage
         else{
