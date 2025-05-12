@@ -1,7 +1,8 @@
 CFLAGS = -std=c99 -Wall -Wextra -pedantic -g
 FL = -fsanitize=address
-SDLFLAGS= $(shell sdl2-config --cflags --libs)
-IMA=-lSDL2_image
+SDLFLAGS = $(shell sdl2-config --cflags --libs)
+IMA = -lSDL2_image
+MUS = -lSDL2_mixer
 NCUR = -lncurses
 CC = clang
 
@@ -30,7 +31,7 @@ jeu: jeu.c lanes.o jeuSDL.o structures.o
 	$(CC) jeu.c lanes.o jeuSDL.o structures.o $(SDLFLAGS) -lSDL2 $(IMA) $(FL) -o jeu
 
 menuSDL: menuSDL.c
-	$(CC) $(CFLAGS) menuSDL.c $(SDLFLAGS) -lSDL2 $(IMA) $(FL) -o menuSDL
+	$(CC) $(CFLAGS) menuSDL.c $(SDLFLAGS) -lSDL2 $(IMA) $(FL) $(MUS) -o menuSDL
 
 lanes: lanes.o structures.o
 	$(CC) $(FL) lanes.o structures.o -lm -o lanes
