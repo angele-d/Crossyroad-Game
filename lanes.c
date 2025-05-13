@@ -490,7 +490,7 @@ Lane* laneY(Map* map,int y){
 }
 
 // Donne la map de la lane y
-Map* MapY(Map* map,int y){
+Map* mapY(Map* map,int y){
     while(y>0){
         map = map -> next;
         y--;
