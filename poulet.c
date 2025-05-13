@@ -34,6 +34,7 @@ void check_if_is_dead(Poulet* poulet){ // ! To be called at each game update
         int len = lane->lenObstacle;
         for(int i = 0; i< 15; i++){
             if(tab[i] != -1.){
+                // Si représentation change en fonction du sens de la voiture
                 //if(lane->direction){}
                 //else{}
                 if(poulet->pos < tab[i] && poulet->pos > (tab[i] -10*len)){ //check if there's a collision between the poulet and the player.
