@@ -28,12 +28,19 @@ char laneProba(Map* map, int score);
 Lane* genereRoute(Map* map, int score);
 Lane* genereRondins(Map* map, int score);
 
+int getFirstVide(float* tab);
+int getPlusPetit(float* tab);
+int getPlusGrand(float* tab);
+
 void updateLane(Lane* l ,int time);
 void updateMap(Map* map,int time);
 
 void coordsToObstacle(Lane* lane);
 Lane* laneY(Map* map,int y);
 Map* mapY(Map* map,int y);
+bool* tabBoolCopy(bool* tab);
+float* tabFloatCopy(float* tab);
+Map* mapCopy(Map* map);
 
 void avancement(Map* map);
 Lane* starterLane(void);

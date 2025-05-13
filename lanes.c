@@ -498,6 +498,58 @@ Map* mapY(Map* map,int y){
     return map;
 }
 
+bool* tabBoolCopy(bool* tab){
+    bool* copiedTab = malloc(sizeof(bool) * VIEWLENGTH);
+    for(int i = 0; i < VIEWLENGTH; i++){
+        copiedTab[i] = tab[i];
+    }
+    return copiedTab;
+}
+float* tabFloatCopy(float* tab){
+    float* copiedTab = malloc(sizeof(float)* VIEWLENGTH);
+    for(int i = 0; i < VIEWLENGTH; i++){
+        copiedTab[i] = tab[i];
+    }
+    return copiedTab;
+}
+
+//Duplique la map sans que la modif de la 2e impacte la 1e
+Map* mapCopy(Map* map){
+    Map* copiedMap = NULL;
+    Map* current = map;
+
+    while(!emptyMap(current)){
+        Lane* lane = current->lane;
+
+        Lane* copiedLane = createLane(lane->type,lane->direction,lane->speed,
+        lane->spacing,lane->lenObstacle,tabBoolCopy(lane->coin),tabBoolCopy(lane->obstacle));
+
+        //Les COORDS
+        float* toDel = copiedLane->coords;
+        copiedLane->coords = tabFloatCopy(lane->coords);
+        free(toDel);
+
+        copiedMap = addLaneToMap(copiedMap,copiedLane);
+        current = current->next;
+    }
+    //Et là on remet tout à l'endroit sinon on se sent un peu con
+    Map* returnedMap = NULL;
+    current = copiedMap;
+
+    while(!emptyMap(current)){
+        returnedMap = addLaneToMap(returnedMap,current->lane);
+        current = current->next;
+    }
+
+    while(!emptyMap(copiedMap)){
+        Map* tmp = copiedMap;
+        copiedMap = copiedMap->next;
+        free(tmp);
+    }
+
+    return returnedMap;
+}
+
 // Met à jour les routes et les rondins
 void avancement(Map* map){
     // Met à jour les coordonnées des rondins et des voitures

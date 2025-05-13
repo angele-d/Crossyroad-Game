@@ -7,7 +7,7 @@
 // ----- EMPTY -----
 
 bool emptyMap(Map* map){
-    return ((map->lane == NULL) && (map->next == NULL));
+    return ((map == NULL)||((map->lane == NULL) && (map->next == NULL)));
 }
 
 bool emptyLane(Lane* lane){

@@ -69,6 +69,24 @@ int classicTest(void){
     return 0;
 }
 
+int testMapCopy(void){
+    
+    Map* map = startMap(NbLanesPerMap);
+    //printMap(map);
+    printf("Now les modifs sur map\n");
+    Map* copiedMap = mapCopy(map);
+    printf("Fonction en elle meme fonctionne\n");
+    //printMap(copiedMap);
+    
+    removeLaneFromMap(copiedMap);
+    printMap(map);
+    printMap(copiedMap);
+
+    removeMap(map);
+    removeMap(copiedMap);
+    return 0;
+}
+
 int testRondins(void){
     Map* map = createMap();
     
@@ -137,7 +155,8 @@ int testRondins(void){
 
 int main(void){
     //classicTest();
-    testRondins();
+    //testRondins();
+    testMapCopy();
     return 0;
 }
 
