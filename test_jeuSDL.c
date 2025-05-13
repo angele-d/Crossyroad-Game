@@ -8,9 +8,20 @@
 
 int main(void){
     Map* map = startMap(15);
-    TabVisu* tab = malloc(sizeof(TabVisu));
-    tab->tab = NULL;
-    tab->next = NULL;
+    TabVisu* tab = createVisu();
+    /*
+    int* nex = malloc(sizeof(int)*2);
+    nex[0]=2;
+    nex[1]=8;
+    int* ne = malloc(sizeof(int)*2);
+    ne[0]=5;
+    ne[1]=3;
+    tab->tab = nex;
+    tab->next = createVisu();
+    tab->next->tab = ne;
+    */
+    tab = genereTabVisuMap(map, tab);
+    //tab = majTabVisu(tab, map->lane);
     removeTabVisu(tab);
     removeMap(map);
     return 0;
