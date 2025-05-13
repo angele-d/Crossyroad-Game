@@ -489,6 +489,15 @@ Lane* laneY(Map* map,int y){
     return map -> lane;
 }
 
+// Donne la map de la lane y
+Map* MapY(Map* map,int y){
+    while(y>0){
+        map = map -> next;
+        y--;
+    }
+    return map;
+}
+
 // Met à jour les routes et les rondins
 void avancement(Map* map){
     // Met à jour les coordonnées des rondins et des voitures
