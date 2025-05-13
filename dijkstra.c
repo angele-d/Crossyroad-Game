@@ -1,5 +1,5 @@
 case_dijkstra* case_prio(case_dijkstra** tab, int* index){
-    int min = 10000;
+    int min = INF;
     case_dijkstra* sortie;
     for(int i = 0; i<= *index,i++){
         if(tab[i]->prio < min && !(tab[i]->vu)){
@@ -7,9 +7,40 @@ case_dijkstra* case_prio(case_dijkstra** tab, int* index){
             min = sortie->prio;
         }
     }
+    sortie->vu = true;
     return sortie;
 }
 
+void empilage(case_dijkstra** tab, int* index, case_dijkstra* parcours){
+    bool seen_up = false;
+    bool seen_right = false;
+    bool seen_left = false; 
+    // On met a jour les distances dans le tableau :)
+    for(int i=0; i<= *index; i++){
+        case_dijkstra* case = tab[i];
+        int case_x = case->x;
+        int case_y = case->y;
+        if((case_x == parcours->x + 1 && case_y == parcours->y)){
+            seen_right = true;
+            if(case->prio > parcours->prio && parcours-> prio <INF){
+                case->prio = parcours->prio + 1;
+            }
+        }
+        if((case_x == parcours->x - 1 && case_y == parcours->y)){
+            seen_left = true;
+            if(case->prio > parcours->prio && parcours-> prio <INF){
+                case->prio = parcours->prio + 1;
+            }
+        }
+        if((case_y == parcours->y +1 && case_x == parcours->x)){
+            seen_up = true;
+            if(case->prio > parcours->prio && parcours-> prio <INF){
+                case->prio = parcours->prio +1;
+            }
+        }
+    }
+    // Maintenant on empile les nouvelles cases
+}
 int* dijkstra (Map* map, int Xpoulet, int Ypoulet){
     int* coordsReturn = malloc(sizeof(int)*2);
 
@@ -55,6 +86,10 @@ int* dijkstra (Map* map, int Xpoulet, int Ypoulet){
     tab[0]->pre = NULL;
     tab[0]->vu = false;
 
+    while(COND){
+        case_dijkstra* parcours = case_prio(tab, index);
+        
+    }
     
 
     

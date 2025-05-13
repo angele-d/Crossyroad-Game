@@ -1,5 +1,5 @@
 #define MAXRECHERCHE 500
-
+#define INF 10000
 typedef struct _case_dijkstra{
     int x;
     int y;
