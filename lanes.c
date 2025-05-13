@@ -412,7 +412,7 @@ void updateLane(Lane* l ,int time){
                 else{
                     (l->coords)[i] = ((l->coords)[i] - (l->speed) * 0.001 * time);
                 }
-                if ((l->coords)[i] < 0){
+                if ((l->coords)[i] < 0 || (l->coords)[i] >= 150.){
                     (l->coords)[i] = -1.;
                 }
             }

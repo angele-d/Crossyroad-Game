@@ -274,29 +274,29 @@ void afficher_bande_de_couleur(void) {
         // Regarde les commandes entrées
         switch (ch) {
             case KEY_UP:
-                if(y<2){
-                    mortPerso = true;
+                if(y<1){
+                    //mortPerso = true;
                     break;
                 }
                 y = droit(map,x,y,1);
                 break;
             case KEY_DOWN:
                 if(y>13){
-                    mortPerso = true;
+                    //mortPerso = true;
                     break;
                 }
                 y = droit(map,x,y,2);
                 break;
             case KEY_LEFT:
                 if(x<2){
-                    mortPerso = true;
+                    //mortPerso = true;
                     break;
                 }
                 x = droit(map,x,y,3);
                 break;
             case KEY_RIGHT:
                 if(x>13){
-                    mortPerso = true;
+                    //mortPerso = true;
                     break;
                 }
                 x = droit(map,x,y,4);
