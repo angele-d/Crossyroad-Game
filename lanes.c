@@ -22,33 +22,37 @@
     2 spacings: SpacingA, SpacingB
 */
 
+// Génère une lane prairie en fonction de la map
 Lane* generePrairie(Map* map,int score){
     Lane* Prev=map->lane;
     Lane* SPrev= (map->next)->lane;
     bool* coin = malloc((sizeof(bool))*VIEWLENGTH);
     bool* obstacle = malloc(sizeof(bool)*VIEWLENGTH);
     if ((Prev->type) == 'p'){
+        // Si les deux lanes précédentes étaient des prairies, pas d'arbres
         if ((SPrev->type)=='p'){
             for(int i = 0;i<VIEWLENGTH;i++){
                 coin[i] = (rand()%(FreqSpawnCoin) == 1 && IndiceInLane(i));
                 obstacle[i] = false;                
             }
         }
+        // Si la lane précédente était une prairie, il y a un passage pour le poulet
         else{
             bool pass = false;
             for(int i = 0; i<VIEWLENGTH;i++){
                 obstacle[i] = (rand()%(VIEWLENGTH - (score/300))) == 1;
                 coin[i] = ((rand()%(FreqSpawnCoin) == 1) && !obstacle[i] && IndiceInLane(i));
-                pass = pass || (!obstacle[i] && !((Prev->obstacle)[i] && IndiceInLane(i))); // ? Je crois que ça marche, mais pas sur.
+                pass = pass || (!obstacle[i] && !((Prev->obstacle)[i] && IndiceInLane(i)));
             }
             while(!pass){
-                int way = (rand()%LANELENGTH) + 3; // ! DO NOT MODIFY UNLESS YOU KNOW WHAT YOU ARE DOING
+                int way = (rand()%LANELENGTH) + 3;
                 coin[way] = ((rand()%(FreqSpawnCoin) == 1) && IndiceInLane(way));
                 obstacle[way] = false;
                 pass = pass || (!obstacle[way] && !((Prev->obstacle)[way]));
             }
         }
     }
+    // Si la lane précédente était un lilypad, il y a un passage pour le poulet, pas d'arbres devant un lilypad
     else if((Prev->type) == 'l'){
         bool pass = false;
         for(int i = 0; i<VIEWLENGTH;i++){
@@ -59,15 +63,16 @@ Lane* generePrairie(Map* map,int score){
                 obstacle[i] = (rand()%(VIEWLENGTH - (score/300))) == 1;
             }
             coin[i] = ((rand()%(FreqSpawnCoin) == 1) && !obstacle[i] && IndiceInLane(i));
-            pass = pass || (!obstacle[i] && !((Prev->obstacle)[i] && IndiceInLane(i))); // ? Je crois que ça marche, mais pas sur.
+            pass = pass || (!obstacle[i] && !((Prev->obstacle)[i] && IndiceInLane(i)));
         }
         while(!pass){
-            int way = (rand()%LANELENGTH) + 3; // ! DO NOT MODIFY UNLESS YOU KNOW WHAT YOU ARE DOING
+            int way = (rand()%LANELENGTH) + 3;
             coin[way] = ((rand()%(FreqSpawnCoin) == 1) && IndiceInLane(way));
             obstacle[way] = false;
             pass = pass || (!obstacle[way] && !((Prev->obstacle)[way]));
         }
     }
+    // Si il n'y a aucune contrainte
     else{
         bool pass = false;
         for(int i = 0; i<VIEWLENGTH;i++){
@@ -81,6 +86,7 @@ Lane* generePrairie(Map* map,int score){
     return gen;       
 }
 
+// Génère une lane train
 Lane* genereTrain(void){
     /*
     - Autant qu'on veut a la suite
@@ -99,38 +105,7 @@ Lane* genereTrain(void){
     return gen;
 }
 
-void passageTrain(Lane* lane){ //temps de passage = 800 millisecondes
-    if(lane->direction){
-        for(int i = 0; i < VIEWLENGTH; i++){
-            if (0<=i && i<=2) {
-                lane->obstacle[i] = true;
-            } //Debut passage train
-            else{
-                lane->obstacle[i-3] = false;
-                lane->obstacle[i] = true;
-            }
-        }
-        for(int i = VIEWLENGTH-1-2; i < VIEWLENGTH; i++){//Fin passage train
-            lane->obstacle[i] = false;
-        }
-    }
-    else{
-        for(int i = VIEWLENGTH-1; i >= 0; i--){
-            if (12<=i && i<=14) {lane->obstacle[i] = true;} //Debut passage train
-            else{
-                lane->obstacle[i+3] = false;
-                lane->obstacle[i] = true;
-            }
-        }
-        for(int i = 2; i >= 0; i--) //Fin passage train
-        {
-            //usleep(100*1000); //100 millisecondes
-            lane->obstacle[i] = false;
-        }
-    }
-}
-
-
+// Génère une lane lilypad en fonction de la map
 Lane* genereRivièreLylipad(Map* map,int score){
     Lane* Prev = map->lane;
     bool* coin = calloc(VIEWLENGTH,sizeof(bool));
@@ -140,10 +115,12 @@ Lane* genereRivièreLylipad(Map* map,int score){
     if(map -> next -> lane -> type == 'l'){
         pass2 = true;
     }
+    // S'il n'y a qu'une lane lilypad avant celle-là
     if((Prev->type) == 'l' && !pass2){
         for(int i = 0; i<VIEWLENGTH;i++){
+            // Vérifie qu'il y a un passage avec la lane précédente 
             if((Prev->obstacle)[i] && !pass && IndiceInLane(i)){
-                obstacle[i] = true; // ? On devrait peut être rajouter le fait de ne pas avoir des lilypads trop sur le coté
+                obstacle[i] = true;
                 coin[i] = ((rand()%6) == 1);
                 pass =true;
             }
@@ -154,10 +131,12 @@ Lane* genereRivièreLylipad(Map* map,int score){
             }
         }
     }
+    // S'il y a deux lanes lilypad avant celle-là
     else if((Prev->type) == 'l' && pass2){
         for(int i = 0; i<VIEWLENGTH;i++){
+            // Vérifie qu'il y a un passage avec les deux dernières lanes
             if((Prev->obstacle)[i] && map -> next -> lane -> obstacle[i] && !pass && IndiceInLane(i)){
-                obstacle[i] = true; // ? On devrait peut être rajouter le fait de ne pas avoir des lilypads trop sur le coté
+                obstacle[i] = true;
                 coin[i] = ((rand()%6) == 1);
                 pass =true;
             }
@@ -168,10 +147,11 @@ Lane* genereRivièreLylipad(Map* map,int score){
             }
         }
     }
+    // Pas de lilypad derrière un arbre
     else if((Prev->type) == 'p'){
         for(int i = 0; i<VIEWLENGTH;i++){
             if((Prev->obstacle)[i] && !pass && IndiceInLane(i)){
-                obstacle[i] = false; // ? On devrait peut être rajouter le fait de ne pas avoir des lilypads trop sur le coté
+                obstacle[i] = false;
                 coin[i] = ((rand()%6) == 1);
                 
             }
@@ -197,14 +177,15 @@ Lane* genereRivièreLylipad(Map* map,int score){
                 pass = pass || lily;              
             }
         if(!pass){
-            obstacle[rand()%(LANELENGTH -1) +4] = true; // * S'assure que les lilypad soit plus probablement centré.
+            // S'assure que les lilypad soit plus probablement centré
+            obstacle[rand()%(LANELENGTH -1) +4] = true; 
         }
     }
     Lane* gen = createLane('l', true, 0, 0, 0,coin,obstacle);
     return gen;
 }
 
-// ! Ne prend pas en compte le score
+// Donne une vitesse aléatoire en fonction du type de la lane
 int speedProba(char laneType, int score){
     int random;
     switch(laneType){
@@ -224,12 +205,13 @@ int speedProba(char laneType, int score){
             if(BETWEEN(random,1,20)){return VitesseA;} 
             if(BETWEEN(random,21,70)){return VitesseB;}
             else{return VitesseC;}
-        default: //aucun des types precedents -> pas de vitesse a attribuer
+        // Si ce n'est aucun des types précédents, il n'y a pas de vitesse à attribuer
+        default: 
             return 0;
     }
 }
 
-// ! Ne prend pas en compte le score
+// Donne un espace aléatoire entre deux obstacles en fonction du type de la lane
 int spacingProba(char laneType, int score){
     int random;
     switch(laneType){
@@ -252,6 +234,7 @@ int spacingProba(char laneType, int score){
     }
 }
 
+// Donne une longueur d'obstacle aléatoire
 int lenObstacleProba(int score){
     int random = rand()%100+1;
     // Entre 1 et 25 -> Taille 1 = 25%
@@ -262,7 +245,7 @@ int lenObstacleProba(int score){
     else{return 3;}
 }
 
-// ! Ne prend pas en compte le score 
+// Génère le type de la prochaine lane de façon aléatoire
 char laneProba(Map* map, int score){
     int random = rand()%100+1;
     if((map->next->lane->type == 'l' && map->lane->type=='l' && map->next->next->lane->type == 'l') || (map->next->lane->type == 'l' && map->lane->type=='p' )){
@@ -283,7 +266,7 @@ char laneProba(Map* map, int score){
 }
 
 
-// ! Ne prend pas en compte le score 
+// Génère une lane route en fonction de la map
 Lane* genereRoute(Map* map, int score){
     /*
     - voiture 1case
@@ -297,7 +280,7 @@ Lane* genereRoute(Map* map, int score){
     int lenObstacle = lenObstacleProba(score);
     int speed = speedProba('r',score);
     int spacing = spacingProba('r',score);
-    //On veut pas 3 lanes de meme param d'affile -> chgt de speed
+    // On ne veut pas 3 lanes de mêmes paramètres d'affilée -> changement de la vitesse
     if((previous->type == 'r')&&(bprevious->type == 'r')){
         if(previous->direction == bprevious->direction && bprevious->direction == direction){
             if(previous->speed == bprevious->speed && bprevious->speed == speed){
@@ -307,12 +290,12 @@ Lane* genereRoute(Map* map, int score){
             }
         }
     }
+    // De même pour les rondins
     if(previous->type == 'b'){
         if(previous->direction == direction){
             while(previous->speed == speed){
                 speed = speedProba('r',score);
             }
-            
         }
     }
     bool* coin = malloc((sizeof(bool))*VIEWLENGTH);
@@ -326,7 +309,7 @@ Lane* genereRoute(Map* map, int score){
 }
 
 
-// ! Ne prend pas en compte le score 
+// Génère une lane route en fonction de la map
 Lane* genereRondins(Map* map, int score){
     Lane* previous = map->lane;
     Lane* bprevious = (map->next)->lane;
@@ -335,6 +318,7 @@ Lane* genereRondins(Map* map, int score){
     int lenObstacle = rand()%3+1;
     int speed = speedProba('b',score);
     int spacing = spacingProba('b',score);
+    // Paramètres différents si la lane précédente est une lane de rondins ou de voitures
     if((previous->type)=='b' || (previous->type)=='r'){
         while(((previous->direction)==direction)&&((previous->speed)==speed)){
             if(rand()%2 == 0){
@@ -359,6 +343,7 @@ Lane* genereRondins(Map* map, int score){
     return createLane('b', direction, speed, spacing, lenObstacle, coin, obstacle);
 }
 
+// Renvoit la première case du tableau égale à -1
 int getFirstVide(float* tab){
     for(int i=0;i<VIEWLENGTH;i++){
         if(tab[i] < 0.){
@@ -368,6 +353,7 @@ int getFirstVide(float* tab){
     return 0;
 }
 
+// Renvoit la plus petite coordonnée positive
 int getPlusPetit(float* tab){
     int min = 0;
     for(int i=1;i<VIEWLENGTH;i++){
@@ -377,6 +363,8 @@ int getPlusPetit(float* tab){
     }
     return min;
 }
+
+// Renvoit la plus grande coordonnée positive
 int getPlusGrand(float* tab){
     int min = 0;
     for(int i=1;i<VIEWLENGTH;i++){
@@ -387,7 +375,9 @@ int getPlusGrand(float* tab){
     return min;
 }
 
+// Met à jour les rondins, les voitures et le train
 void updateLane(Lane* l ,int time){
+    // EN fonction du temps passé, le train passe ou non
     if(l->type == 't'){
         if(l->timer - time <= 0){
             if((l->coords)[0] == 0.){
@@ -404,6 +394,7 @@ void updateLane(Lane* l ,int time){
         }
     }
     else{
+        // Fait avancer les voitures déjà sur la lane
         for(int i = 0;i<VIEWLENGTH;i++){
             if((l->coords)[i] != -1.){
                 if(l->direction){
@@ -412,11 +403,13 @@ void updateLane(Lane* l ,int time){
                 else{
                     (l->coords)[i] = ((l->coords)[i] - (l->speed) * 0.001 * time);
                 }
+                // Efface les voitures si elles sortent de la lane
                 if ((l->coords)[i] < 0 || (l->coords)[i] >= 150.){
                     (l->coords)[i] = -1.;
                 }
             }
         }
+        // Génère les nouvelles voitures qui arrivent sur la lane
         if(l->direction){
             if(l->coords[getPlusPetit(l->coords)] - (10 * (l-> spacing + l->lenObstacle)) >= 0.){
                 l->coords[getFirstVide(l->coords)] = l->coords[getPlusPetit(l->coords)] - (10 * (l-> spacing + l->lenObstacle));
@@ -430,6 +423,7 @@ void updateLane(Lane* l ,int time){
     }
 }
 
+// Met à jour la map
 void updateMap(Map* map,int time){
     while(map->next != NULL){
         if((map->lane)->type== 'r' || ((map->lane)->type) == 'b' || ((map->lane)->type)== 't'){
@@ -439,10 +433,12 @@ void updateMap(Map* map,int time){
     }
 }
 
+// Traduit les coordonnées des obstacles sur la lane à laquelle ils appartiennent
 void coordsToObstacle(Lane* lane){
     int len = lane->lenObstacle;
-    bool* obstacle = calloc(VIEWLENGTH,sizeof(bool)); // ! This line might not work
+    bool* obstacle = calloc(VIEWLENGTH,sizeof(bool));
     for(int i = 0; i<VIEWLENGTH;i++){
+        // Si le train passe ou pas
         if(lane -> type == 't'){
             if(lane->coords[0] >= 0.){
                 obstacle[i] = true;
@@ -451,6 +447,7 @@ void coordsToObstacle(Lane* lane){
                 obstacle[i] = false;
             }
         }
+        // Trace les voitures et les rondins dans le tableau obstacle
         else if((lane->coords)[i] >= 0.){
             int pos = (lane->coords)[i]/10;
             if(pos >= VIEWLENGTH){
@@ -498,6 +495,7 @@ Map* mapY(Map* map,int y){
     return map;
 }
 
+// Copie un tableau de bool
 bool* tabBoolCopy(bool* tab){
     bool* copiedTab = malloc(sizeof(bool) * VIEWLENGTH);
     for(int i = 0; i < VIEWLENGTH; i++){
@@ -505,6 +503,8 @@ bool* tabBoolCopy(bool* tab){
     }
     return copiedTab;
 }
+
+// Copie un tableau de float
 float* tabFloatCopy(float* tab){
     float* copiedTab = malloc(sizeof(float)* VIEWLENGTH);
     for(int i = 0; i < VIEWLENGTH; i++){
@@ -513,7 +513,7 @@ float* tabFloatCopy(float* tab){
     return copiedTab;
 }
 
-//Duplique la map sans que la modif de la 2e impacte la 1e
+// Duplique la map sans que les modifications de la 2e map impacte la map passée en argument
 Map* mapCopy(Map* map){
     Map* copiedMap = NULL;
     Map* current = map;
@@ -524,7 +524,7 @@ Map* mapCopy(Map* map){
         Lane* copiedLane = createLane(lane->type,lane->direction,lane->speed,
         lane->spacing,lane->lenObstacle,tabBoolCopy(lane->coin),tabBoolCopy(lane->obstacle));
 
-        //Les COORDS
+        // Copie les coordonnées
         float* toDel = copiedLane->coords;
         copiedLane->coords = tabFloatCopy(lane->coords);
         free(toDel);
@@ -532,7 +532,7 @@ Map* mapCopy(Map* map){
         copiedMap = addLaneToMap(copiedMap,copiedLane);
         current = current->next;
     }
-    //Et là on remet tout à l'endroit sinon on se sent un peu con
+    // On remet tout dans le bon ordre
     Map* returnedMap = NULL;
     current = copiedMap;
 
@@ -563,6 +563,7 @@ void avancement(Map* map){
     }
 }
 
+// Définit les lanes de départ qui sont des prairies bien spécifiques
 Lane* starterLane(void){
     bool* coin = malloc((sizeof(bool))*VIEWLENGTH);
     bool* obstacle = malloc(sizeof(bool)*VIEWLENGTH);
@@ -575,7 +576,8 @@ Lane* starterLane(void){
     return lane;
 }
 
-Map* startMap(int nb){ //On part sur NbLanesPerMap lanes
+// Définit la map de départ avec nb lanes
+Map* startMap(int nb){
     Map* map = createMap();
     map = addLaneToMap(map,starterLane());
     map = addLaneToMap(map,starterLane());

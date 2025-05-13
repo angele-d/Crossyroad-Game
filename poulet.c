@@ -7,7 +7,7 @@
 #include "lanes.h"
 #include "poulet.h"
 
-
+// Créer un nouveau poulet
 Poulet * createPoulet(Lane* lane){
     Poulet* p = malloc(sizeof(Poulet));
     p->tile = 7;
@@ -17,18 +17,22 @@ Poulet * createPoulet(Lane* lane){
     return p;
 }
 
+// Supprime le poulet
 void destroyPoulet(Poulet* p){
     free(p);
 }
 
-void check_if_is_dead(Poulet* poulet){ // ! To be called at each game update
+// Vérifie si le poulet est mort après une mise à jour du jeu
+void check_if_is_dead(Poulet* poulet){ // A appeler après chaque mise à jour du jeu
     Lane* lane = poulet->lane;
+    // Vérifie si le poulet est sorti à droite ou à gauche de la map (il ne peut sortir qu'à cause d'un rondin)
     if(poulet->pos < 30 || poulet->pos > 110){
         kill_Poulet(poulet);
     }
     if(poulet->time_went_back >3){
         kill_Poulet(poulet);
     }
+    // Vérifie que le poulet n'est pas en dessous d'une voiture
     if(lane->type == 'r'){
         bool* tab = lane->coords;
         int len = lane->lenObstacle;
@@ -37,33 +41,42 @@ void check_if_is_dead(Poulet* poulet){ // ! To be called at each game update
                 // Si représentation change en fonction du sens de la voiture
                 //if(lane->direction){}
                 //else{}
-                if(poulet->pos < tab[i] && poulet->pos > (tab[i] -10*len)){ //check if there's a collision between the poulet and the player.
+                // Vérifie s'il y a une collision poulet/voiture
+                if(poulet->pos < tab[i] && poulet->pos > (tab[i] -10*len)){
                     kill_Poulet(poulet);
                 }
             }
         }
     }
+    // Vérifie que le poulet ne saute pas dans l'eau en ratant un rondin
     else if(lane->type== 'b'){
         bool* tab = lane->coords;
         int len = lane->lenObstacle;
         int mort = 0;
         for(int i = 0; i< 15; i++){
             if(tab[i] != -1.){
-                if(poulet->pos < tab[i] && poulet->pos > (tab[i] -10*len)){ //check if there's a collision between the poulet and the player.
+                // Si représentation change en fonction du sens de la voiture
+                //if(lane->direction){}
+                //else{}
+                // Regarde si il existe un rondin où le poulet est dessus
+                if(poulet->pos < tab[i] && poulet->pos > (tab[i] -10*len)){
                     mort=1;
                 }
             }
         }
+        // S'il n'y a pas de rondins
         if(mort==0){
             kill_Poulet(poulet);
         }
     }
+    // Vérifie que le poulet va sur un lilypad et pas dans l'eau
     else if(lane->type == 'l'){
         bool* obstacle = lane->obstacle;
         if(!obstacle[poulet->tile]){
             kill_Poulet(poulet);
         }
     }
+    // Vérifie que le poulet ne se prend pas un train
     else if(lane->type == 't'){
         if(lane->coords[0] >= 0.){
             kill_Poulet(poulet);
@@ -71,8 +84,10 @@ void check_if_is_dead(Poulet* poulet){ // ! To be called at each game update
     }
 }
 
-void update_pos_Poulet(Poulet* poulet, int time){ //!To call each time to avoid snapping issues.
+// Met à jour la position du poulet au niveau de la tile et aussi de la coordonnée
+void update_pos_Poulet(Poulet* poulet, int time){ // A appeler après chaque mise à jour du jeu
     Lane * l = poulet->lane;
+    // Le poulet se déplace sur le rondin
     if(l->type == 'b'){
         if(l->direction){
             poulet->pos = poulet->pos + (l->speed) * 0.001 * time;
@@ -81,16 +96,20 @@ void update_pos_Poulet(Poulet* poulet, int time){ //!To call each time to avoid 
             poulet->pos = poulet->pos - (l->speed) * 0.001 * time;
         }
     }
+    // Donne la position du poulet notamment quand il quitte une lane de type 'b'
     else{
-        poulet->pos = poulet->tile * 10; //Snap the position when the poulet quits a 'b' lane
+        poulet->pos = poulet->tile * 10;
     }
-    poulet->tile = poulet->pos/10; //Calculate the tile of poulet after the update;
+    // Met à jour la tile à cause des rondins
+    poulet->tile = poulet->pos/10;
 }
 
+// Le poulet est mort
 void kill_Poulet(Poulet* poulet){
     poulet->alive = false;
 }
 
+// Vérifie si le poulet peut aller à gauche
 void move_left(Poulet* poulet){
     if(poulet->tile > 3){
         if(!((poulet->lane)->type == 'p' && ((poulet->lane)->obstacle)[(poulet->tile)-1])){
@@ -100,6 +119,7 @@ void move_left(Poulet* poulet){
     }
 }
 
+// Vérifie si le poulet peut aller à droite
 void move_right(Poulet* poulet){
     if(poulet->tile < 11){
         if(!((poulet->lane)->type == 'p' && ((poulet->lane)->obstacle)[(poulet->tile)+1])){
@@ -109,6 +129,7 @@ void move_right(Poulet* poulet){
     }
 }
 
+// Vérifie si le poulet peut aller en haut
 void move_up(Poulet* poulet, Lane * lane_up){
     if(!(lane_up->obstacle[poulet->tile] && lane_up->type == 'p')){
         poulet->lane = lane_up;
@@ -118,6 +139,7 @@ void move_up(Poulet* poulet, Lane * lane_up){
     }
 }
 
+// Vérifie si le poulet peut aller en bas
 void move_down(Poulet* poulet, Lane * lane_down){
     if(!(lane_down->obstacle[poulet->tile] && lane_down->type == 'p')){
         poulet->lane = lane_down;

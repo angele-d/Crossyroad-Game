@@ -6,21 +6,25 @@
 
 // ----- EMPTY -----
 
+// Regarde si la map est vide
 bool emptyMap(Map* map){
     return ((map == NULL)||((map->lane == NULL) && (map->next == NULL)));
 }
 
+// Regarde si la lane est vide
 bool emptyLane(Lane* lane){
     return (lane == NULL);
 }
 
 // ----- CREATE -----
 
+// Créer les coordonnées pour les rondins et les voitures
 float* createCoords(float intervalle){
     float* coords = malloc(sizeof(float)*15);
     int startpoint = rand()%10;
     int n = 10;
     for(int i = 0; i < n; i++){
+        // intervalle étant la taille d'un rondin plus l'espacement entre deux rondins (de même pour les voitures)
         if (startpoint + i*intervalle < 150.){
             coords[i] = startpoint + i*intervalle;
         }
@@ -33,6 +37,7 @@ float* createCoords(float intervalle){
     return coords;
 }
 
+// Créer une nouvelle lane
 Lane* createLane(char type, bool direction, int speed, int spacing,int length, bool* coin, bool* obstacle){
     Lane* newlane = malloc(sizeof(Lane));
     newlane->type = type;
@@ -40,10 +45,11 @@ Lane* createLane(char type, bool direction, int speed, int spacing,int length, b
     newlane->speed = speed;
     newlane->spacing = spacing;
     newlane->lenObstacle= length;
-    float intervalle = 10 * (spacing + length); // Ne pas changer cette formule qui ne sort plus du postérieur de Thibault
-    newlane->coords = createCoords(intervalle); // * createCoords est fait directement dans la fonction pas besoin de passer les coordonnées en paramètre.
+    float intervalle = 10 * (spacing + length);
+    newlane->coords = createCoords(intervalle);
     newlane->coin = coin;
     newlane->obstacle = obstacle;
+    // Donne un temps d'attente aléatoire pour le début avant le passage du premier train
     if(type == 't'){
         newlane->timer = rand()%10000;
         newlane->coords[0] = -1.;
@@ -55,6 +61,7 @@ Lane* createLane(char type, bool direction, int speed, int spacing,int length, b
     return newlane;
 }
 
+// Créer une map vide
 Map* createMap(void){
     Map* map = malloc(sizeof(Map));
     map->lane = NULL;
@@ -65,10 +72,12 @@ Map* createMap(void){
 // ----- OTHERS -----
 
 /*
-Derniere lane ajoutee = celle tout en haut
-Donc Ajouter lane = mettre en tete
-Retirer lane = parcours jusqu'au bout et supprimer derniere lane
+Dernière lane ajoutée = celle tout en haut
+Ajouter lane = celle en tete
+Retirer lane = parcours jusqu'au bout et supprimer dernière lane
 */
+
+// Ajoute une lane au début de la map
 Map* addLaneToMap(Map* map, Lane* lane){
     if (map != NULL && emptyMap(map)) {
         map->lane = lane;
@@ -80,20 +89,9 @@ Map* addLaneToMap(Map* map, Lane* lane){
     return new_map;
 }
 
-int nbrLane(Map* map){
-    int i = 0;
-    if(emptyMap(map)){
-        return 0;
-    }
-    while(map->next != NULL){
-        i += 1;
-        map =map->next;
-    }
-    return i+1;
-}
-
 // ----- REMOVE -----
 
+// Supprime une lane
 void removeLane(Lane* lane){
     if(lane == NULL){
         free(lane);
@@ -105,6 +103,7 @@ void removeLane(Lane* lane){
     free(lane);
 }
 
+// Supprime la lane en queue de la map
 void removeLaneFromMap(Map* map){
     if(emptyMap(map)){
         fprintf(stderr, "removeLaneFromMap: Map vide\n");
@@ -123,6 +122,7 @@ void removeLaneFromMap(Map* map){
     }
 }
 
+// Supprime la map
 void removeMap(Map* map){
     if(emptyMap(map)){
         free(map);
@@ -140,6 +140,7 @@ void removeMap(Map* map){
 
 // ----- PRINT -----
 
+// Affiche une lane, utile pour les tests
 void printLane(Lane* lane){
     printf("--------\n");
     if(lane == NULL){return;}
@@ -154,6 +155,7 @@ void printLane(Lane* lane){
     printf("\n--------\n");
 }
 
+// Affiche la map, utile pour les tests
 void printMap(Map* map){/*
     Lane 1 = Lane du haut (derniere ajoutee)*/
     if(emptyMap(map)){
