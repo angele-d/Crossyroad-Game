@@ -368,13 +368,23 @@ int getFirstVide(float* tab){
     return 0;
 }
 
-int getPlus(float* tab){
-    for(int i=0;i<VIEWLENGTH;i++){
-        if(tab[i] >= 0.){
-            return i;
+int getPlusPetit(float* tab){
+    int min = 0;
+    for(int i=1;i<VIEWLENGTH;i++){
+        if(tab[i] >= 0. && tab[i] < tab[min]){
+            min = i;
         }
     }
-    return 0;
+    return min;
+}
+int getPlusGrand(float* tab){
+    int min = 0;
+    for(int i=1;i<VIEWLENGTH;i++){
+        if(tab[i] > tab[min]){
+            min = i;
+        }
+    }
+    return min;
 }
 
 void updateLane(Lane* l ,int time){
@@ -397,14 +407,24 @@ void updateLane(Lane* l ,int time){
         for(int i = 0;i<VIEWLENGTH;i++){
             if((l->coords)[i] != -1.){
                 if(l->direction){
-                    (l->coords)[i] = fmod(((l->coords)[i] + (l->speed) * 0.001 * time),150);
+                    (l->coords)[i] = ((l->coords)[i] + (l->speed) * 0.001 * time);
                 }
                 else{
-                    (l->coords)[i] = fmod(((l->coords)[i] - (l->speed) * 0.001 * time),150);
+                    (l->coords)[i] = ((l->coords)[i] - (l->speed) * 0.001 * time);
                 }
                 if ((l->coords)[i] < 0){
-                    (l->coords)[i] += 150.0;
+                    (l->coords)[i] = -1.;
                 }
+            }
+        }
+        if(l->direction){
+            if(l->coords[getPlusPetit(l->coords)] - (10 * (l-> spacing + l->lenObstacle)) >= 0.){
+                l->coords[getFirstVide(l->coords)] = l->coords[getPlusPetit(l->coords)] - (10 * (l-> spacing + l->lenObstacle));
+            }
+        }
+        else{
+            if(l->coords[getPlusGrand(l->coords)] + (10 * (l-> spacing + l->lenObstacle)) < 150.){
+                l->coords[getFirstVide(l->coords)] = l->coords[getPlusGrand(l->coords)] + (10 * (l-> spacing + l->lenObstacle));
             }
         }
     }
