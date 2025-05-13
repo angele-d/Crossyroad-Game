@@ -146,7 +146,7 @@ int main(void){
     SDL_RenderCopy(renderer, cuisse, NULL, &cuisse_rect);
 
     Map* map = startMap(17);
-    TabVisu* tab = malloc(sizeof(TabVisu));
+    TabVisu* tab = createVisu();
     tab = genereTabVisuMap(map, tab);
     int routeEnCours = 0;
     Map* mapIntermediaire;

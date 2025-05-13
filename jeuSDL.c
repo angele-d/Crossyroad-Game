@@ -18,6 +18,12 @@ void removeTabVisu(TabVisu* tab){
         free(tab);
     }
 }
+TabVisu* createVisu(void){
+    TabVisu* tab = malloc(sizeof(TabVisu));
+    tab->tab = NULL;
+    tab->next = NULL;
+    return tab;
+}
 
 TabVisu* genereTabVisuMap(Map* map, TabVisu* tab){
     if(map==NULL){

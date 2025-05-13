@@ -54,6 +54,11 @@ test_IA.o: test_IA.c
 IA.o: IA.c IA.h
 	$(CC) -c $(CFLAGS) IA.c IA.h
 
+test_jeuSDL: jeuSDL.o test_jeuSDL.o lanes.o structures.o
+	$(CC) $(FL) $(IMA) $(CFLAGS) $(SDLFLAGS) test_jeuSDL.o lanes.o jeuSDL.o structures.o -lm -o test_jeuSDL
+test_jeuSDL.o: test_jeuSDL.c
+	$(CC) -c $(CFLAGS)  test_jeuSDL.c
+
 run_struct:
 	./structures
 run_affichage:
@@ -73,6 +78,8 @@ run_test_lanes: test_lanes
 	./test_lanes
 run_test_IA: test_IA
 	./test_IA
+run_test_jeuSDL: test_jeuSDL
+	./test_jeuSDL
 
 clean:
-	rm -f structures test_IA affichage jeu menuSDL terminal test_structures test_lanes IA jeuSDL *.o *.h.pch *.h.gch
+	rm -f structures test_IA affichage jeu menuSDL terminal test_structures test_lanes IA jeuSDL *.o *.h.pch *.h.gch test_jeuSDL
