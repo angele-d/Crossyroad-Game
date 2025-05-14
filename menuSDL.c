@@ -94,9 +94,12 @@ int menuSDL(void){
         SDL_Quit();
         return 1;
     }
-    Mix_Music *musique = Mix_LoadMUS("Musique/Detente.wav");
+    Mix_Chunk *musique = Mix_LoadWAV("Musique/Detente.wav");
+    Mix_Chunk *bip = Mix_LoadWAV("Musique/bip.wav");
+    Mix_Chunk *play = Mix_LoadWAV("Musique/play.wav");
     // Boucle infinie
-    Mix_PlayMusic(musique, -1);
+    int canal = Mix_PlayChannel(-1, musique, -1);
+    // Mix_HaltChannel(canal);
     
     if(0 != SDL_Init(SDL_INIT_VIDEO))
     {
@@ -168,15 +171,18 @@ int menuSDL(void){
                 int buttonPressed = checkRectAtPos(click);
                 switch (buttonPressed){
                     case 0: //Play
+                        Mix_PlayChannel(-1, play, 0);
                         printf("Lancement de partie\n");
                         leavePage = SDL_TRUE;
                         break;
                     default:
                         if(1 <= buttonPressed && buttonPressed <= 10){
+                            Mix_PlayChannel(-1, bip, 0);
                             printf("Add poulet de niveau %d\n",buttonPressed);
                             purchasedIA[buttonPressed-1] += 1;
                         }
                         if(11 <= buttonPressed && buttonPressed <= 20){
+                            Mix_PlayChannel(-1, bip, 0);
                             printf("Remove poulet de niveau %d\n",buttonPressed);
                             if(purchasedIA[buttonPressed-10-1]>0) 
                                 purchasedIA[buttonPressed-10-1] -= 1;
@@ -190,7 +196,9 @@ int menuSDL(void){
     }
 
 Quit:
-    Mix_FreeMusic(musique);
+    Mix_FreeChunk(musique);
+    Mix_FreeChunk(bip);
+    Mix_FreeChunk(play);
     Mix_CloseAudio();
     libereAllRects();
     if(NULL != fondMenu)
