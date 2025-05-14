@@ -8,6 +8,9 @@ CC = clang
 
 all: 
 
+test: test_structures test_lanes test_IA test_jeuSDL
+run_test: run_test_structures run_test_lanes run_test_IA run_test_jeuSDL
+
 structures: structures.o
 	$(CC) $(FL) structures.o -lm -o structures
 structures.o: structures.c structures.h

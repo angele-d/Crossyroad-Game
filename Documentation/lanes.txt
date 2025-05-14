@@ -21,16 +21,6 @@ genereTrain{
         - On ne prend pas compte des lanes précédentes 
 }
 
-passageTrain{
-    :param entree: 
-        Lane* lane : lane de type "t"
-    :param sortie: 
-        void
-    :description:
-    Déclenche le passage d'un train
-        Durée du passage: 800 ms.
-}
-
 genereRivièreLylipad{
     :param entree: 
         Map* map : map du jeu en cours
@@ -148,6 +138,15 @@ laneY{
         Lane*
     :description:
     Renvoie la lane y de la map
+}
+
+mapCopy{
+    :param entrée:
+        Map* : map actuelle
+    :param sortie: 
+        Map* : copie de la map d'entrée
+    :description:
+    Créer une copie de map indépendante
 }
 
 avancement{
