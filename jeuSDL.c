@@ -7,7 +7,10 @@
 #include "structures.h"
 
 void removeTabVisu(TabVisu* tab){
-    if(tab->next==NULL && tab->tab==NULL){
+    if(tab->next==NULL){
+        if(tab->tab != NULL){
+            free(tab->tab);
+        }
         free(tab);
     }
     else{
@@ -17,6 +20,12 @@ void removeTabVisu(TabVisu* tab){
         }
         free(tab);
     }
+}
+TabVisu* createVisu(void){
+    TabVisu* tab = malloc(sizeof(TabVisu));
+    tab->tab = NULL;
+    tab->next = NULL;
+    return tab;
 }
 
 int* TabVisuY(TabVisu* tab, int y){
@@ -37,12 +46,12 @@ TabVisu* genereTabVisuMap(Map* map, TabVisu* tab){
         }
         else{
             if(tab==NULL){
-                tab = malloc(sizeof(TabVisu));
+                tab = createVisu();
             }
             int* test = genereTabVisuLane(map->lane);
             tab->tab = test;
+            tab->next = NULL;
             if(map->next != NULL){
-                tab->next = NULL;
                 tab->next = genereTabVisuMap(map->next, tab->next);
             }
             return tab;
@@ -72,25 +81,33 @@ TabVisu* majTabVisu(TabVisu* tab, Lane* lane){ // on ajoute la lane là, donc d'
     if(tab==NULL){
         tab->tab = genereTabVisuLane(lane);
         tab->next = NULL;
+        return tab;
     }
     else{
+        int* new = genereTabVisuLane(lane);
         if(tab->next==NULL){
-            tab->next = tab;
-            tab->tab = genereTabVisuLane(lane);
+            free(tab->tab);
+            tab->tab = new;
+            return tab;
         }
         else{
             // on enlève la première lane qu'on avait ajouté
             TabVisu* tbis = tab->next;
-            while(tbis->next != NULL){
+            while(tbis->next->next != NULL){
                 tbis = tbis->next;
             }
-            free(tbis->tab);
+            if(tbis->next->tab != NULL){
+                free(tbis->next->tab);
+            }
+            free(tbis->next);
+            tbis->next = NULL;
             // on ajoute la nouvelle
-            tab->next = tab;
-            tab->tab = genereTabVisuLane(lane);
+            TabVisu* tab_new = malloc(sizeof(TabVisu));
+            tab_new -> tab = new;
+            tab_new -> next = tab;
+            return tab_new;
         }
     }
-    return tab;
 }
 
 int randomNb(int mod){

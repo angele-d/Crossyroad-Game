@@ -214,10 +214,6 @@ int* IA_6(Map* map,int xPoulet, int yPoulet){
     int b1;
     int c1;
     int d1;
-    int a2;
-    int b2;
-    int c2;
-    int d2;
     int* coordsReturn = malloc(sizeof(int)*2);
     // Poulet peut aller à droite ?
     int a = droit(map,xPoulet+1, yPoulet);

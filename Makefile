@@ -8,14 +8,17 @@ CC = clang
 
 all: 
 
+test: test_structures test_lanes test_IA test_jeuSDL
+run_test: run_test_structures run_test_lanes run_test_IA run_test_jeuSDL
+
 structures: structures.o
 	$(CC) $(FL) structures.o -lm -o structures
 structures.o: structures.c structures.h
 	$(CC) -c $(CFLAGS) structures.c structures.h
 test_structures: structures.o test_structures.o
 	$(CC) $(FL) structures.o test_structures.o -lm -o test_structures
-test_structures.o: test_structures.c
-	$(CC) -c $(CFLAGS) test_structures.c
+test_structures.o: Test/test_structures.c
+	$(CC) -c $(CFLAGS) Test/test_structures.c
 
 
 
@@ -39,8 +42,8 @@ lanes.o: lanes.c lanes.h
 	$(CC) -c $(CFLAGS) lanes.c lanes.h
 test_lanes: lanes.o test_lanes.o structures.o
 	$(CC) $(FL) test_lanes.o lanes.o structures.o -lm -o test_lanes
-test_lanes.o: test_lanes.c
-	$(CC) -c $(CFLAGS) test_lanes.c
+test_lanes.o: Test/test_lanes.c
+	$(CC) -c $(CFLAGS) Test/test_lanes.c
 
 jeuSDL : jeuSDL.o lanes.o structures.o
 	$(CC) $(FL) jeuSDL.o lanes.o structures.o -lm -o jeuSDL
@@ -49,10 +52,15 @@ jeuSDL.o : jeuSDL.c jeuSDL.h
 
 test_IA: IA.o test_IA.o lanes.o structures.o
 	$(CC) $(FL) test_IA.o lanes.o IA.o structures.o -lm -o test_IA
-test_IA.o: test_IA.c
-	$(CC) -c $(CFLAGS) test_IA.c
+test_IA.o: Test/test_IA.c
+	$(CC) -c $(CFLAGS) Test/test_IA.c
 IA.o: IA.c IA.h
 	$(CC) -c $(CFLAGS) IA.c IA.h
+
+test_jeuSDL: jeuSDL.o test_jeuSDL.o lanes.o structures.o
+	$(CC) $(FL) $(IMA) $(CFLAGS) $(SDLFLAGS) test_jeuSDL.o lanes.o jeuSDL.o structures.o -lm -o test_jeuSDL
+test_jeuSDL.o: Test/test_jeuSDL.c
+	$(CC) -c $(CFLAGS)  Test/test_jeuSDL.c
 
 run_struct:
 	./structures
@@ -73,6 +81,8 @@ run_test_lanes: test_lanes
 	./test_lanes
 run_test_IA: test_IA
 	./test_IA
+run_test_jeuSDL: test_jeuSDL
+	./test_jeuSDL
 
 clean:
-	rm -f structures test_IA affichage jeu menuSDL terminal test_structures test_lanes IA jeuSDL *.o *.h.pch *.h.gch
+	rm -f structures test_IA affichage jeu menuSDL terminal test_structures test_lanes IA jeuSDL *.o *.h.pch *.h.gch test_jeuSDL

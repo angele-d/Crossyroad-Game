@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "lanes.h"
+#include "../lanes.h"
 
 Map* init3LanesToMap(void){
     Map* map = createMap();
@@ -66,6 +66,24 @@ int classicTest(void){
     removeMap(map);
     removeLane(lanec);
     removeLane(laneStart);
+    return 0;
+}
+
+int testMapCopy(void){
+    
+    Map* map = startMap(NbLanesPerMap);
+    //printMap(map);
+    printf("Now les modifs sur map\n");
+    Map* copiedMap = mapCopy(map);
+    printf("Fonction en elle meme fonctionne\n");
+    //printMap(copiedMap);
+    
+    removeLaneFromMap(copiedMap);
+    printMap(map);
+    printMap(copiedMap);
+
+    removeMap(map);
+    removeMap(copiedMap);
     return 0;
 }
 
@@ -137,7 +155,8 @@ int testRondins(void){
 
 int main(void){
     //classicTest();
-    testRondins();
+    //testRondins();
+    testMapCopy();
     return 0;
 }
 

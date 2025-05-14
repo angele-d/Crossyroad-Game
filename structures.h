@@ -30,7 +30,6 @@ Map* createMap(void);
 
 //OTHERS
 Map* addLaneToMap(Map* map, Lane* lane);
-int nbrLane(Map* map);
 
 //REMOVE
 void removeLane(Lane* lane);

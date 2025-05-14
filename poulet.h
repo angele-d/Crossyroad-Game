@@ -1,16 +1,17 @@
 typedef struct poulet{
-    Lane * lane; // Lane on wich the poulet is located;
-    int tile; // Tile of the poulet on the lane; number between 3 to 11
-    float pos;//Pos of the poulet between 30 and 110.
-    int time_went_back; //count the number of time the poulet went back in order to kill him if he went too far back
-    bool alive; //check if the poulet is alive;
+    Lane * lane; // Désigne la lane où se situe le poulet
+    int tile; // Tile du poulet comprise entre 3 et 11
+    float pos;// Coordonnée x du poulet comprise entre 30 et 110
+    int time_went_back; // Compte le nombre de fois où le poulet est allé en arrière pour le tuer s'il va trop loin
+    bool alive; // Vérifie si le poulet est en vie
 } Poulet;
 
 Poulet * createPoulet(Lane* lane);
-void check_if_is_dead(Poulet* poulet); // ! To be called at each game update
-void update_pos_Poulet(Poulet* poulet, int time); // ! To be called at each game update to update the pos of the poulet in case of rondins, or to snap its position otherwise
+void destroyPoulet(Poulet* p);
+void check_if_is_dead(Poulet* poulet); // A appeler à chaque mise à jour pour vérifier si le poulet est mort
+void update_pos_Poulet(Poulet* poulet, int time); // A appeler à chaque mise à jour pour mettre à jour la position du poulet surtout sur un rondin
 void kill_Poulet(Poulet* poulet);
 void move_left(Poulet* poulet);
 void move_right(Poulet* poulet);
-void move_up(Poulet* poulet, Lane * lane_up); //Also Move time_went_back to 0
-void move_down(Poulet* poulet, Lane * lane_down); //Also time_went_back ++
+void move_up(Poulet* poulet, Lane * lane_up); // Also Move time_went_back to 0
+void move_down(Poulet* poulet, Lane * lane_down); // Also time_went_back ++

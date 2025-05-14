@@ -151,6 +151,7 @@ int couleur(Lane *lane){
         case 'l': // Lilypad
             return 2;
         case 't': // Train
+            // Donne l'alerte d'un train à la prochaine frame
             if((lane->coords)[0] < 0. && lane -> timer <= 1500){
                 return 8;
             }
@@ -232,13 +233,13 @@ int droit(Map* map,int x,int y,int sens){
     // Sinon on se déplace
     else{
         switch(sens){
-            case 1://-y
+            case 1:
                 return y - 1;
-            case 2://+y
+            case 2:
                 return y + 1;
-            case 3://-x
+            case 3:
                 return x - 1;
-            case 4://+x
+            case 4:
                 return x + 1;
             default:
                 fprintf(stderr,"droit: switch case de else: cas non atteints\n");
@@ -274,29 +275,25 @@ void afficher_bande_de_couleur(void) {
         // Regarde les commandes entrées
         switch (ch) {
             case KEY_UP:
-                if(y<2){
-                    mortPerso = true;
+                if(y<1){
                     break;
                 }
                 y = droit(map,x,y,1);
                 break;
             case KEY_DOWN:
                 if(y>13){
-                    mortPerso = true;
                     break;
                 }
                 y = droit(map,x,y,2);
                 break;
             case KEY_LEFT:
                 if(x<2){
-                    mortPerso = true;
                     break;
                 }
                 x = droit(map,x,y,3);
                 break;
             case KEY_RIGHT:
                 if(x>13){
-                    mortPerso = true;
                     break;
                 }
                 x = droit(map,x,y,4);
@@ -325,6 +322,7 @@ void afficher_bande_de_couleur(void) {
         lan = laneY(map,y);
         if(lan -> type == 'b'){
             if (memcmp(obs, lan->obstacle, VIEWLENGTH * sizeof(bool)) != 0){
+                // Vérifie uniqueùment autour du poulet si ça bouge pour ne pas dépendre des autres rondins
                 if(x < 2){
                     if(obs[1]!=lan->obstacle[1]||obs[2]!=lan->obstacle[2]){
                         if(lan -> direction){
