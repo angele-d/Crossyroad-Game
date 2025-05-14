@@ -7,6 +7,7 @@
 #include "structures.h"
 
 void removeTabVisu(TabVisu* tab){
+    if(tab == NULL){return;}
     if(tab->next==NULL){
         if(tab->tab != NULL){
             free(tab->tab);
@@ -36,7 +37,9 @@ int* TabVisuY(TabVisu* tab, int y){
     return tab -> tab;
 }
 
-TabVisu* genereTabVisuMap(Map* map, TabVisu* tab){
+TabVisu* genereTabVisuMap(Map* map, TabVisu* tab){  // Pas hyper optimisé
+    removeTabVisu(tab);
+    tab = createVisu();
     if(map==NULL){
         return tab;
     }
@@ -45,10 +48,8 @@ TabVisu* genereTabVisuMap(Map* map, TabVisu* tab){
             return tab;
         }
         else{
-            if(tab==NULL){
-                tab = createVisu();
-            }
-            int* test = genereTabVisuLane(map->lane);
+            int* test;
+            test = genereTabVisuLane(map->lane);
             tab->tab = test;
             tab->next = NULL;
             if(map->next != NULL){

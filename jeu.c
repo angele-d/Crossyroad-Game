@@ -100,7 +100,7 @@ int main(void){
     SDL_Renderer *renderer = NULL;
     int statut = EXIT_FAILURE;
 
-    if(0 != SDL_Init(SDL_INIT_VIDEO))
+    if(0 < SDL_Init(SDL_INIT_VIDEO))
     {
         fprintf(stderr, "Erreur SDL_Init : %s", SDL_GetError());
         goto Quit;
@@ -149,11 +149,12 @@ int main(void){
     TabVisu* tab = createVisu();
     tab = genereTabVisuMap(map, tab);
     int routeEnCours = 0;
-    Map* mapIntermediaire;
-    TabVisu* tabIntermediaire;
+    Map* mapIntermediaire = map; // A initialiser INITIALISATIONNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN
+    TabVisu* tabIntermediaire = tab; // A initialiser
     Lane* lane;
     int* tabVisuInt;
 
+    
     while(!leavePage){
         // Nettoie la page avant de faire apparaître le reste
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
@@ -165,7 +166,7 @@ int main(void){
             tab = genereTabVisuMap(map, tab);
             i=300;
         }
-
+        printf("aaaaaaaaaa\n");
         // Céer les multiples bandes de la map
 
         for(int j=0;j<15;j++){
@@ -204,8 +205,8 @@ int main(void){
                     printf("oui lane = b ?");
                     lanesSdlRondins(renderer, i, j, texture_eau, lane);
             }
-            mapIntermediaire = mapIntermediaire->next;
-            tabIntermediaire = tabIntermediaire->next;
+            //mapIntermediaire = mapIntermediaire->next;  PROBLEMEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+            //tabIntermediaire = tabIntermediaire->next;
         }
 
         // Fait bouger le poulet avec le fond

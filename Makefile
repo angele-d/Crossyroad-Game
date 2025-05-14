@@ -23,7 +23,7 @@ test_structures.o: Test/test_structures.c
 
 
 affichage: affichage.c
-	$(CC) affichage.c $(SDLFLAGS) $(IMA) $(FL) -o affichage
+	$(CC) affichage.c $(SDLFLAGS) $(IMA) $(FL) $(CFLAGS) -o affichage
 
 
 terminal: terminal.c structures.o lanes.o
