@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
-#include "IA.h"
+#include "../IA.h"
 
 int main(void){
     Map* map = startMap(15);

@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "lanes.h"
+#include "../lanes.h"
 
 Map* init3LanesToMap(void){
     Map* map = createMap();

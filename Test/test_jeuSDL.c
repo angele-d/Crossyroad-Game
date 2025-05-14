@@ -2,9 +2,9 @@
 #include <SDL2/SDL_image.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include "lanes.h"
-#include "jeuSDL.h"
-#include "structures.h"
+#include "../lanes.h"
+#include "../jeuSDL.h"
+#include "../structures.h"
 
 int main(void){
     Map* map = startMap(15);
