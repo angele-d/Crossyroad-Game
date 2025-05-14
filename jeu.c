@@ -151,6 +151,8 @@ int main(void){
     int routeEnCours = 0;
     Map* mapIntermediaire;
     TabVisu* tabIntermediaire;
+    Lane* lane;
+    int* tabVisuInt;
 
     while(!leavePage){
         // Nettoie la page avant de faire apparaître le reste
@@ -166,13 +168,9 @@ int main(void){
 
         // Céer les multiples bandes de la map
 
-        mapIntermediaire = map;
-        tabIntermediaire = tab;
-        int* tabVisuInt;
-
         for(int j=0;j<15;j++){
-            Lane* lane = mapIntermediaire->lane; // doit prendre la j-ième lane de la map
-            tabVisuInt = tabIntermediaire->tab;
+            lane = laneY(map, 15-j); // doit prendre la j-ième lane de la map
+            tabVisuInt = TabVisuY(tab, 15-j);
             switch(lane->type){
                 case('p'):
                     laneSdlHerbe(renderer, i, j, texture_herbe_fleurie, texture_herbe, texture_caillou, texture_arbre, texture_souche, tabVisuInt);
@@ -203,6 +201,7 @@ int main(void){
                         }
                     }
                 case('b'):
+                    printf("oui lane = b ?");
                     lanesSdlRondins(renderer, i, j, texture_eau, lane);
             }
             mapIntermediaire = mapIntermediaire->next;
@@ -253,7 +252,6 @@ int main(void){
     }
     // Une fois qu'on a appuyé sur Echap
 Quit:
-    removeTabVisu(tab);
     removeMap(map);
     if (texture != NULL) {
         SDL_DestroyTexture(texture);

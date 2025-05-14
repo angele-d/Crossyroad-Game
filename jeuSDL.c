@@ -19,6 +19,14 @@ void removeTabVisu(TabVisu* tab){
     }
 }
 
+int* TabVisuY(TabVisu* tab, int y){
+    while(y>0){
+        tab = tab -> next;
+        y--;
+    }
+    return tab -> tab;
+}
+
 TabVisu* genereTabVisuMap(Map* map, TabVisu* tab){
     if(map==NULL){
         return tab;
@@ -31,7 +39,6 @@ TabVisu* genereTabVisuMap(Map* map, TabVisu* tab){
             if(tab==NULL){
                 tab = malloc(sizeof(TabVisu));
             }
-            printf("%p",tab->tab);
             int* test = genereTabVisuLane(map->lane);
             tab->tab = test;
             if(map->next != NULL){
@@ -173,6 +180,18 @@ void laneSdlHerbe(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_her
 }
 
 SDL_Rect genereRect(int i, int j, int k){
-    SDL_Rect rect = {4000+i-j*270-k*50,-800+500-i+k*100+j*100,315,315};
+    SDL_Rect rect = {4000+i-j*270-k*120,-800+500-i+k*50,300,450};
     return rect;
 }
+
+// {2500+1500+i-j*270-(15-j)*135,-100-700+500-i-(15-j)*90,3000,3000} -> celui qui marche avec tiles.png
+// ou
+// {4000-2000+i-j*270-k*50,-800+400+500-i+k*100+j*100,315,315}
+// ou
+//{4000+i-j*270-k*120,-800+500-i+k*50,300,450} -> ce qui marche dans test = epilepsie
+
+// à faire : 
+// inverser l'ordre des k (au lieu de faire de 0 à viewlenght -1, faire de viewlenght-1 à 0) (pour peintre)
+//gérer la position de départ des lanes
+// OMG mais POURQUOI y'a que de la punaise d'eau et des arbres ??
+

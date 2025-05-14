@@ -13,6 +13,8 @@ typedef struct tabVisu{
 
 void removeTabVisu(TabVisu* tab);
 
+int* TabVisuY(TabVisu* tab, int y);
+
 TabVisu* genereTabVisuMap(Map* map, TabVisu* tab);
 
 int* genereTabVisuLane(Lane* lane);
