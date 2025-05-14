@@ -136,7 +136,7 @@ int main(void){
     SDL_Texture* texture_route_milieu2 = IMG_LoadTexture(renderer, "sprites/route_milieu_2.png");
     SDL_Texture* texture_route_milieu3 = IMG_LoadTexture(renderer, "sprites/route_milieu_3.png");
     SDL_Texture* texture_route_fin = IMG_LoadTexture(renderer, "sprites/route_fin.png");
-    
+
     SDL_Rect cuisse_rect = {-200,-200,300,300};
     SDL_Event event;
     SDL_bool leavePage = SDL_FALSE;

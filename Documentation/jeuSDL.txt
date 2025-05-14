@@ -7,6 +7,15 @@ void removeTabVisu(TabVisu* tab){
         Free la tab mise en paramètre
 }
 
+int* TabVisuY(TabVisu* tab, int y){
+    :param entrée:
+        TabVisu* tab
+        int y
+    :param sortie:
+        int*
+    :description:
+        Renvoie la y-ième table de texture de la tab donnée en argument
+}
 
 genereTabVisuMap{
     :param entrée:
