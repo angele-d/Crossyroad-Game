@@ -15,6 +15,8 @@ void removeTabVisu(TabVisu* tab);
 
 TabVisu* createVisu(void);
 
+int* TabVisuY(TabVisu* tab, int y);
+
 TabVisu* genereTabVisuMap(Map* map, TabVisu* tab);
 
 int* genereTabVisuLane(Lane* lane);
