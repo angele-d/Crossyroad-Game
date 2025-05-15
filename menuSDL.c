@@ -159,6 +159,8 @@ int menuSDL(void){
 
     SDL_Event event;
     SDL_bool leavePage = SDL_FALSE;
+    int bruit_poulet = 0;
+    int bruit_map = 0;
 
     while(!leavePage){
 
@@ -184,8 +186,10 @@ int menuSDL(void){
                         break;
                     case 1:
                         Mix_PlayChannel(-1, play, 0);
-                        option(renderer,fondMenu,event);
-                        leavePage = SDL_TRUE;
+                        int* p = option(renderer,fondMenu,event, bruit_poulet, bruit_map);
+                        bruit_map = p[1];
+                        bruit_poulet = p[0];
+                        free(p);
                         break;
                     default:
                         if(2 <= buttonPressed && buttonPressed <= 9){
