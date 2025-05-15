@@ -11,7 +11,7 @@ typedef struct rectInfo{
 RectInfo allRects[25]; 
 #define LENALLRECTS 25
 int nbRects = 0;
-int purchasedIA[10] = {0,0,0,0,0,0,0,0,0,0};
+int purchasedIA[8] = {0,0,0,0,0,0,0,0};
 
 int checkRectAtPos(SDL_Point click);
 void addRect(SDL_Rect rect, SDL_Texture* texture);

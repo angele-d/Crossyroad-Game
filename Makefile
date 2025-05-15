@@ -33,8 +33,12 @@ terminal: terminal.c structures.o lanes.o
 jeu: jeu.c lanes.o jeuSDL.o structures.o
 	$(CC) jeu.c lanes.o jeuSDL.o structures.o $(SDLFLAGS) -lSDL2 $(IMA) $(FL) -o jeu
 
-menuSDL: menuSDL.c
-	$(CC) $(CFLAGS) menuSDL.c $(SDLFLAGS) -lSDL2 $(IMA) $(FL) $(MUS) -o menuSDL
+menuSDL: menuSDL.o option.o
+	$(CC) menuSDL.o option.o $(SDLFLAGS) -lSDL2 $(IMA) $(FL) $(MUS) -o menuSDL
+menuSDL.o:menuSDL.c option.h menuSDL.h
+	$(CC) -c $(CFLAGS) menuSDL.c option.h menuSDL.h
+option.o: option.c
+	$(CC) -c $(CFLAGS) option.c
 
 lanes: lanes.o structures.o
 	$(CC) $(FL) lanes.o structures.o -lm -o lanes

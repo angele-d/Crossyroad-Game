@@ -5,6 +5,7 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_mixer.h>
 #include "menuSDL.h"
+#include "option.h"
 
 int checkRectAtPos(SDL_Point click){
     /* Verifie quel "bouton" du menu a été pressé par la souris
@@ -43,10 +44,10 @@ void libereAllRects(void){
 
 void drawPurshasedIA(SDL_Renderer* renderer, int rendererHeight){
     int nbPurshasedIA = 0;
-    for(int i = 0; i < 10; i++){
+    for(int i = 0; i < 8; i++){
         for(int j = 1 ; j <= purchasedIA[i] ; j++){
             SDL_Rect rect = {20+110*(nbPurshasedIA%17),2*rendererHeight/3+110*(nbPurshasedIA/17),100,100};
-            SDL_RenderCopy(renderer,allRects[i+1].texture, NULL, &rect);
+            SDL_RenderCopy(renderer,allRects[i+2].texture, NULL, &rect);
             nbPurshasedIA += 1;
         }
     }
@@ -54,7 +55,7 @@ void drawPurshasedIA(SDL_Renderer* renderer, int rendererHeight){
 
 void makeIATextures(SDL_Renderer* renderer, int rendererWidth, int rendererHeight){
     SDL_Texture* IA = NULL;
-    for(int i = 0; i < 10; i++){ //10 poulets IA differents
+    for(int i = 0; i < 8; i++){ //8 poulets IA differents
         IA = IMG_LoadTexture(renderer,"templatesMenu/pouletIATEMP.png");
         if(NULL == IA){fprintf(stderr, "Erreur IMG_LoadTexture : %s", SDL_GetError());}
         else{
@@ -66,7 +67,7 @@ void makeIATextures(SDL_Renderer* renderer, int rendererWidth, int rendererHeigh
 
 void makeIADestroyTextures(SDL_Renderer* renderer, int rendererWidth, int rendererHeight){
     SDL_Texture* IADestroyer = NULL;
-    for(int i = 0; i < 10; i++){ //10 destroyers de poulet IA differents
+    for(int i = 0; i < 8; i++){ //8 destroyers de poulet IA differents
         IADestroyer = IMG_LoadTexture(renderer,"templatesMenu/IADestroyerTEMP.png");
         if(NULL == IADestroyer){fprintf(stderr, "Erreur IMG_LoadTexture : %s", SDL_GetError());}
         else{
@@ -84,6 +85,8 @@ int menuSDL(void){
     SDL_Renderer* renderer = NULL;
     SDL_Texture* fondMenu = NULL;
     SDL_Texture* buttonPlay = NULL;
+    SDL_Texture* buttonOption = NULL;
+    
 
     if (SDL_Init(SDL_INIT_AUDIO) < 0) {
         printf("Erreur SDL_Init : %s\n", SDL_GetError());
@@ -138,11 +141,15 @@ int menuSDL(void){
     SDL_GetRendererOutputSize(renderer, &rendererWidth, &rendererHeight);
 
     buttonPlay = IMG_LoadTexture(renderer,"templatesMenu/bouttonStart.png");
+    buttonOption = IMG_LoadTexture(renderer, "templatesMenu/option.png");
     if(NULL == buttonPlay)
     {fprintf(stderr, "Erreur IMG_LoadTexture : %s", SDL_GetError());
         goto Quit;}
     SDL_Rect rectPlay = {(rendererWidth-500)/2,150,500,100};
     addRect(rectPlay,buttonPlay);
+
+    SDL_Rect rectOption = {(rendererWidth-400)/2,800,400,100};
+    addRect(rectOption,buttonOption);
 
     //Achat de pouletos
     makeIATextures(renderer,rendererWidth,rendererHeight);
@@ -175,17 +182,22 @@ int menuSDL(void){
                         printf("Lancement de partie\n");
                         leavePage = SDL_TRUE;
                         break;
+                    case 1:
+                        Mix_PlayChannel(-1, play, 0);
+                        option(renderer,fondMenu,event);
+                        leavePage = SDL_TRUE;
+                        break;
                     default:
-                        if(1 <= buttonPressed && buttonPressed <= 10){
+                        if(2 <= buttonPressed && buttonPressed <= 9){
                             Mix_PlayChannel(-1, bip, 0);
                             printf("Add poulet de niveau %d\n",buttonPressed);
-                            purchasedIA[buttonPressed-1] += 1;
+                            purchasedIA[buttonPressed-2] += 1;
                         }
-                        if(11 <= buttonPressed && buttonPressed <= 20){
+                        if(10 <= buttonPressed && buttonPressed <= 17){
                             Mix_PlayChannel(-1, bip, 0);
                             printf("Remove poulet de niveau %d\n",buttonPressed);
-                            if(purchasedIA[buttonPressed-10-1]>0) 
-                                purchasedIA[buttonPressed-10-1] -= 1;
+                            if(purchasedIA[buttonPressed-8-2]>0) 
+                                purchasedIA[buttonPressed-8-2] -= 1;
                         }
                         break;
                 }
