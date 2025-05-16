@@ -203,7 +203,13 @@ int* dijkstra (Map* map, int Xpoulet, int Ypoulet){
         case_dijkstra* parcours = case_prio(tab, index);
     }
     
-
-    
-
+    case_dijkstra* next = parcours->pre;
+    while(next->y != newYpoulet){
+        parcours = next;
+        next = parcours->pre;
+    }
+    int* sortie = malloc(sizeof(int)*2);
+    sortie[0] = parcours->x;
+    sortie[1] = parcours->y + Ypoulet;
+    return sortie;
 }
