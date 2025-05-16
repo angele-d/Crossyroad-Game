@@ -1,3 +1,7 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdbool.h>
+#include "lanes.h"
 case_dijkstra* create_case(int x, int y, int prio, case_dijkstra* pre, bool vu){
     case_dijkstra* case= malloc(sizeof(case_dijkstra));
     case->x = x;
