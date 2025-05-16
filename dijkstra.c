@@ -1,3 +1,86 @@
+case_dijkstra* create_case(int x, int y, int prio, case_dijkstra* pre, bool vu){
+    case_dijkstra* case= malloc(sizeof(case_dijkstra));
+    case->x = x;
+    case->y = y;
+    case->prio = prio;
+    case->pre = pre;
+    case->vu = vu;
+    return case;
+}
+
+
+bool death(map* map, x,y){
+    x = x*10;
+    Lane* lane = laneY(map,y);
+    // Vérifie si le poulet est sorti à droite ou à gauche de la map (il ne peut sortir qu'à cause d'un rondin)
+    if(x < 30 || x > 110){
+        return true;
+    }
+    // Vérifie que le poulet n'est pas en dessous d'une voiture
+    if(lane->type == 'r'){
+        bool* tab = lane->coords;
+        int len = lane->lenObstacle;
+        for(int i = 0; i< 15; i++){
+            if(tab[i] != -1.){
+                // Si représentation change en fonction du sens de la voiture
+                if(lane->direction){
+                    // Vérifie s'il y a une collision poulet/voiture
+                    if(x < tab[i] && x > (tab[i] -10*len)){
+                    return true;
+                }
+                }
+                else{
+                    if(x > tab[i] && x < (tab[i] -10*len)){
+                    return true;
+                }
+                
+            }
+        }
+    }
+    // Vérifie que le poulet ne saute pas dans l'eau en ratant un rondin
+    else if(lane->type== 'b'){
+        bool* tab = lane->coords;
+        int len = lane->lenObstacle;
+        int mort = 0;
+        for(int i = 0; i< 15; i++){
+            if(tab[i] != -1.){
+                // Si représentation change en fonction du sens du rondin
+                if(lane->direction){
+                // Regarde si il existe un rondin où le poulet est dessus
+                    if(x < tab[i] && x > (tab[i] -10*len)){
+                        mort=1;
+                    }
+                }
+                else{
+                    if(x > tab[i] && x < (tab[i] -10*len)){
+                        mort=1;
+                    }
+                }
+                
+            }
+        }
+        // S'il n'y a pas de rondins
+        if(mort==0){
+            return true;
+        }
+    }
+    // Vérifie que le poulet va sur un lilypad et pas dans l'eau
+    else if(lane->type == 'l'){
+        bool* obstacle = lane->obstacle;
+        if(!obstacle[poulet->tile]){
+            return true;
+        }
+    }
+    // Vérifie que le poulet ne se prend pas un train
+    else if(lane->type == 't'){
+        if(lane->coords[0] >= 0.){
+            return true;
+        }
+    }
+}
+return false;
+}
+
 case_dijkstra* case_prio(case_dijkstra** tab, int* index){
     int min = INF;
     case_dijkstra* sortie;
@@ -7,11 +90,11 @@ case_dijkstra* case_prio(case_dijkstra** tab, int* index){
             min = sortie->prio;
         }
     }
-    sortie->vu = true;
+    sortie->vu = true; // On ne reprendra jamais la case
     return sortie;
 }
 
-void empilage(case_dijkstra** tab, int* index, case_dijkstra* parcours){
+void empilage(case_dijkstra** tab, int* index, case_dijkstra* parcours,map* map){
     bool seen_up = false;
     bool seen_right = false;
     bool seen_left = false; 
@@ -40,13 +123,44 @@ void empilage(case_dijkstra** tab, int* index, case_dijkstra* parcours){
         }
     }
     // Maintenant on empile les nouvelles cases
+    if(!seen_up){
+        *i = *i +1;
+        if(death(map,parcours->x,parcours->y +1)){
+            tab[*i] =create_case(parcours->x,parcours->y+1, INF, parcours,false);
+        }
+        else{
+            tab[*i] =create_case(parcours->x,parcours->y+1, parcours->prio +1, parcours,false);
+        }
+
+    }
+    if(!seen_left){
+        *i = *i +1;
+        if(death(map,parcours->x -1,parcours->y)){
+            tab[*i] =create_case(parcours->x-1,parcours->y, INF, parcours,false);
+        }
+        else{
+            tab[*i] =create_case(parcours->x-1,parcours->y, parcours->prio +1, parcours,false);
+        }
+
+    }
+    if(!seen_right){
+        *i = *i +1;
+        if(death(map,parcours->x+1,parcours->y)){
+            tab[*i] =create_case(parcours->x+1,parcours->y, INF, parcours,false);
+        }
+    }
+    else{
+            tab[*i] =create_case(parcours->x+1,parcours->y, parcours->prio +1, parcours,false);
+    }
 }
+
 int* dijkstra (Map* map, int Xpoulet, int Ypoulet){
     int* coordsReturn = malloc(sizeof(int)*2);
 
     // L'IA ne sera pas capable de revenir en arrière, on prendra donc la lane a partir de Y.
     Map* map = mapY(map,Ypoulet);
     int newYpoulet = 0;
+    int yObjectif = 0;
     Map* mapparcour = map;
 
     //Il nous faut maintenant définir un objectif pour l'algorithme de dijkstra, le but sera d'atteindre une prairie sécurisée.
@@ -54,13 +168,16 @@ int* dijkstra (Map* map, int Xpoulet, int Ypoulet){
     // * Durant le parcours, lorsque j'aurais la fonction pour copier la map, on updatera la map de tempsreflexionIA a chaque itération de parcours 
     while(mapparcour->lane->type == 'p'){
         mapparcour = mapparcour->next;
+        yObjectif++;
     }
     while(mapparcour->lane->type != 'p'){
         mapparcour = mapparcour->next;
+        yObjectif++;
     }
     //Pour éviter que le poulet reste coincé, on veut arriver à la FIN de la prochaine prairie sécurisé.
     while(mapparcour->next->lane->type == 'p'){
         mapparcour =mapparcour->next;
+        yObjectif++
     }
     laneObjectif = mapparcour->lane;
 
@@ -79,16 +196,11 @@ int* dijkstra (Map* map, int Xpoulet, int Ypoulet){
     int* index = malloc(sizeof(int)); //? Indice de la première place libre du tableau.
     *int = 0;
 
-    tab[0] = malloc(sizeof(case_dijkstra));
-    tab[0]->x = xPoulet;
-    tab[0]->y = newYpoulet;
-    tab[0]->prio = 0;
-    tab[0]->pre = NULL;
-    tab[0]->vu = false;
-
-    while(COND){
+    tab[0] = create_case(Xpoulet,newYpoulet,0,NULL, false);
+    case_dijkstra* parcours = case_prio(tab, index);
+    while(parcours->y != yObjectif){
+        empilage(tab,index,parcours,mapparcour);
         case_dijkstra* parcours = case_prio(tab, index);
-        
     }
     
 
