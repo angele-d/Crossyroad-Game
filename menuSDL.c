@@ -170,6 +170,7 @@ int menuSDL(void){
         drawRects(renderer);
         drawPurshasedIA(renderer,rendererHeight);
 
+        SDL_FlushEvent(SDL_MOUSEMOTION);
         SDL_PollEvent(&event);
         // Pour pouvoir quitter avec Echap
         if(event.type == SDL_QUIT || event.key.keysym.sym == SDLK_ESCAPE)
