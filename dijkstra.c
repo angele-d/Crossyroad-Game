@@ -2,6 +2,8 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include "lanes.h"
+
+//Crée un case_dijkstra, la structure de donnée utilisée pour facilité l'algorithme
 case_dijkstra* create_case(int x, int y, int prio, case_dijkstra* pre, bool vu){
     case_dijkstra* case= malloc(sizeof(case_dijkstra));
     case->x = x;
@@ -12,7 +14,7 @@ case_dijkstra* create_case(int x, int y, int prio, case_dijkstra* pre, bool vu){
     return case;
 }
 
-
+//Regarde si la case x,y de la map map amène à la mort
 bool death(map* map, x,y){
     x = x*10;
     Lane* lane = laneY(map,y);
@@ -85,6 +87,7 @@ bool death(map* map, x,y){
 return false;
 }
 
+//Donne la case la plus prioritaire du tableau, et la marque
 case_dijkstra* case_prio(case_dijkstra** tab, int* index){
     int min = INF;
     case_dijkstra* sortie;
@@ -98,6 +101,7 @@ case_dijkstra* case_prio(case_dijkstra** tab, int* index){
     return sortie;
 }
 
+//Empile les futurs voisins de case_dijkstra, ou met leur distance à jour.
 void empilage(case_dijkstra** tab, int* index, case_dijkstra* parcours,map* map){
     bool seen_up = false;
     bool seen_right = false;
@@ -158,6 +162,7 @@ void empilage(case_dijkstra** tab, int* index, case_dijkstra* parcours,map* map)
     }
 }
 
+// Algorithme de dijkstra adapté au Crossy Road
 int* dijkstra (Map* map, int Xpoulet, int Ypoulet){
     int* coordsReturn = malloc(sizeof(int)*2);
 
@@ -199,14 +204,14 @@ int* dijkstra (Map* map, int Xpoulet, int Ypoulet){
     case_dijkstra** tab = malloc(sizeof(case_dijkstra*)*MAXRECHERCHE);
     int* index = malloc(sizeof(int)); //? Indice de la première place libre du tableau.
     *int = 0;
-
     tab[0] = create_case(Xpoulet,newYpoulet,0,NULL, false);
     case_dijkstra* parcours = case_prio(tab, index);
-    while(parcours->y != yObjectif){
+    while(parcours->y != yObjectif){ //Les étapes de la boulce principale de l'algorithme
         empilage(tab,index,parcours,mapparcour);
         case_dijkstra* parcours = case_prio(tab, index);
     }
     
+    // On parcours maintenant le parcours en arrière pour trouver le premier coup de ce chemin optimal
     case_dijkstra* next = parcours->pre;
     while(next->y != newYpoulet){
         parcours = next;
@@ -215,5 +220,6 @@ int* dijkstra (Map* map, int Xpoulet, int Ypoulet){
     int* sortie = malloc(sizeof(int)*2);
     sortie[0] = parcours->x;
     sortie[1] = parcours->y + Ypoulet;
+    // On renvoie les coordonnées de ce coup
     return sortie;
 }
