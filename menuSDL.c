@@ -187,10 +187,12 @@ int menuSDL(void){
                         break;
                     case 1:
                         Mix_PlayChannel(-1, play, 0);
+                        Mix_VolumeChunk(musique, 20);
                         int* p = option(renderer,fondMenu,event, bruit_poulet, bruit_map);
                         bruit_map = p[1];
                         bruit_poulet = p[0];
                         free(p);
+                        Mix_VolumeChunk(musique, 128);
                         break;
                     default:
                         if(2 <= buttonPressed && buttonPressed <= 9){

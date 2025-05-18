@@ -5,11 +5,40 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_mixer.h>
 
+int dedans(SDL_Point click, SDL_Rect* list){
+    for(int i = 0 ; i < 9 ; i++){
+        if(SDL_PointInRect(&click, &list[i])){
+            return i;
+        }
+    }
+    return 0;
+}
+
 int* option(SDL_Renderer* renderer, SDL_Texture* fondMenu,SDL_Event event, int bruit_poulet,int bruit_map){
-    int leave = 0;
-    int* p = malloc(sizeof(int)*2);
+    Mix_Chunk *boing1 = Mix_LoadWAV("Musique/boing1.wav");
+    Mix_Chunk *boing2 = Mix_LoadWAV("Musique/boing2.wav");
+    Mix_Chunk *boing3 = Mix_LoadWAV("Musique/boing3.wav");
+    Mix_Chunk *map1 = Mix_LoadWAV("Musique/map1.wav");
+    Mix_Chunk *map2 = Mix_LoadWAV("Musique/map2.wav");
+    Mix_Chunk *map3 = Mix_LoadWAV("Musique/map3.wav");
+    SDL_Texture* text = IMG_LoadTexture(renderer, "templatesMenu/option.png");
+    SDL_Rect* rect_list = malloc(sizeof(SDL_Rect)*9);
     SDL_RenderClear(renderer);
     SDL_RenderCopy(renderer,fondMenu,NULL,NULL);
+    for(int i = 0 ; i < 8 ; i++){
+        if(i<4){
+            *(rect_list + i) = (SDL_Rect){500 + i*300,400,200,100};
+        }
+        else{
+            *(rect_list + i) = (SDL_Rect){500 + (i-4)*300,700,200,100};
+        }
+        SDL_RenderCopy(renderer,text, NULL, &rect_list[i]);
+    }
+    *(rect_list + 8) = (SDL_Rect){800,900,200,100};
+    SDL_RenderCopy(renderer,text, NULL, &rect_list[8]);
+    int leave = 0;
+    int canals;
+    int* p = malloc(sizeof(int)*2);
     SDL_RenderPresent(renderer);
     while(leave == 0){
         SDL_PollEvent(&event);
@@ -17,11 +46,57 @@ int* option(SDL_Renderer* renderer, SDL_Texture* fondMenu,SDL_Event event, int b
             leave = 1;
         if(event.type == SDL_MOUSEBUTTONDOWN){//Bouton de la souris pressee
             if(event.button.button == SDL_BUTTON_LEFT && event.button.state == SDL_PRESSED){
-                leave = 1;
+                SDL_Point click = {event.button.x,event.button.y};
+                Mix_HaltChannel(canals);
+                switch (dedans(click,rect_list)){
+                case 0:
+                    canals = Mix_PlayChannel(-1, boing1, 0);
+                    bruit_poulet = 1;
+                    break;
+                case 1:
+                    canals = Mix_PlayChannel(-1, boing2, 0);
+                    bruit_poulet = 2;
+                    break;
+                case 2:
+                    canals = Mix_PlayChannel(-1, boing3, 0);
+                    bruit_poulet = 3;
+                    break;
+                case 3: // Pas de son pour le poulet qui se déplace
+                    bruit_poulet = 0;
+                    break;
+                case 4:
+                    canals = Mix_PlayChannel(-1, map1, 0);
+                    bruit_map = 1;
+                    break;
+                case 5:
+                    canals = Mix_PlayChannel(-1, map2, 0);
+                    bruit_map = 2;
+                    break;
+                case 6:
+                    canals = Mix_PlayChannel(-1, map3, 0);
+                    bruit_map = 3;
+                    break;
+                case 7: // Pas de son de fond
+                    bruit_map = 0;
+                    break;
+                case 8:
+                    leave = 1;
+                    break;
+                default:
+                    break;
+                }
             }
         }
     }
     *p = bruit_poulet;
     *(p+1) = bruit_map;
+    Mix_FreeChunk(boing1);
+    Mix_FreeChunk(boing2);
+    Mix_FreeChunk(boing3);
+    Mix_FreeChunk(map1);
+    Mix_FreeChunk(map2);
+    Mix_FreeChunk(map3);
+    SDL_DestroyTexture(text);
+    free(rect_list);
     return p;
 }
