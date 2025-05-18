@@ -149,7 +149,7 @@ int main(void){
     TabVisu* tab = createVisu();
     tab = genereTabVisuMap(map, tab);
     int routeEnCours = 0;
-    Map* mapIntermediaire = map; // A initialiser INITIALISATIONNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN
+    Map* mapIntermediaire = mapCopy(map); // A initialiser INITIALISATIONNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN
     TabVisu* tabIntermediaire = tab; // A initialiser
     Lane* lane;
     int* tabVisuInt;
@@ -166,7 +166,6 @@ int main(void){
             tab = genereTabVisuMap(map, tab);
             i=300;
         }
-        printf("aaaaaaaaaa\n");
         // Céer les multiples bandes de la map
 
         for(int j=0;j<15;j++){
@@ -202,11 +201,10 @@ int main(void){
                         }
                     }
                 case('b'):
-                    printf("oui lane = b ?");
                     lanesSdlRondins(renderer, i, j, texture_eau, lane);
             }
-            //mapIntermediaire = mapIntermediaire->next;  PROBLEMEEEEEEEEEEEEEEEEEEEEEEEEEEEE
-            //tabIntermediaire = tabIntermediaire->next;
+            // mapIntermediaire = mapIntermediaire->next;  // PROBLEMEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+            // tabIntermediaire = tabIntermediaire->next;
         }
 
         // Fait bouger le poulet avec le fond
@@ -253,6 +251,9 @@ int main(void){
     }
     // Une fois qu'on a appuyé sur Echap
 Quit:
+    removeTabVisu(tabIntermediaire);
+    // removeTabVisu(tab);
+    removeMap(mapIntermediaire);
     removeMap(map);
     if (texture != NULL) {
         SDL_DestroyTexture(texture);
