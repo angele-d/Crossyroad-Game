@@ -33,12 +33,14 @@ terminal: terminal.c structures.o lanes.o
 jeu: jeu.c lanes.o jeuSDL.o structures.o
 	$(CC) jeu.c lanes.o jeuSDL.o structures.o $(SDLFLAGS) -lSDL2 $(IMA) $(FL) -o jeu
 
-menuSDL: menuSDL.o option.o
-	$(CC) menuSDL.o option.o $(SDLFLAGS) -lSDL2 $(IMA) $(FL) $(MUS) -o menuSDL
+test_menuSDL: menuSDL.o test_menuSDL.o option.o
+	$(CC) menuSDL.o test_menuSDL.o option.o $(SDLFLAGS) -lSDL2 $(IMA) $(FL) $(MUS) -o test_menuSDL
 menuSDL.o:menuSDL.c option.h menuSDL.h
 	$(CC) -c $(CFLAGS) menuSDL.c option.h menuSDL.h
 option.o: option.c
 	$(CC) -c $(CFLAGS) option.c
+test_menuSDL.o: Test/test_menuSDL.c
+	$(CC) -c $(CFLAGS) Test/test_menuSDL.c
 
 lanes: lanes.o structures.o
 	$(CC) $(FL) lanes.o structures.o -lm -o lanes
@@ -74,8 +76,7 @@ run_terminal:
 	./terminal
 run_jeu:
 	./jeu
-run_menuSDL:
-	./menuSDL
+
 run_lanes:
 	./lanes
 
@@ -87,6 +88,8 @@ run_test_IA: test_IA
 	./test_IA
 run_test_jeuSDL: test_jeuSDL
 	./test_jeuSDL
+run_test_menuSDL: test_menuSDL
+	./test_menuSDL
 
 clean:
-	rm -f structures test_IA affichage jeu menuSDL terminal test_structures test_lanes IA jeuSDL *.o *.h.pch *.h.gch test_jeuSDL
+	rm -f structures test_IA affichage jeu menuSDL test_menuSDL terminal test_structures test_lanes IA jeuSDL *.o *.h.pch *.h.gch test_jeuSDL

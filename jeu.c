@@ -5,6 +5,7 @@
 #include <time.h>
 #include "lanes.h"
 #include "jeuSDL.h"
+#include "menuSDL.h"
 
 void test(SDL_Renderer *renderer,int i, int j ,SDL_Texture *texture_herbe, SDL_Texture* texture_herbe_fleurie, SDL_Texture* texture_souche ,SDL_Texture* texture_arbre, SDL_Texture* texture_caillou){
     // Créer un rectangle pour mettre l'image du fond dedans
@@ -99,7 +100,7 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
     
     int statut = EXIT_SUCCESS;
     // Créer ce qui va nous permettre de dessiner et d'agir sur la fenêtre
-    renderer = SDL_CreateRenderer(window, -1,SDL_RENDERER_PRESENTVSYNC);
+    
 
     SDL_Texture* texture = IMG_LoadTexture(renderer, "tiles.png");
     SDL_Texture* cuisse = IMG_LoadTexture(renderer, "sprites/cuisse.png");
@@ -265,14 +266,25 @@ int main(void){
         goto Quit;
     }
     SDL_Window* window = SDL_CreateWindow("Jeu de le poulet", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 800, 600, SDL_WINDOW_FULLSCREEN_DESKTOP | SDL_WINDOW_SHOWN);
-
     if(NULL == window)
     {
         fprintf(stderr, "Erreur SDL_CreateWindow : %s", SDL_GetError());
         goto Quit;
     }
+    renderer = SDL_CreateRenderer(window, -1,SDL_RENDERER_PRESENTVSYNC);
+    if(NULL == renderer)
+    {
+        fprintf(stderr, "Erreur SDL_CreateRenderer : %s", SDL_GetError());
+        statut = EXIT_FAILURE;
+        goto Quit;
+    }
      
     statut = EXIT_SUCCESS;
+
+    //Lancement du menu
+
+
+    //Lancement du jeu !
     if (mainGame(window, renderer) == EXIT_FAILURE){
         fprintf(stderr,"Erreur dans mainGame : %s", SDL_GetError());
         goto Quit;

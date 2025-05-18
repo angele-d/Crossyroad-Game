@@ -7,6 +7,10 @@
 #include "menuSDL.h"
 #include "option.h"
 
+int nbRects = 0;
+int purchasedIA[8] = {0,0,0,0,0,0,0,0};
+RectInfo allRects[25];
+
 int checkRectAtPos(SDL_Point click){
     /* Verifie quel "bouton" du menu a été pressé par la souris
     Jouer: 0
@@ -77,12 +81,10 @@ void makeIADestroyTextures(SDL_Renderer* renderer, int rendererWidth, int render
     }
 }
 
-int menuSDL(void){
-
+int menuSDL(SDL_Window* window, SDL_Renderer* renderer){
+    int statut = EXIT_SUCCESS;
     //Initialisation
-    int statut = EXIT_FAILURE;
-    SDL_Window* window = NULL;
-    SDL_Renderer* renderer = NULL;
+    
     SDL_Texture* fondMenu = NULL;
     SDL_Texture* buttonPlay = NULL;
     SDL_Texture* buttonOption = NULL;
@@ -90,47 +92,35 @@ int menuSDL(void){
 
     if (SDL_Init(SDL_INIT_AUDIO) < 0) {
         printf("Erreur SDL_Init : %s\n", SDL_GetError());
-        return 1;
+        return EXIT_FAILURE;
+    }
+    if (Mix_Init(MIX_INIT_MP3 | MIX_INIT_OGG) == 0) {
+        printf("Erreur Mix_Init : %s\n", Mix_GetError());
+        SDL_Quit();
+        return EXIT_FAILURE;
     }
     if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0) {
         printf("Erreur Mix_OpenAudio : %s\n", Mix_GetError());
         SDL_Quit();
-        return 1;
+        return EXIT_FAILURE;
     }
     Mix_Chunk *musique = Mix_LoadWAV("Musique/Detente.wav");
     Mix_Chunk *bip = Mix_LoadWAV("Musique/bip.wav");
     Mix_Chunk *play = Mix_LoadWAV("Musique/play.wav");
+    if (!musique || !bip || !play) {
+        printf("Erreur chargement son : %s\n", Mix_GetError());
+        statut = EXIT_FAILURE;
+        goto Quit;
+    }
     // Boucle infinie
     int canal = Mix_PlayChannel(-1, musique, -1);
     // Mix_HaltChannel(canal);
-    
-    if(0 != SDL_Init(SDL_INIT_VIDEO))
-    {
-        fprintf(stderr, "Erreur SDL_Init : %s", SDL_GetError());
-        goto Quit;
-    }
-    
-    window = SDL_CreateWindow("Jeu de le poulet", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 800, 600, SDL_WINDOW_FULLSCREEN_DESKTOP | SDL_WINDOW_SHOWN);
-    if(NULL == window)
-    {
-        fprintf(stderr, "Erreur SDL_CreateWindow : %s", SDL_GetError());
-        goto Quit;
-    }
-    
-
-    statut = EXIT_SUCCESS;
-
-    renderer = SDL_CreateRenderer(window, -1,SDL_RENDERER_PRESENTVSYNC);
-    if(NULL == renderer)
-    {
-        fprintf(stderr, "Erreur SDL_CreateRenderer : %s", SDL_GetError());
-        goto Quit;
-    }
 
     fondMenu = IMG_LoadTexture(renderer, "templatesMenu/fondMenuTEMP.png");
     if(NULL == fondMenu)
     {
         fprintf(stderr, "Erreur IMG_LoadTexture : %s", SDL_GetError());
+        statut = EXIT_FAILURE;
         goto Quit;
     }
     SDL_SetTextureBlendMode(fondMenu, SDL_BLENDMODE_BLEND);
@@ -142,9 +132,16 @@ int menuSDL(void){
 
     buttonPlay = IMG_LoadTexture(renderer,"templatesMenu/bouttonStart.png");
     buttonOption = IMG_LoadTexture(renderer, "templatesMenu/option.png");
-    if(NULL == buttonPlay)
-    {fprintf(stderr, "Erreur IMG_LoadTexture : %s", SDL_GetError());
-        goto Quit;}
+    if(NULL == buttonPlay){
+        fprintf(stderr, "Erreur IMG_LoadTexture : %s", SDL_GetError());
+        statut = EXIT_FAILURE;
+        goto Quit;
+    }
+    if(NULL == buttonOption){
+        fprintf(stderr, "Erreur IMG_LoadTexture : %s", SDL_GetError());
+        statut = EXIT_FAILURE;
+        goto Quit;
+    }
     SDL_Rect rectPlay = {(rendererWidth-500)/2,150,500,100};
     addRect(rectPlay,buttonPlay);
 
@@ -215,23 +212,22 @@ int menuSDL(void){
     }
 
 Quit:
+    Mix_HaltChannel(-1);
     Mix_FreeChunk(musique);
     Mix_FreeChunk(bip);
     Mix_FreeChunk(play);
     Mix_CloseAudio();
     libereAllRects();
+    if (buttonOption) SDL_DestroyTexture(buttonOption);
+    if (buttonPlay) SDL_DestroyTexture(buttonPlay);
     if(NULL != fondMenu)
         SDL_DestroyTexture(fondMenu);
     if(NULL != renderer)
         SDL_DestroyRenderer(renderer);
     if(NULL != window)
         SDL_DestroyWindow(window);
+    Mix_Quit();
     SDL_Quit();
+    IMG_Quit();
     return statut;
-}
-
-
-int main(void){
-    menuSDL();
-    return 0;
 }
