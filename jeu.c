@@ -94,26 +94,10 @@ int* deplacement(SDL_Renderer *renderer, int sens, int* coord,SDL_Texture *cuiss
     return coord;
 }
 
-int main(void){
+int mainGame(SDL_Window* window, SDL_Renderer* renderer){
     srand(time(NULL));
-    // Initialise la fenêtre
-    SDL_Renderer *renderer = NULL;
-    int statut = EXIT_FAILURE;
-
-    if(0 < SDL_Init(SDL_INIT_VIDEO))
-    {
-        fprintf(stderr, "Erreur SDL_Init : %s", SDL_GetError());
-        goto Quit;
-    }
-    SDL_Window* window = SDL_CreateWindow("Jeu de le poulet", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 800, 600, SDL_WINDOW_FULLSCREEN_DESKTOP | SDL_WINDOW_SHOWN);
-
-    if(NULL == window)
-    {
-        fprintf(stderr, "Erreur SDL_CreateWindow : %s", SDL_GetError());
-        goto Quit;
-    }
-     
-    statut = EXIT_SUCCESS;
+    
+    int statut = EXIT_SUCCESS;
     // Créer ce qui va nous permettre de dessiner et d'agir sur la fenêtre
     renderer = SDL_CreateRenderer(window, -1,SDL_RENDERER_PRESENTVSYNC);
 
@@ -266,5 +250,38 @@ Quit:
     if(NULL != window)
         SDL_DestroyWindow(window);
     SDL_Quit();
+    return statut;
+}
+
+
+int main(void){
+    // Initialise la fenêtre
+    SDL_Renderer *renderer = NULL;
+    int statut = EXIT_FAILURE;
+
+    if(0 < SDL_Init(SDL_INIT_VIDEO))
+    {
+        fprintf(stderr, "Erreur SDL_Init : %s", SDL_GetError());
+        goto Quit;
+    }
+    SDL_Window* window = SDL_CreateWindow("Jeu de le poulet", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 800, 600, SDL_WINDOW_FULLSCREEN_DESKTOP | SDL_WINDOW_SHOWN);
+
+    if(NULL == window)
+    {
+        fprintf(stderr, "Erreur SDL_CreateWindow : %s", SDL_GetError());
+        goto Quit;
+    }
+     
+    statut = EXIT_SUCCESS;
+    if (mainGame(window, renderer) == EXIT_FAILURE){
+        fprintf(stderr,"Erreur dans mainGame : %s", SDL_GetError());
+        goto Quit;
+    }
+
+Quit:
+    if(NULL != renderer)
+        SDL_DestroyRenderer(renderer);
+    if(NULL != window)
+        SDL_DestroyWindow(window);
     return statut;
 }
