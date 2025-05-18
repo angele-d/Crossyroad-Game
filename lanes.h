@@ -44,7 +44,7 @@ Map* mapCopy(Map* map);
 
 void avancement(Map* map);
 Lane* starterLane(void);
-Map* startMap(int nb);
+Map* startMap(int nbLanesPerMap);
 Map* fond_defil(Map* map, int score);
 
 #endif

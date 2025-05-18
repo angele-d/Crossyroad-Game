@@ -577,13 +577,13 @@ Lane* starterLane(void){
 }
 
 // Définit la map de départ avec nb lanes
-Map* startMap(int nb){
+Map* startMap(int nbLanesPerMap){
     Map* map = createMap();
     map = addLaneToMap(map,starterLane());
     map = addLaneToMap(map,starterLane());
     map = addLaneToMap(map,starterLane());
     int tempNbLanes = 3;
-    while (tempNbLanes < nb){
+    while (tempNbLanes < nbLanesPerMap){
         char nextLaneType = laneProba(map,0);
         switch (nextLaneType)
         {

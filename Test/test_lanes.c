@@ -58,11 +58,11 @@ int classicTest(void){
 
     Lane* laneStart = starterLane();
     printLane(laneStart);
-    /*
-    Map* mapStart = startMap();
+    
+    Map* mapStart = startMap(NbLanesPerMap);
     printMap(mapStart);
     
-    removeMap(mapStart);*/
+    removeMap(mapStart);
     removeMap(map);
     removeLane(lanec);
     removeLane(laneStart);
