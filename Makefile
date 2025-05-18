@@ -30,8 +30,8 @@ terminal: terminal.c structures.o lanes.o
 	$(CC) terminal.c $(NCUR) $(FL) $(CFLAGS) structures.o lanes.o -lm -o terminal
 
 
-jeu: jeu.c lanes.o jeuSDL.o structures.o
-	$(CC) jeu.c lanes.o jeuSDL.o structures.o $(SDLFLAGS) -lSDL2 $(IMA) $(FL) -o jeu
+jeu: jeu.c menuSDL.o option.o lanes.o jeuSDL.o structures.o
+	$(CC) jeu.c menuSDL.o option.o lanes.o jeuSDL.o structures.o $(SDLFLAGS) -lSDL2 $(IMA) $(FL) $(MUS) -o jeu
 
 test_menuSDL: menuSDL.o test_menuSDL.o option.o
 	$(CC) menuSDL.o test_menuSDL.o option.o $(SDLFLAGS) -lSDL2 $(IMA) $(FL) $(MUS) -o test_menuSDL

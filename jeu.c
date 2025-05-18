@@ -282,6 +282,13 @@ int main(void){
     statut = EXIT_SUCCESS;
 
     //Lancement du menu
+    
+    if (menuSDL(window, renderer) == EXIT_FAILURE){
+        fprintf(stderr, "Erreur dans menuSDL: %s", SDL_GetError());
+        goto Quit;
+    }
+    
+    printf("Menu closed \n");
 
 
     //Lancement du jeu !
@@ -295,5 +302,6 @@ Quit:
         SDL_DestroyRenderer(renderer);
     if(NULL != window)
         SDL_DestroyWindow(window);
+    SDL_Quit();
     return statut;
 }

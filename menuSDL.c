@@ -222,12 +222,6 @@ Quit:
     if (buttonPlay) SDL_DestroyTexture(buttonPlay);
     if(NULL != fondMenu)
         SDL_DestroyTexture(fondMenu);
-    if(NULL != renderer)
-        SDL_DestroyRenderer(renderer);
-    if(NULL != window)
-        SDL_DestroyWindow(window);
     Mix_Quit();
-    SDL_Quit();
-    IMG_Quit();
     return statut;
 }

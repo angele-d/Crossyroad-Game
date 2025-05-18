@@ -20,7 +20,7 @@ int main(void){
         fprintf(stderr, "Erreur SDL_CreateWindow : %s", SDL_GetError());
         goto Quit;
     }
-    
+
     renderer = SDL_CreateRenderer(window, -1,SDL_RENDERER_PRESENTVSYNC);
     if(NULL == renderer)
     {
@@ -43,5 +43,7 @@ Quit:
         SDL_DestroyRenderer(renderer);
     if(NULL != window)
         SDL_DestroyWindow(window);
+    SDL_Quit();
+    IMG_Quit();
     return statut;
 }
