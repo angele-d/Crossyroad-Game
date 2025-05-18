@@ -1,0 +1,32 @@
+État d’art d’algorithmes d’IA
+
+1. MinMax
+Principe :
+Visite de l’arbre de jeu pour faire remonter à la racine une valeur qui est
+calculée récursivement ainsi :
+Soit h heuristique,
+- Si p terminal : MinMax(p) = h(p)
+- Si p position du joueur : soit {o1,…,on} fils de p,
+MinMax(p) = max( MinMax(o1), ..., MinMax(on) )
+Avantage(s) :
+- Facilité d’implémentation
+- MinMax(p) = Meilleure valeur possible à partir de la position p en fonction de la map
+Inconvénient(s) :
+- Nécessite une fonction d’évaluation ( fonction rapide qui associe une
+évaluation de sa valeur par rapport à sa position )
+- Coût exponentiel
+________________________________________________________________
+2. Dijkstra
+Principe :
+- Attribue une distance initiale infinie à chaque nœud et une distance de 0 à la
+source
+- File de priorité :
+Sélectionne le nœud voisin non visité de + petite distance
+Mise à jour des distances calculées en passant par ce nœud
+Marquage des nœuds visités au fur et à mesure
+Avantage(s) :
+- Garantit le chemin le plus court et le plus optimisé
+- Meilleur que le Wave Algorithm
+Inconvénient(s) :
+- Peu adapté aux environnements dynamiques (il faut tout recommencer à
+chaque fois), coût fort

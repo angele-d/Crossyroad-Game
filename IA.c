@@ -207,9 +207,10 @@ int* IA_5(Map* map,int xPoulet, int yPoulet){int* coordsReturn = malloc(sizeof(i
     }
 
 // IA Min/Max
-int* IA_6(Map* map,int xPoulet, int yPoulet){
+int* IA_6(Map* map_o,int xPoulet, int yPoulet){
     // Recopier la map
-    Map* map2 = map;
+    Map* map = mapCopy(map_o);
+    Map* map2 = mapCopy(map_o);
     int a1;
     int b1;
     int c1;
@@ -339,6 +340,8 @@ int* IA_6(Map* map,int xPoulet, int yPoulet){
         coordsReturn[0]= xPoulet;
         coordsReturn[1]= yPoulet-1;
     }
+    removeMap(map);
+    removeMap(map2);
     return coordsReturn;
 }
 /*
