@@ -23,6 +23,12 @@ int* genereTabVisuLane(Lane* lane);
 
 TabVisu* majTabVisu(TabVisu* tab, Lane* lane);
 
+bool emptyTabVisu(TabVisu* tab);
+
+TabVisu* addTabToTabVisu(int* tab, TabVisu* tabVisu);
+
+TabVisu* tabVisuCopy(TabVisu* tab);
+
 int randomNb(int mod);
 
 void lanesSdlRondins(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_eau, Lane* lane);

@@ -111,6 +111,50 @@ TabVisu* majTabVisu(TabVisu* tab, Lane* lane){ // on ajoute la lane là, donc d'
     }
 }
 
+bool emptyTabVisu(TabVisu* tab){
+    return (tab==NULL) || (tab->tab == NULL && tab->next == NULL);
+}
+
+TabVisu* addTabToTabVisu(int* tab, TabVisu* tabVisu){
+    if (tabVisu != NULL && emptyTabVisu(tabVisu)){
+        tabVisu ->tab = tab;
+        return tabVisu;
+    }
+    TabVisu* res = createVisu();
+    res->next = tabVisu;
+    res->tab = tab;
+    return res;
+}
+
+TabVisu* tabVisuCopy(TabVisu* tab){
+    TabVisu* copiedTab = NULL;
+    TabVisu* current = tab;
+
+    while(!emptyTabVisu(current)){
+        int* tab = current->tab;
+        int* copiedInt = tabIntCopy(tab);
+        
+        copiedTab=addTabToTabVisu(copiedInt, copiedTab);
+        current=current->next;
+    }
+    // On remet dans le bon ordre
+    TabVisu* res = NULL;
+    current = copiedTab;
+
+    while(!emptyTabVisu(current)){
+        res = addTabToTabVisu(res, current->tab);
+        current = current->next;
+    }
+
+    while(!emptyTabVisu(copiedTab)){
+        TabVisu* tabFree = copiedTab;
+        copiedTab=copiedTab->next;
+        free(tabFree);
+    }
+    
+    return res;
+}
+
 int randomNb(int mod){
     int num=rand();
     return num%mod;
