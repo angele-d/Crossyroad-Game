@@ -39,7 +39,7 @@ void coordsToObstacle(Lane* lane);
 Lane* laneY(Map* map,int y);
 Map* mapY(Map* map,int y);
 bool* tabBoolCopy(bool* tab);
-int* tabIntCopy(int* tab, int size);
+int* tabIntCopy(int* tab);
 float* tabFloatCopy(float* tab);
 Map* mapCopy(Map* map);
 

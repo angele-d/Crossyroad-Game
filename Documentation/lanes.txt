@@ -143,7 +143,6 @@ laneY{
 int* tabBoolCopy{
     :param entrée:
         int* tab
-        int size
     :param sortie:
         int*
     :description:
