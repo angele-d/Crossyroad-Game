@@ -134,8 +134,8 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
     TabVisu* tab = createVisu();
     tab = genereTabVisuMap(map, tab);
     int routeEnCours = 0;
-    Map* mapIntermediaire = mapCopy(map); // A initialiser INITIALISATIONNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN
-    TabVisu* tabIntermediaire = tab; // A initialiser
+    Map* mapIntermediaire = mapCopy(map); 
+    TabVisu* tabIntermediaire = tabVisuCopy(tab);
     Lane* lane;
     int* tabVisuInt;
 
