@@ -45,6 +45,25 @@ majTabVisu{
         Met à jour la table des textures : enlève la plus ancienne et y ajoute une nouvelle (lane en paramètre)
 }
 
+bool emptyTabVisu(TabVisu* tab){
+    :param entrée:
+        TabVisu* tab
+    :param sortie:
+        bool
+    :description:
+        Renvoie si la tab de visualisation est vide ou non
+}
+
+TabVisu* addTabToTabVisu(int* tab, TabVisu* tabVisu){
+    :param entrée:
+        int* tab
+        TabVisu* tabVisu
+    :param sortie:
+        TabVisu*
+    :description:
+        Renvoie une tab visu à laquelle on a ajouté la tab mise en argument.
+}
+
 randomNb{
     :param entrée:
         int n
