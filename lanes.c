@@ -504,6 +504,15 @@ bool* tabBoolCopy(bool* tab){
     return copiedTab;
 }
 
+// Copie un tableau de int
+int* tabIntCopy(int* tab, int size){
+    int* copiedTab = malloc(sizeof(int) * size);
+    for(int i = 0; i < size; i++){
+        copiedTab[i] = tab[i];
+    }
+    return copiedTab;
+}
+
 // Copie un tableau de float
 float* tabFloatCopy(float* tab){
     float* copiedTab = malloc(sizeof(float)* VIEWLENGTH);

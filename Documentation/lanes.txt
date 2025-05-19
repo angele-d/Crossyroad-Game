@@ -140,6 +140,16 @@ laneY{
     Renvoie la lane y de la map
 }
 
+int* tabBoolCopy{
+    :param entrée:
+        int* tab
+        int size
+    :param sortie:
+        int*
+    :description:
+        Renvoie une copie de la tab donnée en paramètre (les modifs sur l'une n'affecte pas l'autre)
+}
+
 mapCopy{
     :param entrée:
         Map* : map actuelle
