@@ -126,7 +126,7 @@ TabVisu* addTabToTabVisu(int* tab, TabVisu* tabVisu){
     return res;
 }
 
-TabVisu* tabCopy(TabVisu* tab){
+TabVisu* tabVisuCopy(TabVisu* tab){
     TabVisu* copiedTab = NULL;
     TabVisu* current = tab;
 
