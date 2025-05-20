@@ -185,11 +185,17 @@ int menuSDL(SDL_Window* window, SDL_Renderer* renderer){
                     case 1: //Option
                         Mix_PlayChannel(-1, play, 0);
                         Mix_VolumeChunk(musique, 20);
-                        int* p = option(renderer,fondMenu,event, bruit_poulet, bruit_map);
-                        bruit_map = p[1];
-                        bruit_poulet = p[0];
-                        free(p);
+                        int* optionChoice = option(renderer,fondMenu,event, bruit_poulet, bruit_map);
+                        bruit_map = optionChoice[1];
+                        bruit_poulet = optionChoice[0];
+                        free(optionChoice);
                         Mix_VolumeChunk(musique, 128);
+                        SDL_RenderClear(renderer);
+                        SDL_SetRenderDrawColor(renderer, 211, 211, 211, 255);
+                        SDL_RenderCopy(renderer,fondMenu,NULL,NULL);
+                        drawRects(renderer);
+                        drawPurshasedIA(renderer,rendererHeight);
+                        
                         break;
                     default:
                         if(2 <= buttonPressed && buttonPressed <= 9){ //Add poulet
