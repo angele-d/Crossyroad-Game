@@ -63,7 +63,7 @@ void makeIATextures(SDL_Renderer* renderer, int rendererWidth, int rendererHeigh
         IA = IMG_LoadTexture(renderer,"templatesMenu/pouletIATEMP.png");
         if(NULL == IA){fprintf(stderr, "Erreur IMG_LoadTexture : %s", SDL_GetError());}
         else{
-            SDL_Rect rectIA = {(rendererWidth)/20+180*i,(rendererHeight)/3,120,120};
+            SDL_Rect rectIA = {(rendererWidth)/7+180*i,(rendererHeight)/3,120,120};
             addRect(rectIA,IA);
         }
     }
@@ -75,7 +75,7 @@ void makeIADestroyTextures(SDL_Renderer* renderer, int rendererWidth, int render
         IADestroyer = IMG_LoadTexture(renderer,"templatesMenu/IADestroyerTEMP.png");
         if(NULL == IADestroyer){fprintf(stderr, "Erreur IMG_LoadTexture : %s", SDL_GetError());}
         else{
-            SDL_Rect rectIA = {(rendererWidth)/20+180*i+10,(rendererHeight)/3+130,100,60};
+            SDL_Rect rectIA = {(rendererWidth)/7+180*i+10,(rendererHeight)/3+130,100,60};
             addRect(rectIA,IADestroyer);
         }
     }
@@ -145,7 +145,7 @@ int menuSDL(SDL_Window* window, SDL_Renderer* renderer){
     SDL_Rect rectPlay = {(rendererWidth-500)/2,150,500,100};
     addRect(rectPlay,buttonPlay);
 
-    SDL_Rect rectOption = {(rendererWidth-400)/2,800,400,100};
+    SDL_Rect rectOption = {(rendererWidth-400)/2,600,400,100};
     addRect(rectOption,buttonOption);
 
     //Achat de pouletos
@@ -182,7 +182,7 @@ int menuSDL(SDL_Window* window, SDL_Renderer* renderer){
                         printf("Lancement de partie\n");
                         leavePage = SDL_TRUE;
                         break;
-                    case 1:
+                    case 1: //Option
                         Mix_PlayChannel(-1, play, 0);
                         Mix_VolumeChunk(musique, 20);
                         int* p = option(renderer,fondMenu,event, bruit_poulet, bruit_map);
@@ -192,12 +192,12 @@ int menuSDL(SDL_Window* window, SDL_Renderer* renderer){
                         Mix_VolumeChunk(musique, 128);
                         break;
                     default:
-                        if(2 <= buttonPressed && buttonPressed <= 9){
+                        if(2 <= buttonPressed && buttonPressed <= 9){ //Add poulet
                             Mix_PlayChannel(-1, bip, 0);
                             printf("Add poulet de niveau %d\n",buttonPressed);
                             purchasedIA[buttonPressed-2] += 1;
                         }
-                        if(10 <= buttonPressed && buttonPressed <= 17){
+                        if(10 <= buttonPressed && buttonPressed <= 17){ //Remove poulet
                             Mix_PlayChannel(-1, bip, 0);
                             printf("Remove poulet de niveau %d\n",buttonPressed);
                             if(purchasedIA[buttonPressed-8-2]>0) 
