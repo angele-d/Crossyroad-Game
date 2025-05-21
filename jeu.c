@@ -158,9 +158,11 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
             tabVisuInt = TabVisuY(tab, 15-j);
             switch(lane->type){
                 case('p'):
+                    printf("herbe \n");
                     laneSdlHerbe(renderer, i, j, texture_herbe_fleurie, texture_herbe, texture_caillou, texture_arbre, texture_souche, tabVisuInt);
                 case('t'):
                 case('l'):
+                    printf("eau \n");
                     laneSdlRiviereLylipad(renderer ,i , j, texture_eau, texture_nenuphar,lane);
                 case('r'): 
                     if(mapIntermediaire->next->lane->type == 'r'){
