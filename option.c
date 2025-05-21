@@ -38,7 +38,7 @@ int* option(SDL_Renderer* renderer, SDL_Texture* fondMenu,SDL_Event event, int b
     SDL_RenderCopy(renderer,text, NULL, &rect_list[8]);
     int leave = 0;
     int canals;
-    int* p = malloc(sizeof(int)*2);
+    int* optionChoice = malloc(sizeof(int)*2);
     SDL_RenderPresent(renderer);
     while(leave == 0){
         SDL_PollEvent(&event);
@@ -88,8 +88,8 @@ int* option(SDL_Renderer* renderer, SDL_Texture* fondMenu,SDL_Event event, int b
             }
         }
     }
-    *p = bruit_poulet;
-    *(p+1) = bruit_map;
+    *optionChoice = bruit_poulet;
+    *(optionChoice+1) = bruit_map;
     Mix_FreeChunk(boing1);
     Mix_FreeChunk(boing2);
     Mix_FreeChunk(boing3);
@@ -98,5 +98,5 @@ int* option(SDL_Renderer* renderer, SDL_Texture* fondMenu,SDL_Event event, int b
     Mix_FreeChunk(map3);
     SDL_DestroyTexture(text);
     free(rect_list);
-    return p;
+    return optionChoice;
 }
