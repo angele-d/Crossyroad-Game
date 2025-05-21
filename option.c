@@ -37,7 +37,7 @@ int* option(SDL_Renderer* renderer, SDL_Texture* fondMenu,SDL_Event event, int b
     *(rect_list + 8) = (SDL_Rect){800,900,200,100};
     SDL_RenderCopy(renderer,text, NULL, &rect_list[8]);
     int leave = 0;
-    int canals;
+    int canals = -1;
     int* optionChoice = malloc(sizeof(int)*2);
     SDL_RenderPresent(renderer);
     while(leave == 0){
@@ -47,7 +47,8 @@ int* option(SDL_Renderer* renderer, SDL_Texture* fondMenu,SDL_Event event, int b
         if(event.type == SDL_MOUSEBUTTONDOWN){//Bouton de la souris pressee
             if(event.button.button == SDL_BUTTON_LEFT && event.button.state == SDL_PRESSED){
                 SDL_Point click = {event.button.x,event.button.y};
-                Mix_HaltChannel(canals);
+                if(canals >= 0 && Mix_Playing(canals))
+                    Mix_HaltChannel(canals);
                 switch (dedans(click,rect_list)){
                 case 0:
                     canals = Mix_PlayChannel(-1, boing1, 0);
