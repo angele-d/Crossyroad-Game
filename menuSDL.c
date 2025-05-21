@@ -2,14 +2,13 @@
 #include <stdlib.h>
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
-#include <SDL2/SDL.h>
 #include <SDL2/SDL_mixer.h>
 #include "menuSDL.h"
 #include "option.h"
 
 int nbRects = 0;
 int purchasedIA[8] = {0,0,0,0,0,0,0,0};
-RectInfo allRects[25];
+RectInfo allRects[LENALLRECTS];
 
 int checkRectAtPos(SDL_Point click){
     /* Verifie quel "bouton" du menu a été pressé par la souris
@@ -90,10 +89,6 @@ int menuSDL(SDL_Window* window, SDL_Renderer* renderer){
     SDL_Texture* buttonOption = NULL;
     
 
-    if (SDL_Init(SDL_INIT_AUDIO) < 0) {
-        printf("Erreur SDL_Init : %s\n", SDL_GetError());
-        return EXIT_FAILURE;
-    }
     if (Mix_Init(MIX_INIT_MP3 | MIX_INIT_OGG) == 0) {
         printf("Erreur Mix_Init : %s\n", Mix_GetError());
         SDL_Quit();

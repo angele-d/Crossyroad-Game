@@ -158,9 +158,12 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
             tabVisuInt = TabVisuY(tab, 15-j);
             switch(lane->type){
                 case('p'):
+                    printf("herbe \n");
                     laneSdlHerbe(renderer, i, j, texture_herbe_fleurie, texture_herbe, texture_caillou, texture_arbre, texture_souche, tabVisuInt);
                 case('t'):
+                //cas des train à faire
                 case('l'):
+                    printf("eau \n");
                     laneSdlRiviereLylipad(renderer ,i , j, texture_eau, texture_nenuphar,lane);
                 case('r'): 
                     if(mapIntermediaire->next->lane->type == 'r'){
@@ -188,8 +191,9 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
                 case('b'):
                     lanesSdlRondins(renderer, i, j, texture_eau, lane);
             }
-            // mapIntermediaire = mapIntermediaire->next;  // PROBLEMEEEEEEEEEEEEEEEEEEEEEEEEEEEE
-            // tabIntermediaire = tabIntermediaire->next;
+            if(!emptyMap(mapIntermediaire)){
+                mapIntermediaire = mapIntermediaire->next;
+            } 
         }
 
         // Fait bouger le poulet avec le fond
@@ -260,7 +264,7 @@ int main(void){
     SDL_Renderer *renderer = NULL;
     int statut = EXIT_FAILURE;
 
-    if(0 < SDL_Init(SDL_INIT_VIDEO))
+    if(0 < SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO))
     {
         fprintf(stderr, "Erreur SDL_Init : %s", SDL_GetError());
         goto Quit;
