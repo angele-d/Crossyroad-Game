@@ -161,6 +161,7 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
                     printf("herbe \n");
                     laneSdlHerbe(renderer, i, j, texture_herbe_fleurie, texture_herbe, texture_caillou, texture_arbre, texture_souche, tabVisuInt);
                 case('t'):
+                //cas des train à faire
                 case('l'):
                     printf("eau \n");
                     laneSdlRiviereLylipad(renderer ,i , j, texture_eau, texture_nenuphar,lane);
@@ -190,8 +191,9 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
                 case('b'):
                     lanesSdlRondins(renderer, i, j, texture_eau, lane);
             }
-            // mapIntermediaire = mapIntermediaire->next;  // PROBLEMEEEEEEEEEEEEEEEEEEEEEEEEEEEE
-            // tabIntermediaire = tabIntermediaire->next;
+            if(!emptyMap(mapIntermediaire)){
+                mapIntermediaire = mapIntermediaire->next;
+            } 
         }
 
         // Fait bouger le poulet avec le fond
