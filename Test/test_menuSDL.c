@@ -12,7 +12,7 @@ int main(void){
     SDL_Window* window = NULL;
     SDL_Renderer* renderer = NULL;
 
-    if(0 != SDL_Init(SDL_INIT_VIDEO))
+    if(0 != SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO))
     {
         fprintf(stderr, "Erreur SDL_Init : %s", SDL_GetError());
         goto Quit;

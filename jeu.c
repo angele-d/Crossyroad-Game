@@ -262,7 +262,7 @@ int main(void){
     SDL_Renderer *renderer = NULL;
     int statut = EXIT_FAILURE;
 
-    if(0 < SDL_Init(SDL_INIT_VIDEO))
+    if(0 < SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO))
     {
         fprintf(stderr, "Erreur SDL_Init : %s", SDL_GetError());
         goto Quit;
