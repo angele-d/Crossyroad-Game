@@ -2,14 +2,13 @@
 #include <stdlib.h>
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
-#include <SDL2/SDL.h>
 #include <SDL2/SDL_mixer.h>
 #include "menuSDL.h"
 #include "option.h"
 
 int nbRects = 0;
 int purchasedIA[8] = {0,0,0,0,0,0,0,0};
-RectInfo allRects[25];
+RectInfo allRects[LENALLRECTS];
 
 int checkRectAtPos(SDL_Point click){
     /* Verifie quel "bouton" du menu a été pressé par la souris
