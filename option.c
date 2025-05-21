@@ -25,16 +25,20 @@ int* option(SDL_Renderer* renderer, SDL_Texture* fondMenu,SDL_Event event, int b
     SDL_Rect* rect_list = malloc(sizeof(SDL_Rect)*9);
     SDL_RenderClear(renderer);
     SDL_RenderCopy(renderer,fondMenu,NULL,NULL);
+
+    int rendererWidth, rendererHeight; //Taille du renderer
+    SDL_GetRendererOutputSize(renderer, &rendererWidth, &rendererHeight);
+
     for(int i = 0 ; i < 8 ; i++){
         if(i<4){
-            *(rect_list + i) = (SDL_Rect){500 + i*300,400,200,100};
+            *(rect_list + i) = (SDL_Rect){400 + i*300,2*rendererHeight/5,200,100};
         }
         else{
-            *(rect_list + i) = (SDL_Rect){500 + (i-4)*300,700,200,100};
+            *(rect_list + i) = (SDL_Rect){400 + (i-4)*300,3*rendererHeight/5-50,200,100};
         }
         SDL_RenderCopy(renderer,text, NULL, &rect_list[i]);
     }
-    *(rect_list + 8) = (SDL_Rect){800,900,200,100};
+    *(rect_list + 8) = (SDL_Rect){rendererWidth/2-100,4*rendererHeight/5,200,100}; //Ca c'est le truc de retour à la page d'accueil
     SDL_RenderCopy(renderer,text, NULL, &rect_list[8]);
     int leave = 0;
     int canals = -1;
