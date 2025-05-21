@@ -90,10 +90,6 @@ int menuSDL(SDL_Window* window, SDL_Renderer* renderer){
     SDL_Texture* buttonOption = NULL;
     
 
-    if (SDL_Init(SDL_INIT_AUDIO) < 0) {
-        printf("Erreur SDL_Init : %s\n", SDL_GetError());
-        return EXIT_FAILURE;
-    }
     if (Mix_Init(MIX_INIT_MP3 | MIX_INIT_OGG) == 0) {
         printf("Erreur Mix_Init : %s\n", Mix_GetError());
         SDL_Quit();
