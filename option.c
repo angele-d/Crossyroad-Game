@@ -22,6 +22,12 @@ int* option(SDL_Renderer* renderer, SDL_Texture* fondMenu,SDL_Event event, int b
     Mix_Chunk *map2 = Mix_LoadWAV("Musique/map2.wav");
     Mix_Chunk *map3 = Mix_LoadWAV("Musique/map3.wav");
     SDL_Texture* text = IMG_LoadTexture(renderer, "templatesMenu/option.png");
+    SDL_Texture* im_map1 = IMG_LoadTexture(renderer, "templatesMenu/fond_menu_son_1.png");
+    SDL_Texture* im_map2 = IMG_LoadTexture(renderer, "templatesMenu/fond_menu_son_2.png");
+    SDL_Texture* im_map3 = IMG_LoadTexture(renderer, "templatesMenu/fond_menu_son_3.png");
+    SDL_Texture* im_poulet1 = IMG_LoadTexture(renderer, "templatesMenu/fond_menu_son_poulet_1.png");
+    SDL_Texture* im_poulet2 = IMG_LoadTexture(renderer, "templatesMenu/fond_menu_son_poulet_2.png");
+    SDL_Texture* im_poulet3 = IMG_LoadTexture(renderer, "templatesMenu/fond_menu_son_poulet_3.png");
     SDL_Rect* rect_list = malloc(sizeof(SDL_Rect)*9);
     SDL_RenderClear(renderer);
     SDL_RenderCopy(renderer,fondMenu,NULL,NULL);
@@ -32,11 +38,34 @@ int* option(SDL_Renderer* renderer, SDL_Texture* fondMenu,SDL_Event event, int b
     for(int i = 0 ; i < 8 ; i++){
         if(i<4){
             *(rect_list + i) = (SDL_Rect){400 + i*300,2*rendererHeight/5,200,100};
+            if(i == 0){
+                SDL_RenderCopy(renderer,im_map1, NULL, &rect_list[i]);
+            }
+            else if(i == 1){
+                SDL_RenderCopy(renderer,im_map2, NULL, &rect_list[i]);
+            }
+            else if(i == 2){
+                SDL_RenderCopy(renderer,im_map3, NULL, &rect_list[i]);
+            }
+            else{
+                SDL_RenderCopy(renderer,text, NULL, &rect_list[i]);
+            }
         }
         else{
             *(rect_list + i) = (SDL_Rect){400 + (i-4)*300,3*rendererHeight/5-50,200,100};
+            if(i == 4){
+                SDL_RenderCopy(renderer,im_poulet1, NULL, &rect_list[i]);
+            }
+            else if(i == 5){
+                SDL_RenderCopy(renderer,im_poulet2, NULL, &rect_list[i]);
+            }
+            else if(i == 6){
+                SDL_RenderCopy(renderer,im_poulet3, NULL, &rect_list[i]);
+            }
+            else{
+                SDL_RenderCopy(renderer,text, NULL, &rect_list[i]);
+            }
         }
-        SDL_RenderCopy(renderer,text, NULL, &rect_list[i]);
     }
     *(rect_list + 8) = (SDL_Rect){rendererWidth/2-100,4*rendererHeight/5,200,100}; //Ca c'est le truc de retour à la page d'accueil
     SDL_RenderCopy(renderer,text, NULL, &rect_list[8]);
@@ -103,5 +132,11 @@ int* option(SDL_Renderer* renderer, SDL_Texture* fondMenu,SDL_Event event, int b
     Mix_FreeChunk(map3);
     SDL_DestroyTexture(text);
     free(rect_list);
+    SDL_DestroyTexture(im_map1);
+    SDL_DestroyTexture(im_map2);
+    SDL_DestroyTexture(im_map3);
+    SDL_DestroyTexture(im_poulet1);
+    SDL_DestroyTexture(im_poulet2);
+    SDL_DestroyTexture(im_poulet3);
     return optionChoice;
 }

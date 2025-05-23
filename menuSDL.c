@@ -137,7 +137,7 @@ int menuSDL(SDL_Window* window, SDL_Renderer* renderer){
         statut = EXIT_FAILURE;
         goto Quit;
     }
-    SDL_Rect rectPlay = {(rendererWidth-500)/2,150,500,100};
+    SDL_Rect rectPlay = {(rendererWidth-500)/2,-50,500,500};
     addRect(rectPlay,buttonPlay);
 
     SDL_Rect rectOption = {(rendererWidth-400)/2,600,400,100};
