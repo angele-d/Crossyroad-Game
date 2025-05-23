@@ -21,7 +21,7 @@ int* option(SDL_Renderer* renderer, SDL_Texture* fondMenu,SDL_Event event, int b
     Mix_Chunk *map1 = Mix_LoadWAV("Musique/map1.wav");
     Mix_Chunk *map2 = Mix_LoadWAV("Musique/map2.wav");
     Mix_Chunk *map3 = Mix_LoadWAV("Musique/map3.wav");
-    SDL_Texture* text = IMG_LoadTexture(renderer, "templatesMenu/option.png");
+    SDL_Texture* text = IMG_LoadTexture(renderer, "templatesMenu/menu.png");
     SDL_Texture* im_map1 = IMG_LoadTexture(renderer, "templatesMenu/fond_menu_son_1.png");
     SDL_Texture* im_map2 = IMG_LoadTexture(renderer, "templatesMenu/fond_menu_son_2.png");
     SDL_Texture* im_map3 = IMG_LoadTexture(renderer, "templatesMenu/fond_menu_son_3.png");
@@ -37,7 +37,7 @@ int* option(SDL_Renderer* renderer, SDL_Texture* fondMenu,SDL_Event event, int b
 
     for(int i = 0 ; i < 8 ; i++){
         if(i<4){
-            *(rect_list + i) = (SDL_Rect){400 + i*300,2*rendererHeight/5,200,100};
+            *(rect_list + i) = (SDL_Rect){400 + i*300,2*rendererHeight/5,100,100};
             if(i == 0){
                 SDL_RenderCopy(renderer,im_map1, NULL, &rect_list[i]);
             }
@@ -52,7 +52,7 @@ int* option(SDL_Renderer* renderer, SDL_Texture* fondMenu,SDL_Event event, int b
             }
         }
         else{
-            *(rect_list + i) = (SDL_Rect){400 + (i-4)*300,3*rendererHeight/5-50,200,100};
+            *(rect_list + i) = (SDL_Rect){400 + (i-4)*300,3*rendererHeight/5-50,100,100};
             if(i == 4){
                 SDL_RenderCopy(renderer,im_poulet1, NULL, &rect_list[i]);
             }
@@ -67,7 +67,7 @@ int* option(SDL_Renderer* renderer, SDL_Texture* fondMenu,SDL_Event event, int b
             }
         }
     }
-    *(rect_list + 8) = (SDL_Rect){rendererWidth/2-100,4*rendererHeight/5,200,100}; //Ca c'est le truc de retour à la page d'accueil
+    *(rect_list + 8) = (SDL_Rect){rendererWidth/2-100,4*rendererHeight/5,200,200}; //Ca c'est le truc de retour à la page d'accueil
     SDL_RenderCopy(renderer,text, NULL, &rect_list[8]);
     int leave = 0;
     int canals = -1;
