@@ -25,9 +25,11 @@ int* option(SDL_Renderer* renderer, SDL_Texture* fondMenu,SDL_Event event, int b
     SDL_Texture* im_map1 = IMG_LoadTexture(renderer, "templatesMenu/fond_menu_son_1.png");
     SDL_Texture* im_map2 = IMG_LoadTexture(renderer, "templatesMenu/fond_menu_son_2.png");
     SDL_Texture* im_map3 = IMG_LoadTexture(renderer, "templatesMenu/fond_menu_son_3.png");
+    SDL_Texture* im_map4 = IMG_LoadTexture(renderer, "templatesMenu/fond_menu_son_4.png");
     SDL_Texture* im_poulet1 = IMG_LoadTexture(renderer, "templatesMenu/fond_menu_son_poulet_1.png");
     SDL_Texture* im_poulet2 = IMG_LoadTexture(renderer, "templatesMenu/fond_menu_son_poulet_2.png");
     SDL_Texture* im_poulet3 = IMG_LoadTexture(renderer, "templatesMenu/fond_menu_son_poulet_3.png");
+    SDL_Texture* im_poulet4 = IMG_LoadTexture(renderer, "templatesMenu/fond_menu_son_poulet_4.png");
     SDL_Rect* rect_list = malloc(sizeof(SDL_Rect)*9);
     SDL_RenderClear(renderer);
     SDL_RenderCopy(renderer,fondMenu,NULL,NULL);
@@ -48,7 +50,7 @@ int* option(SDL_Renderer* renderer, SDL_Texture* fondMenu,SDL_Event event, int b
                 SDL_RenderCopy(renderer,im_map3, NULL, &rect_list[i]);
             }
             else{
-                SDL_RenderCopy(renderer,text, NULL, &rect_list[i]);
+                SDL_RenderCopy(renderer,im_map4, NULL, &rect_list[i]);
             }
         }
         else{
@@ -63,7 +65,7 @@ int* option(SDL_Renderer* renderer, SDL_Texture* fondMenu,SDL_Event event, int b
                 SDL_RenderCopy(renderer,im_poulet3, NULL, &rect_list[i]);
             }
             else{
-                SDL_RenderCopy(renderer,text, NULL, &rect_list[i]);
+                SDL_RenderCopy(renderer,im_poulet4, NULL, &rect_list[i]);
             }
         }
     }
@@ -135,8 +137,10 @@ int* option(SDL_Renderer* renderer, SDL_Texture* fondMenu,SDL_Event event, int b
     SDL_DestroyTexture(im_map1);
     SDL_DestroyTexture(im_map2);
     SDL_DestroyTexture(im_map3);
+    SDL_DestroyTexture(im_map4);
     SDL_DestroyTexture(im_poulet1);
     SDL_DestroyTexture(im_poulet2);
     SDL_DestroyTexture(im_poulet3);
+    SDL_DestroyTexture(im_poulet4);
     return optionChoice;
 }
