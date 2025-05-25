@@ -139,6 +139,7 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
     Lane* lane;
     Lane* laneSuivante;
     int* tabVisuInt;
+    char nextLaneType;
 
     
     while(!leavePage){
@@ -146,10 +147,31 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
         SDL_RenderClear(renderer);
 
-        if(i>=600){ // valeur à déterminer par tatonement
+        if(i<=195){ // valeur à déterminer par tatonement
             // on re-génère la map en faisant bouger toutes les lanes d'un cran, et en en ajoutant une
-            updateMap(map, i);
-            tab = genereTabVisuMap(map, tab);
+            nextLaneType = laneProba(map,0);
+            removeLaneFromMap(map);
+            switch (nextLaneType){
+                case 'p':
+                    map = addLaneToMap(map,generePrairie(map,0));
+                    break;
+                case 'r':
+                    map = addLaneToMap(map,genereRoute(map,0));
+                    break;
+                case 'l':
+                    map = addLaneToMap(map,genereRivièreLylipad(map,0));
+                    break;
+                case 'b':
+                    map = addLaneToMap(map,genereRondins(map,0));
+                    break;
+                case 't':
+                    map = addLaneToMap(map,genereTrain());
+                    map -> lane -> timer = 15000;
+                    break;    
+                default:
+                    break;
+            }
+            tab = majTabVisu(tab, map->lane);
             i=300;
         }
         // Céer les multiples bandes de la map
@@ -157,10 +179,8 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
         for(int j=2;j<17;j++){
             lane = laneY(map, j); // doit prendre la j-ième lane de la map
             tabVisuInt = TabVisuY(tab, j);
-            printf("%c\n", lane->type);
             switch(lane->type){
                 case('p'):
-                    printf("herbe \n");
                     laneSdlHerbe(renderer, i, j, texture_herbe_fleurie, texture_herbe, texture_caillou, texture_arbre, texture_souche, tabVisuInt);
                     break;
                 case('t'):
@@ -170,11 +190,12 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
                     laneSdlRiviereLylipad(renderer ,i , j, texture_eau, texture_nenuphar,lane);
                     break;
                 case('r'): 
-                    laneSuivante = laneY(map, j+1);
+                    laneSuivante = laneY(map, j-1);
                     if(laneSuivante->type != 'r'){
                         if(routeEnCours==0){
                             // Aucune route n'est encore commencé, donc on est sur une route unique
                             lanesSdlRouteSimple(renderer, i, j, texture_route_unique, lane);
+                            routeEnCours=0;
                         }
                         else{
                             // fin de route
@@ -191,7 +212,7 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
                         else{
                             // milieu de route
                             lanesSdlRouteMultiple(renderer, i, j, texture_route_milieu1, texture_route_milieu2, texture_route_milieu3, lane);
-                            routeEnCours = 1 ;
+                            routeEnCours=1 ;
                         }
                     }
                     break;

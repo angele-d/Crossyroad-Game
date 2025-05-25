@@ -172,7 +172,7 @@ void lanesSdlRondins(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_
 void lanesSdlRouteMultiple(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_route1, SDL_Texture* texture_route2, SDL_Texture* texture_route3, Lane* lane){
     for(int k=0; k<VIEWLENGTH; k++){
         SDL_Rect rect = genereRect(i, j, k);
-        switch(k&3){
+        switch(k%3){
             case (0):
                 SDL_RenderCopy(renderer, texture_route1, NULL, &rect);
                 break;
@@ -250,7 +250,7 @@ void laneSdlHerbe(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_her
 }
 
 SDL_Rect genereRect(int i, int j, int k){
-    SDL_Rect rect = {2000+1500+i-j*270-(15-j)*135+k*140,-200-700+500-i-(15-j)*90+k*65,300,450};
+    SDL_Rect rect = {2100+1500+i-j*270-(15-j)*135+k*140,500-700+500-i-(15-j)*90+k*65,300,450};
     return rect;
 }
 
