@@ -147,7 +147,7 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
         SDL_RenderClear(renderer);
 
-        if(i<=195){ // valeur à déterminer par tatonement
+        if(i<=228){
             // on re-génère la map en faisant bouger toutes les lanes d'un cran, et en en ajoutant une
             nextLaneType = laneProba(map,0);
             removeLaneFromMap(map);
