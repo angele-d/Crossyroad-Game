@@ -154,9 +154,9 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
         }
         // Céer les multiples bandes de la map
 
-        for(int j=0;j<15;j++){
-            lane = laneY(map, 15-j); // doit prendre la j-ième lane de la map
-            tabVisuInt = TabVisuY(tab, 15-j);
+        for(int j=2;j<17;j++){
+            lane = laneY(map, j); // doit prendre la j-ième lane de la map
+            tabVisuInt = TabVisuY(tab, j);
             printf("%c\n", lane->type);
             switch(lane->type){
                 case('p'):
@@ -170,8 +170,8 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
                     laneSdlRiviereLylipad(renderer ,i , j, texture_eau, texture_nenuphar,lane);
                     break;
                 case('r'): 
-                    laneSuivante = laneY(map, 15-j+1);
-                    if(laneSuivante->type == 'r'){
+                    laneSuivante = laneY(map, j+1);
+                    if(laneSuivante->type != 'r'){
                         if(routeEnCours==0){
                             // Aucune route n'est encore commencé, donc on est sur une route unique
                             lanesSdlRouteSimple(renderer, i, j, texture_route_unique, lane);
@@ -191,6 +191,7 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
                         else{
                             // milieu de route
                             lanesSdlRouteMultiple(renderer, i, j, texture_route_milieu1, texture_route_milieu2, texture_route_milieu3, lane);
+                            routeEnCours = 1 ;
                         }
                     }
                     break;
