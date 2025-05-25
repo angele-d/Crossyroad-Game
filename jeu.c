@@ -176,7 +176,7 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
         }
         // Céer les multiples bandes de la map
 
-        for(int j=2;j<17;j++){
+        for(int j=0;j<17;j++){
             lane = laneY(map, j); // doit prendre la j-ième lane de la map
             tabVisuInt = TabVisuY(tab, j);
             switch(lane->type){
