@@ -48,23 +48,23 @@ int* sens_dep(int sens,int bond, int* coord){
     switch (sens){
         case 1:
             printf("Flèche droite pressée\n");
-            *coord += bond*3;
-            *(coord+1) += bond*2;
+            *coord += bond*2;
+            *(coord+1) += bond;
             break;
         case 2:
             printf("Flèche gauche pressée\n");
-            *coord -= bond*3;
-            *(coord+1) -= bond*2;
+            *coord -= bond*2;
+            *(coord+1) -= bond;
             break;
         case 3:
             printf("Flèche haut pressée\n");
-            *coord += bond*3;
-            *(coord+1) -= bond*2;
+            *coord += bond*2;
+            *(coord+1) -= bond;
             break;
         case 4:
             printf("Flèche bas pressée\n");
-            *coord -= bond*3;
-            *(coord+1) += bond*2;
+            *coord -= bond*2;
+            *(coord+1) += bond;
             break;
         default:
             break;
@@ -223,7 +223,7 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
         }
 
         // Fait bouger le poulet avec le fond
-        *coord_poulet -= 1;
+        *coord_poulet -= 2;
         *(coord_poulet+1) += 1;
         SDL_PollEvent(&event);
         // Pour pouvoir quitter avec Echap
@@ -246,7 +246,7 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
                     printf("Flèche haut pressée\n");
                     deplacement(renderer, 3, coord_poulet,cuisse);
                     i=i-23;
-                    *coord_poulet -= 23;
+                    *coord_poulet -= 23*2;
                     *(coord_poulet+1) += 23;
                     break;
                 case SDL_SCANCODE_DOWN:
