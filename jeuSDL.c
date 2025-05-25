@@ -78,7 +78,7 @@ int* genereTabVisuLane(Lane* lane){
     }
 }
 
-TabVisu* majTabVisu(TabVisu* tab, Lane* lane){ // on ajoute la lane là, donc d'abord on va faire de la place (on le fait normalement que avec des maps d'environ 15 lanes de long)
+TabVisu* majTabVisu(TabVisu* tab, Lane* lane){ 
     if(tab==NULL){
         tab->tab = genereTabVisuLane(lane);
         tab->next = NULL;
@@ -211,8 +211,6 @@ void laneSdlRiviereLylipad(SDL_Renderer* renderer, int i, int j, SDL_Texture* te
     }
 }
 
-// Pour le début de la partie, on peut initialiser avec trois lanes de prairies, avec le poulet sur le seconde, au milieu. Et seulement ensuite on fait l'aléatoire
-
 int* laneVisuSdlHerbe(Lane* lane){
     int* res = malloc(sizeof(int)*VIEWLENGTH);
     for(int i=0; i<VIEWLENGTH; i++){
@@ -261,16 +259,3 @@ SDL_Rect genereRect(int i, int j, int k){
     SDL_Rect rect = {2250+i*2-j*260-(15-j)*116+k*144,350-i-(15-j)*72+k*72,360,540};
     return rect;
 }
-
-
-// {2500+1500+i-j*270-(15-j)*135,-100-700+500-i-(15-j)*90,3000,3000} -> celui qui marche avec tiles.png
-// ou
-// {4000-2000+i-j*270-k*50,-800+400+500-i+k*100+j*100,315,315}
-// ou
-//{4000+i-j*270-k*120,-800+500-i+k*50,300,450} -> ce qui marche dans test = epilepsie
-
-// à faire : 
-// inverser l'ordre des k (au lieu de faire de 0 à viewlenght -1, faire de viewlenght-1 à 0) (pour peintre)
-//gérer la position de départ des lanes
-// OMG mais POURQUOI y'a que de la punaise d'eau et des arbres ??
-
