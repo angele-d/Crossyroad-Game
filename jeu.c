@@ -74,7 +74,7 @@ int* sens_dep(int sens,int bond, int* coord){
 
 int* deplacement(SDL_Renderer *renderer, int sens, int* coord,SDL_Texture *cuisse){
     //longueur du saut du poulet
-    int bond =23;
+    int bond = 36;
     coord = sens_dep(sens,bond, coord);
     SDL_Rect cuisse_rect = {*coord,*(coord+1),300,300};
     switch(*(coord+2)){
@@ -247,8 +247,8 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
                     printf("Flèche haut pressée\n");
                     deplacement(renderer, 3, coord_poulet,cuisse);
                     i=i-23;
-                    *coord_poulet -= 23*2;
-                    *(coord_poulet+1) += 23;
+                    *coord_poulet -= 20*2;
+                    *(coord_poulet+1) += 20;
                     break;
                 case SDL_SCANCODE_DOWN:
                     printf("Flèche bas pressée\n");

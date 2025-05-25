@@ -202,11 +202,11 @@ void laneSdlRiviereLylipad(SDL_Renderer* renderer, int i, int j, SDL_Texture* te
     for (int k=0; k<VIEWLENGTH; k++){
         if (*(obstacles+k)){
             SDL_Rect rect = genereRect(i, j, k);
-            SDL_RenderCopy(renderer, texture_eau, NULL, &rect);
+            SDL_RenderCopy(renderer, texture_nenuphar, NULL, &rect);
         }
         else{
             SDL_Rect rect = genereRect(i, j, k);
-            SDL_RenderCopy(renderer, texture_nenuphar, NULL, &rect);
+            SDL_RenderCopy(renderer, texture_eau, NULL, &rect);
         }
     }
 }
