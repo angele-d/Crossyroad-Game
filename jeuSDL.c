@@ -175,10 +175,13 @@ void lanesSdlRouteMultiple(SDL_Renderer* renderer, int i, int j, SDL_Texture* te
         switch(k&3){
             case (0):
                 SDL_RenderCopy(renderer, texture_route1, NULL, &rect);
+                break;
             case (1):
                 SDL_RenderCopy(renderer, texture_route2, NULL, &rect);
+                break;
             case (2):
                 SDL_RenderCopy(renderer, texture_route3, NULL, &rect);
+                break;
         }
     }
     // + voir comment gérer les voitures
@@ -229,22 +232,28 @@ void laneSdlHerbe(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_her
         switch(*(tabVisu +k)){
             case 0 :
                 SDL_RenderCopy(renderer, texture_herbe, NULL, &rect);
+                break;
             case 1 :
                 SDL_RenderCopy(renderer, texture_herbe_fleurie, NULL, &rect);
+                break;
             case 2 : 
                 SDL_RenderCopy(renderer, texture_caillou, NULL, &rect);
+                break;
             case 3 :
                 SDL_RenderCopy(renderer, texture_arbre, NULL, &rect);
+                break;
             case 4 :
                 SDL_RenderCopy(renderer, texture_souche, NULL, &rect);
+                break;
         }
     }
 }
 
 SDL_Rect genereRect(int i, int j, int k){
-    SDL_Rect rect = {4000+i-j*270-k*120,-800+500-i+k*50,300,450};
+    SDL_Rect rect = {2500+1500+i-j*270-(15-j)*135+k*200,-100-700+500-i-(15-j)*90+k*100,300,450};
     return rect;
 }
+
 
 // {2500+1500+i-j*270-(15-j)*135,-100-700+500-i-(15-j)*90,3000,3000} -> celui qui marche avec tiles.png
 // ou

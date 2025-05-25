@@ -137,6 +137,7 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
     Map* mapIntermediaire = mapCopy(map); 
     TabVisu* tabIntermediaire = tabVisuCopy(tab);
     Lane* lane;
+    Lane* laneSuivante;
     int* tabVisuInt;
 
     
@@ -156,17 +157,21 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
         for(int j=0;j<15;j++){
             lane = laneY(map, 15-j); // doit prendre la j-ième lane de la map
             tabVisuInt = TabVisuY(tab, 15-j);
+            printf("%c\n", lane->type);
             switch(lane->type){
                 case('p'):
                     printf("herbe \n");
                     laneSdlHerbe(renderer, i, j, texture_herbe_fleurie, texture_herbe, texture_caillou, texture_arbre, texture_souche, tabVisuInt);
+                    break;
                 case('t'):
                 //cas des train à faire
+                    break;
                 case('l'):
-                    printf("eau \n");
                     laneSdlRiviereLylipad(renderer ,i , j, texture_eau, texture_nenuphar,lane);
+                    break;
                 case('r'): 
-                    if(mapIntermediaire->next->lane->type == 'r'){
+                    laneSuivante = laneY(map, 15-j+1);
+                    if(laneSuivante->type == 'r'){
                         if(routeEnCours==0){
                             // Aucune route n'est encore commencé, donc on est sur une route unique
                             lanesSdlRouteSimple(renderer, i, j, texture_route_unique, lane);
@@ -188,12 +193,11 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
                             lanesSdlRouteMultiple(renderer, i, j, texture_route_milieu1, texture_route_milieu2, texture_route_milieu3, lane);
                         }
                     }
+                    break;
                 case('b'):
                     lanesSdlRondins(renderer, i, j, texture_eau, lane);
+                    break;
             }
-            if(!emptyMap(mapIntermediaire)){
-                mapIntermediaire = mapIntermediaire->next;
-            } 
         }
 
         // Fait bouger le poulet avec le fond
@@ -241,8 +245,7 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
     // Une fois qu'on a appuyé sur Echap
 Quit:
     removeTabVisu(tabIntermediaire);
-    // removeTabVisu(tab);
-    removeMap(mapIntermediaire);
+    removeTabVisu(tab);
     removeMap(map);
     if (texture != NULL) {
         SDL_DestroyTexture(texture);
