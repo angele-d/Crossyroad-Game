@@ -207,12 +207,12 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
                     else{
                         if(routeEnCours==0){
                             // début de route
-                            lanesSdlRouteMultiple(renderer, i, j, texture_route_deb1, texture_route_deb2, texture_route_deb3, lane);
+                            lanesSdlRouteSimple(renderer, i, j, texture_route_deb3, lane);
                             routeEnCours=1;
                         }
                         else{
                             // milieu de route
-                            lanesSdlRouteMultiple(renderer, i, j, texture_route_milieu1, texture_route_milieu2, texture_route_milieu3, lane);
+                            lanesSdlRouteSimple(renderer, i, j, texture_route_milieu1, lane);
                             routeEnCours=1 ;
                         }
                     }

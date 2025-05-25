@@ -169,25 +169,6 @@ void lanesSdlRondins(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_
     // + voir gestion des rondins
 }
 
-void lanesSdlRouteMultiple(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_route1, SDL_Texture* texture_route2, SDL_Texture* texture_route3, Lane* lane){
-    for(int k=0; k<VIEWLENGTH; k++){
-        SDL_Rect rect = genereRect(i, j, k);
-        switch(k%3){
-            case (0):
-                SDL_RenderCopy(renderer, texture_route1, NULL, &rect);
-                break;
-            case (1):
-                SDL_RenderCopy(renderer, texture_route2, NULL, &rect);
-                break;
-            case (2):
-                SDL_RenderCopy(renderer, texture_route3, NULL, &rect);
-                break;
-        }
-    }
-    // + voir comment gérer les voitures
-
-}
-
 void lanesSdlRouteSimple(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_route, Lane* lane){
     for(int k=0; k<VIEWLENGTH; k++){
         SDL_Rect rect = genereRect(i, j, k);
