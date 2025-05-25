@@ -249,6 +249,14 @@ void laneSdlHerbe(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_her
     }
 }
 
+void laneSdlTrain(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_rail){
+    for(int k=0; k<VIEWLENGTH; k++){
+        SDL_Rect rect = genereRect(i, j, k);
+        SDL_RenderCopy(renderer, texture_rail, NULL, &rect);
+    }
+    // + ajouter gestion des wagons
+}
+
 SDL_Rect genereRect(int i, int j, int k){
     SDL_Rect rect = {2250+i*2-j*260-(15-j)*116+k*144,350-i-(15-j)*72+k*72,360,540};
     return rect;

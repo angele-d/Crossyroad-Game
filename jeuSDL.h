@@ -43,4 +43,6 @@ int* laneVisuSdlHerbe(Lane* lane);
 
 void laneSdlHerbe(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_herbe_fleurie, SDL_Texture* texture_herbe, SDL_Texture* texture_caillou, SDL_Texture* texture_arbre, SDL_Texture* texture_souche, int* tabVisu);
 
+void laneSdlTrain(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_rail);
+
 SDL_Rect genereRect(int i, int j, int k);

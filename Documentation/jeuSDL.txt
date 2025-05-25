@@ -154,6 +154,19 @@ laneSdlHerbe{
         Affiche l'image de la lane donnée en argument (pour lane prairie)
 }
 
+void laneSdlTrain(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_rail){
+    :param entrée:
+        SDL_Renderer* renderer : pour dessiner 
+        int i : le défilement de l'image (la vitesse de scrolling)
+        int j : le numéro (position de la lane par rapport à la première)
+        SDL_Texture* texture_rail : texture des rails
+        + à ajouter pour wagons
+    :param sortie:
+        void
+    :description:
+        Affiche l'image de la lane donnée en argument (pour les lanes de rail de train)
+}
+
 SDL_Rect genereRect(int i, int j, int k){
     :param entrée:
         int i;

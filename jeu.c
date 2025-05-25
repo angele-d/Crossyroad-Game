@@ -121,6 +121,7 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
     SDL_Texture* texture_route_milieu2 = IMG_LoadTexture(renderer, "sprites/route_milieu_2.png");
     SDL_Texture* texture_route_milieu3 = IMG_LoadTexture(renderer, "sprites/route_milieu_3.png");
     SDL_Texture* texture_route_fin = IMG_LoadTexture(renderer, "sprites/route_fin.png");
+    SDL_Texture* texture_rail = IMG_LoadTexture(renderer, "sprites/rail.png");
 
     SDL_Rect cuisse_rect = {-200,-200,300,300};
     SDL_Event event;
@@ -184,7 +185,7 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
                     laneSdlHerbe(renderer, i, j, texture_herbe_fleurie, texture_herbe, texture_caillou, texture_arbre, texture_souche, tabVisuInt);
                     break;
                 case('t'):
-                //cas des train à faire
+                    laneSdlTrain(renderer, i, j, texture_rail);
                     break;
                 case('l'):
                     laneSdlRiviereLylipad(renderer ,i , j, texture_eau, texture_nenuphar,lane);
