@@ -250,7 +250,7 @@ void laneSdlHerbe(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_her
 }
 
 SDL_Rect genereRect(int i, int j, int k){
-    SDL_Rect rect = {2100+1500+i-j*270-(15-j)*135+k*140,500-700+500-i-(15-j)*90+k*65,300,450};
+    SDL_Rect rect = {1400+1500+i-j*265-(15-j)*135+k*140,650-700+500-i-(15-j)*70+k*70,300,450};
     return rect;
 }
 
