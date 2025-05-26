@@ -596,7 +596,11 @@ Map* startMap(int nbLanesPerMap){
     map = addLaneToMap(map,starterLane());
     map = addLaneToMap(map,starterLane());
     map = addLaneToMap(map,starterLane());
-    int tempNbLanes = 3;
+    map = addLaneToMap(map,starterLane());
+    map = addLaneToMap(map,starterLane());
+    map = addLaneToMap(map,starterLane());
+    map = addLaneToMap(map,starterLane());
+    int tempNbLanes = 7;
     while (tempNbLanes < nbLanesPerMap){
         char nextLaneType = laneProba(map,0);
         switch (nextLaneType)

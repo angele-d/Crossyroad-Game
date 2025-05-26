@@ -152,7 +152,8 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
     Lane* laneSuivante;
     int* tabVisuInt;
     char nextLaneType;
-
+    int time = 100; // ???? à trouver par tatonnement
+    int positionPoulet = 1; // numéro de la lane où se situe le poulet
     
     while(!leavePage){
         // Nettoie la page avant de faire apparaître le reste
@@ -185,6 +186,7 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
             }
             tab = majTabVisu(tab, map->lane);
             i=300;
+            positionPoulet = positionPoulet -1 ;// à changer en +1 en fonction du scrolling et de l'ordre des lanes
         }
         // Céer les multiples bandes de la map
 
@@ -234,9 +236,13 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
             }
         }
 
+        // Met à jour les coordonnées des textures mouvantes des rondins, voitures
+        updateMap(map, time);
+
         // Fait bouger le poulet avec le fond
         *coord_poulet -= 2;
         *(coord_poulet+1) += 1;
+
         SDL_PollEvent(&event);
         // Pour pouvoir quitter avec Echap
         if(event.type == SDL_QUIT || event.key.keysym.sym == SDLK_ESCAPE)
