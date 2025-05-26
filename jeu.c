@@ -122,6 +122,17 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
     SDL_Texture* texture_route_milieu3 = IMG_LoadTexture(renderer, "sprites/route_milieu_3.png");
     SDL_Texture* texture_route_fin = IMG_LoadTexture(renderer, "sprites/route_fin.png");
     SDL_Texture* texture_rail = IMG_LoadTexture(renderer, "sprites/rail.png");
+    SDL_Texture* texture_rondin1 = IMG_LoadTexture(renderer, "sprites/rondins1.png");
+    SDL_Texture* texture_rondin2 = IMG_LoadTexture(renderer, "sprites/rondins2.png");
+    SDL_Texture* texture_rondin3 = IMG_LoadTexture(renderer, "sprites/rondins3.png");
+    SDL_Texture* texture_voiture1_av = IMG_LoadTexture(renderer, "sprites/voiture.png");
+    SDL_Texture* texture_voiture2_av = IMG_LoadTexture(renderer, "sprites/voiture2.png");
+    SDL_Texture* texture_voiture1_ar = IMG_LoadTexture(renderer, "sprites/voiturearriere.png");
+    SDL_Texture* texture_voiture2_ar = IMG_LoadTexture(renderer, "sprites/voiture2arriere.png");
+    SDL_Texture* texture_camion_av = IMG_LoadTexture(renderer, "sprites/Camion.png");
+    SDL_Texture* texture_camion_ar = IMG_LoadTexture(renderer, "sprites/Camion_gauche.png");
+    SDL_Texture* texture_wagon = IMG_LoadTexture(renderer, "sprites/Train.png");
+
 
     SDL_Rect cuisse_rect = {-200,-200,300,300};
     SDL_Event event;
