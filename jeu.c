@@ -229,9 +229,45 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
                             routeEnCours=1 ;
                         }
                     }
+                    switch(lane->lenObstacle){
+                        case(1):
+                            if(lane->direction){
+                                genereSdlVoiture(renderer, lane, texture_voiture1_av);
+                            }
+                            else{
+                                genereSdlVoiture(renderer, lane, texture_voiture1_ar);
+                            }
+                            break;
+                        case(2):
+                            if(lane->direction){
+                                genereSdlVoiture(renderer, lane, texture_voiture2_av);
+                            }
+                            else{
+                                genereSdlVoiture(renderer, lane, texture_voiture2_ar);
+                            }
+                            break;
+                        case(3):
+                            if(lane->direction){
+                                genereSdlVoiture(renderer, lane, texture_camion_av);
+                            }
+                            else{
+                                genereSdlVoiture(renderer, lane, texture_camion_ar);
+                            }
+                            break;
+                    }
                     break;
                 case('b'):
                     lanesSdlRondins(renderer, i, j, texture_eau, lane);
+                    switch(lane->lenObstacle){
+                        case(1):
+                            genereSdlRondin(renderer, lane, texture_rondin1);
+                        case(2):
+                            genereSdlRondin(renderer, lane, texture_rondin2);
+                            break;
+                        case(3):
+                            genereSdlRondin(renderer, lane, texture_rondin3);
+                            break;
+                    }                    
                     break;
             }
         }

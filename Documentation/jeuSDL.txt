@@ -162,3 +162,25 @@ SDL_Rect genereRect(int i, int j, int k){
     :description:
         renvoie un SDL_Rect pour les coordonnées de la tile données en arguments.
 }
+
+genereSdlVoiture{
+    :param entrée:
+        SDL_Renderer : pour dessiner
+        Lane* lane : lane sur laquelle on travaille
+        SDL_Texture* texture_voiture : texture de la voiture
+    :param sortie:
+        void
+    :description:
+        permet d'afficher les voitures sur une lane
+}
+
+genereSdlRondin{
+    :param entrée:
+        SDL_Renderer : pour dessiner
+        Lane* lane : lane sur laquelle on travaille
+        SDL_Texture* texture_rondin : texture des rondins
+    :param sortie:
+        void
+    :description:
+        permet d'afficher les rondins sur une lane
+}

@@ -240,3 +240,12 @@ SDL_Rect genereRect(int i, int j, int k){
     SDL_Rect rect = {2250+i*2-j*260-(15-j)*116+k*144,350-i-(15-j)*72+k*72,360,540};
     return rect;
 }
+
+void genereSdlVoiture(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_voiture){
+    SDL_Rect rect = {};
+    SDL_RenderCopy(renderer, texture_voiture, NULL, &rect);
+}
+
+void genereSdlRondin(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_rondin){
+
+}
