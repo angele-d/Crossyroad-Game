@@ -165,8 +165,6 @@ void lanesSdlRondins(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_
         SDL_Rect rect = genereRect(i, j, k);
         SDL_RenderCopy(renderer, texture_eau, NULL, &rect);
     }
-
-    // + voir gestion des rondins
 }
 
 void lanesSdlRouteSimple(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_route, Lane* lane){
@@ -174,8 +172,6 @@ void lanesSdlRouteSimple(SDL_Renderer* renderer, int i, int j, SDL_Texture* text
         SDL_Rect rect = genereRect(i, j, k);
         SDL_RenderCopy(renderer, texture_route, NULL, &rect);
     }
-
-    // + voir comment gérer les voitures
 }
 
 void laneSdlRiviereLylipad(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_eau, SDL_Texture* texture_nenuphar, Lane* lane){
@@ -241,11 +237,18 @@ SDL_Rect genereRect(int i, int j, int k){
     return rect;
 }
 
-void genereSdlVoiture(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_voiture){
+void genereSdlVoiture(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_voiture, int i, int j){
     SDL_Rect rect = {};
     SDL_RenderCopy(renderer, texture_voiture, NULL, &rect);
 }
 
-void genereSdlRondin(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_rondin){
+void genereSdlRondin(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_rondin, int i, int j){
+    SDL_Rect rect = {2250+i*2-j*260-(15-j)*116+(int)(lane->coords)*100,350-i-(15-j)*72+(int)(lane->coords)*200,360,540};
+    SDL_RenderCopy(renderer, texture_rondin, NULL, &rect);
+}
 
+void removeTexture(SDL_Texture* texture){
+    if(texture != NULL){
+        SDL_DestroyTexture(texture);
+    }
 }

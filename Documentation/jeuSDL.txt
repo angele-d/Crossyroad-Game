@@ -168,6 +168,8 @@ genereSdlVoiture{
         SDL_Renderer : pour dessiner
         Lane* lane : lane sur laquelle on travaille
         SDL_Texture* texture_voiture : texture de la voiture
+        int i : scrolling
+        int j : numéro de la lane
     :param sortie:
         void
     :description:
@@ -179,8 +181,19 @@ genereSdlRondin{
         SDL_Renderer : pour dessiner
         Lane* lane : lane sur laquelle on travaille
         SDL_Texture* texture_rondin : texture des rondins
+        int i : scrolling
+        int j : numéro de la lane
     :param sortie:
         void
     :description:
         permet d'afficher les rondins sur une lane
+}
+
+void removeTexture(SDL_Texture* texture){
+    :param entrée:
+        SDL_Texture* texture : texture à détruire
+    :param sortie:
+        void
+    :description:
+        destruit la texture sdl donnée en argument
 }
