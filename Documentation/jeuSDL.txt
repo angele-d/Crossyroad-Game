@@ -86,21 +86,6 @@ lanesSdlRondins{
         Affiche l'image de la lane mise en paramètre (pour rivière avec rondins)
 }
 
-lanesSdlRouteMultiple{
-    :param entrée:
-        SDL_Renderer* renderer : pour dessiner
-        int i : défilement de l'image
-        int j : position de la lane par rapport à la première
-        SDL_Texture* texture_route1 : texture n°1 de la route
-        SDL_Texture* texture_route2 : texture n°2 de la route
-        SDL_Texture* texture_route3 : texture n°3 de la route
-        Lane* lane : lane qu'on ajoute
-    :param sortie:
-        void
-    :description:
-        Affiche l'image de la lane mise en paramètre (pour routes qui se décomposent en trois morceaux (début de route multiple et milieu de route multiple))
-}
-
 void lanesSdlRouteSimple{
     :param entrée:
         SDL_Renderer* renderer : pour dessiner
@@ -154,6 +139,19 @@ laneSdlHerbe{
         Affiche l'image de la lane donnée en argument (pour lane prairie)
 }
 
+void laneSdlTrain(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_rail){
+    :param entrée:
+        SDL_Renderer* renderer : pour dessiner 
+        int i : le défilement de l'image (la vitesse de scrolling)
+        int j : le numéro (position de la lane par rapport à la première)
+        SDL_Texture* texture_rail : texture des rails
+        + à ajouter pour wagons
+    :param sortie:
+        void
+    :description:
+        Affiche l'image de la lane donnée en argument (pour les lanes de rail de train)
+}
+
 SDL_Rect genereRect(int i, int j, int k){
     :param entrée:
         int i;
@@ -163,4 +161,39 @@ SDL_Rect genereRect(int i, int j, int k){
         SDL_Rect
     :description:
         renvoie un SDL_Rect pour les coordonnées de la tile données en arguments.
+}
+
+genereSdlVoiture{
+    :param entrée:
+        SDL_Renderer : pour dessiner
+        Lane* lane : lane sur laquelle on travaille
+        SDL_Texture* texture_voiture : texture de la voiture
+        int i : scrolling
+        int j : numéro de la lane
+    :param sortie:
+        void
+    :description:
+        permet d'afficher les voitures sur une lane
+}
+
+genereSdlRondin{
+    :param entrée:
+        SDL_Renderer : pour dessiner
+        Lane* lane : lane sur laquelle on travaille
+        SDL_Texture* texture_rondin : texture des rondins
+        int i : scrolling
+        int j : numéro de la lane
+    :param sortie:
+        void
+    :description:
+        permet d'afficher les rondins sur une lane
+}
+
+void removeTexture(SDL_Texture* texture){
+    :param entrée:
+        SDL_Texture* texture : texture à détruire
+    :param sortie:
+        void
+    :description:
+        destruit la texture sdl donnée en argument
 }

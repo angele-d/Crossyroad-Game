@@ -48,23 +48,23 @@ int* sens_dep(int sens,int bond, int* coord){
     switch (sens){
         case 1:
             printf("Flèche droite pressée\n");
-            *coord += bond*3;
-            *(coord+1) += bond*2;
+            *coord += bond*2;
+            *(coord+1) += bond;
             break;
         case 2:
             printf("Flèche gauche pressée\n");
-            *coord -= bond*3;
-            *(coord+1) -= bond*2;
+            *coord -= bond*2;
+            *(coord+1) -= bond;
             break;
         case 3:
             printf("Flèche haut pressée\n");
-            *coord += bond*3;
-            *(coord+1) -= bond*2;
+            *coord += bond*2;
+            *(coord+1) -= bond;
             break;
         case 4:
             printf("Flèche bas pressée\n");
-            *coord -= bond*3;
-            *(coord+1) += bond*2;
+            *coord -= bond*2;
+            *(coord+1) += bond;
             break;
         default:
             break;
@@ -74,7 +74,7 @@ int* sens_dep(int sens,int bond, int* coord){
 
 int* deplacement(SDL_Renderer *renderer, int sens, int* coord,SDL_Texture *cuisse){
     //longueur du saut du poulet
-    int bond =23;
+    int bond = 36;
     coord = sens_dep(sens,bond, coord);
     SDL_Rect cuisse_rect = {*coord,*(coord+1),300,300};
     switch(*(coord+2)){
@@ -114,13 +114,21 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
     SDL_Texture* texture_eau = IMG_LoadTexture(renderer, "sprites/eau.png");
     SDL_Texture* texture_nenuphar = IMG_LoadTexture(renderer, "sprites/nenuphar.png");
     SDL_Texture* texture_route_deb1 = IMG_LoadTexture(renderer, "sprites/route_debut_1.png");
-    SDL_Texture* texture_route_deb2 = IMG_LoadTexture(renderer, "sprites/route_debut_2.png");
-    SDL_Texture* texture_route_deb3 = IMG_LoadTexture(renderer, "sprites/route_debut_3.png");
     SDL_Texture* texture_route_unique = IMG_LoadTexture(renderer, "sprites/route_unique.png");
     SDL_Texture* texture_route_milieu1 = IMG_LoadTexture(renderer, "sprites/route_milieu_1.png");
-    SDL_Texture* texture_route_milieu2 = IMG_LoadTexture(renderer, "sprites/route_milieu_2.png");
-    SDL_Texture* texture_route_milieu3 = IMG_LoadTexture(renderer, "sprites/route_milieu_3.png");
     SDL_Texture* texture_route_fin = IMG_LoadTexture(renderer, "sprites/route_fin.png");
+    SDL_Texture* texture_rail = IMG_LoadTexture(renderer, "sprites/rail.png");
+    SDL_Texture* texture_rondin1 = IMG_LoadTexture(renderer, "sprites/rondins.png");
+    SDL_Texture* texture_rondin2 = IMG_LoadTexture(renderer, "sprites/rondins2.png");
+    SDL_Texture* texture_rondin3 = IMG_LoadTexture(renderer, "sprites/rondins3.png");
+    SDL_Texture* texture_voiture1_av = IMG_LoadTexture(renderer, "sprites/voiture.png");
+    SDL_Texture* texture_voiture2_av = IMG_LoadTexture(renderer, "sprites/voiture2.png");
+    SDL_Texture* texture_voiture1_ar = IMG_LoadTexture(renderer, "sprites/voiturearriere.png");
+    SDL_Texture* texture_voiture2_ar = IMG_LoadTexture(renderer, "sprites/voiture2arriere.png");
+    SDL_Texture* texture_camion_av = IMG_LoadTexture(renderer, "sprites/camion.png");
+    SDL_Texture* texture_camion_ar = IMG_LoadTexture(renderer, "sprites/camion_gauche.png");
+    SDL_Texture* texture_wagon = IMG_LoadTexture(renderer, "sprites/train.png");
+
 
     SDL_Rect cuisse_rect = {-200,-200,300,300};
     SDL_Event event;
@@ -140,14 +148,15 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
     Lane* laneSuivante;
     int* tabVisuInt;
     char nextLaneType;
-
+    int time = 100; // ???? à trouver par tatonnement
+    int positionPoulet = 1; // numéro de la lane où se situe le poulet
     
     while(!leavePage){
         // Nettoie la page avant de faire apparaître le reste
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
         SDL_RenderClear(renderer);
 
-        if(i<=195){ // valeur à déterminer par tatonement
+        if(i<=228){
             // on re-génère la map en faisant bouger toutes les lanes d'un cran, et en en ajoutant une
             nextLaneType = laneProba(map,0);
             removeLaneFromMap(map);
@@ -173,6 +182,7 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
             }
             tab = majTabVisu(tab, map->lane);
             i=300;
+            positionPoulet = positionPoulet -1 ;// à changer en +1 en fonction du scrolling et de l'ordre des lanes
         }
         // Céer les multiples bandes de la map
 
@@ -184,7 +194,7 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
                     laneSdlHerbe(renderer, i, j, texture_herbe_fleurie, texture_herbe, texture_caillou, texture_arbre, texture_souche, tabVisuInt);
                     break;
                 case('t'):
-                //cas des train à faire
+                    laneSdlTrain(renderer, i, j, texture_rail);
                     break;
                 case('l'):
                     laneSdlRiviereLylipad(renderer ,i , j, texture_eau, texture_nenuphar,lane);
@@ -206,25 +216,66 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
                     else{
                         if(routeEnCours==0){
                             // début de route
-                            lanesSdlRouteMultiple(renderer, i, j, texture_route_deb1, texture_route_deb2, texture_route_deb3, lane);
+                            lanesSdlRouteSimple(renderer, i, j, texture_route_deb1, lane);
                             routeEnCours=1;
                         }
                         else{
                             // milieu de route
-                            lanesSdlRouteMultiple(renderer, i, j, texture_route_milieu1, texture_route_milieu2, texture_route_milieu3, lane);
+                            lanesSdlRouteSimple(renderer, i, j, texture_route_milieu1, lane);
                             routeEnCours=1 ;
                         }
+                    }
+                    switch(lane->lenObstacle){
+                        case(1):
+                            if(lane->direction){
+                                genereSdlVoiture(renderer, lane, texture_voiture1_av, i, j);
+                            }
+                            else{
+                                genereSdlVoiture(renderer, lane, texture_voiture1_ar, i, j);
+                            }
+                            break;
+                        case(2):
+                            if(lane->direction){
+                                genereSdlVoiture(renderer, lane, texture_voiture2_av, i, j);
+                            }
+                            else{
+                                genereSdlVoiture(renderer, lane, texture_voiture2_ar, i, j);
+                            }
+                            break;
+                        case(3):
+                            if(lane->direction){
+                                genereSdlVoiture(renderer, lane, texture_camion_av, i, j);
+                            }
+                            else{
+                                genereSdlVoiture(renderer, lane, texture_camion_ar, i, j);
+                            }
+                            break;
                     }
                     break;
                 case('b'):
                     lanesSdlRondins(renderer, i, j, texture_eau, lane);
+                    switch(lane->lenObstacle){
+                        case(1):
+                            genereSdlRondin(renderer, lane, texture_rondin1, i, j);
+                            break;
+                        case(2):
+                            genereSdlRondin(renderer, lane, texture_rondin2, i, j);
+                            break;
+                        case(3):
+                            genereSdlRondin(renderer, lane, texture_rondin3, i, j);
+                            break;
+                    }                    
                     break;
             }
         }
 
+        // Met à jour les coordonnées des textures mouvantes des rondins, voitures
+        updateMap(map, time);
+
         // Fait bouger le poulet avec le fond
-        *coord_poulet -= 1;
+        *coord_poulet -= 2;
         *(coord_poulet+1) += 1;
+
         SDL_PollEvent(&event);
         // Pour pouvoir quitter avec Echap
         if(event.type == SDL_QUIT || event.key.keysym.sym == SDLK_ESCAPE)
@@ -246,8 +297,8 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
                     printf("Flèche haut pressée\n");
                     deplacement(renderer, 3, coord_poulet,cuisse);
                     i=i-23;
-                    *coord_poulet -= 23;
-                    *(coord_poulet+1) += 23;
+                    *coord_poulet -= 20*2;
+                    *(coord_poulet+1) += 20;
                     break;
                 case SDL_SCANCODE_DOWN:
                     printf("Flèche bas pressée\n");
@@ -269,12 +320,34 @@ Quit:
     removeTabVisu(tabIntermediaire);
     removeTabVisu(tab);
     removeMap(map);
-    if (texture != NULL) {
-        SDL_DestroyTexture(texture);
-    }
-    if (cuisse != NULL) {
-        SDL_DestroyTexture(cuisse);
-    }
+    
+    // destruction des textures
+    removeTexture(texture_arbre);
+    removeTexture(texture_caillou);
+    removeTexture(texture_camion_ar);
+    removeTexture(texture_camion_av);
+    removeTexture(texture_eau);
+    removeTexture(texture_herbe);
+    removeTexture(texture_herbe_fleurie);
+    removeTexture(texture_nenuphar);
+    removeTexture(texture_rail);
+    removeTexture(texture_rondin1);
+    removeTexture(texture_rondin2);
+    removeTexture(texture_rondin3);
+    removeTexture(texture_route_deb1);
+    removeTexture(texture_route_fin);
+    removeTexture(texture_route_milieu1);
+    removeTexture(texture_route_unique);
+    removeTexture(texture_souche);
+    removeTexture(texture_voiture1_ar);
+    removeTexture(texture_voiture1_av);
+    removeTexture(texture_voiture2_ar);
+    removeTexture(texture_voiture2_av);
+    removeTexture(texture_wagon);
+
+    removeTexture(texture);
+    removeTexture(cuisse);
+    
     if(NULL != renderer)
         SDL_DestroyRenderer(renderer);
     if(NULL != window)

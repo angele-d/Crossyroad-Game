@@ -78,7 +78,7 @@ int* genereTabVisuLane(Lane* lane){
     }
 }
 
-TabVisu* majTabVisu(TabVisu* tab, Lane* lane){ // on ajoute la lane là, donc d'abord on va faire de la place (on le fait normalement que avec des maps d'environ 15 lanes de long)
+TabVisu* majTabVisu(TabVisu* tab, Lane* lane){ 
     if(tab==NULL){
         tab->tab = genereTabVisuLane(lane);
         tab->next = NULL;
@@ -165,27 +165,6 @@ void lanesSdlRondins(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_
         SDL_Rect rect = genereRect(i, j, k);
         SDL_RenderCopy(renderer, texture_eau, NULL, &rect);
     }
-
-    // + voir gestion des rondins
-}
-
-void lanesSdlRouteMultiple(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_route1, SDL_Texture* texture_route2, SDL_Texture* texture_route3, Lane* lane){
-    for(int k=0; k<VIEWLENGTH; k++){
-        SDL_Rect rect = genereRect(i, j, k);
-        switch(k%3){
-            case (0):
-                SDL_RenderCopy(renderer, texture_route1, NULL, &rect);
-                break;
-            case (1):
-                SDL_RenderCopy(renderer, texture_route2, NULL, &rect);
-                break;
-            case (2):
-                SDL_RenderCopy(renderer, texture_route3, NULL, &rect);
-                break;
-        }
-    }
-    // + voir comment gérer les voitures
-
 }
 
 void lanesSdlRouteSimple(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_route, Lane* lane){
@@ -193,8 +172,6 @@ void lanesSdlRouteSimple(SDL_Renderer* renderer, int i, int j, SDL_Texture* text
         SDL_Rect rect = genereRect(i, j, k);
         SDL_RenderCopy(renderer, texture_route, NULL, &rect);
     }
-
-    // + voir comment gérer les voitures
 }
 
 void laneSdlRiviereLylipad(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_eau, SDL_Texture* texture_nenuphar, Lane* lane){
@@ -202,16 +179,14 @@ void laneSdlRiviereLylipad(SDL_Renderer* renderer, int i, int j, SDL_Texture* te
     for (int k=0; k<VIEWLENGTH; k++){
         if (*(obstacles+k)){
             SDL_Rect rect = genereRect(i, j, k);
-            SDL_RenderCopy(renderer, texture_eau, NULL, &rect);
+            SDL_RenderCopy(renderer, texture_nenuphar, NULL, &rect);
         }
         else{
             SDL_Rect rect = genereRect(i, j, k);
-            SDL_RenderCopy(renderer, texture_nenuphar, NULL, &rect);
+            SDL_RenderCopy(renderer, texture_eau, NULL, &rect);
         }
     }
 }
-
-// Pour le début de la partie, on peut initialiser avec trois lanes de prairies, avec le poulet sur le seconde, au milieu. Et seulement ensuite on fait l'aléatoire
 
 int* laneVisuSdlHerbe(Lane* lane){
     int* res = malloc(sizeof(int)*VIEWLENGTH);
@@ -249,20 +224,31 @@ void laneSdlHerbe(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_her
     }
 }
 
+void laneSdlTrain(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_rail){
+    for(int k=0; k<VIEWLENGTH; k++){
+        SDL_Rect rect = genereRect(i, j, k);
+        SDL_RenderCopy(renderer, texture_rail, NULL, &rect);
+    }
+    // + ajouter gestion des wagons
+}
+
 SDL_Rect genereRect(int i, int j, int k){
-    SDL_Rect rect = {1250+1500+i-j*260-(15-j)*116+k*144,400-700+500-i-(15-j)*72+k*72,360,540};
+    SDL_Rect rect = {2250+i*2-j*260-(15-j)*116+k*144,350-i-(15-j)*72+k*72,360,540};
     return rect;
 }
 
+void genereSdlVoiture(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_voiture, int i, int j){
+    SDL_Rect rect = {};
+    SDL_RenderCopy(renderer, texture_voiture, NULL, &rect);
+}
 
-// {2500+1500+i-j*270-(15-j)*135,-100-700+500-i-(15-j)*90,3000,3000} -> celui qui marche avec tiles.png
-// ou
-// {4000-2000+i-j*270-k*50,-800+400+500-i+k*100+j*100,315,315}
-// ou
-//{4000+i-j*270-k*120,-800+500-i+k*50,300,450} -> ce qui marche dans test = epilepsie
+void genereSdlRondin(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_rondin, int i, int j){
+    SDL_Rect rect = {2250+i*2-j*260-(15-j)*116+(int)(lane->coords)*100,350-i-(15-j)*72+(int)(lane->coords)*200,360,540};
+    SDL_RenderCopy(renderer, texture_rondin, NULL, &rect);
+}
 
-// à faire : 
-// inverser l'ordre des k (au lieu de faire de 0 à viewlenght -1, faire de viewlenght-1 à 0) (pour peintre)
-//gérer la position de départ des lanes
-// OMG mais POURQUOI y'a que de la punaise d'eau et des arbres ??
-
+void removeTexture(SDL_Texture* texture){
+    if(texture != NULL){
+        SDL_DestroyTexture(texture);
+    }
+}
