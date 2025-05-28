@@ -183,6 +183,7 @@ genereSdlRondin{
         SDL_Texture* texture_rondin : texture des rondins
         int i : scrolling
         int j : numéro de la lane
+        int direction : 1 si les obstacles avancent vers la droite, -1 si c'est vers la gauche
     :param sortie:
         void
     :description:

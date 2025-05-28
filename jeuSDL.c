@@ -242,9 +242,12 @@ void genereSdlVoiture(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_v
     SDL_RenderCopy(renderer, texture_voiture, NULL, &rect);
 }
 
-void genereSdlRondin(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_rondin, int i, int j){
-    SDL_Rect rect = {2250+i*2-j*260-(15-j)*116+(int)(lane->coords)*100,350-i-(15-j)*72+(int)(lane->coords)*200,360,540};
-    SDL_RenderCopy(renderer, texture_rondin, NULL, &rect);
+void genereSdlRondin(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_rondin, int i, int j, int direction){
+    for(int l=0; l < 15; l++){ // on regarde à chaque fois si il y a un bobstacle mouvant et on récupère ses coordonnées
+        SDL_Rect rect = {2250+i*2-j*260-(15-j)*116+*(lane->coords+l)*2+(8-8*direction),350-i-(15-j)*72+*(lane->coords+l)*1+(36-36*direction),360+180*(1*lane->lenObstacle-1),540};
+        SDL_RenderCopy(renderer, texture_rondin, NULL, &rect); 
+    }
+
 }
 
 void removeTexture(SDL_Texture* texture){

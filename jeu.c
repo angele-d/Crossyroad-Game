@@ -106,13 +106,13 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
     SDL_Texture* cuisse = IMG_LoadTexture(renderer, "sprites/cuisse.png");
 
     // Importation des textures 
-    SDL_Texture* texture_herbe = IMG_LoadTexture(renderer, "sprites/herbe.png");
-    SDL_Texture* texture_herbe_fleurie = IMG_LoadTexture(renderer, "sprites/herbe_fleurs.png");
-    SDL_Texture* texture_arbre = IMG_LoadTexture(renderer, "sprites/arbre.png");
+    SDL_Texture* texture_herbe = IMG_LoadTexture(renderer, "sprites/biome prairie/herbe.png");
+    SDL_Texture* texture_herbe_fleurie = IMG_LoadTexture(renderer, "sprites/biome prairie/herbe_fleurs.png");
+    SDL_Texture* texture_arbre = IMG_LoadTexture(renderer, "sprites/biome prairie/arbre.png");
     SDL_Texture* texture_caillou = IMG_LoadTexture(renderer, "sprites/caillou.png");
     SDL_Texture* texture_souche = IMG_LoadTexture(renderer, "sprites/souche_arbre.png");
-    SDL_Texture* texture_eau = IMG_LoadTexture(renderer, "sprites/eau.png");
-    SDL_Texture* texture_nenuphar = IMG_LoadTexture(renderer, "sprites/nenuphar.png");
+    SDL_Texture* texture_eau = IMG_LoadTexture(renderer, "sprites/biome prairie/eau.png");
+    SDL_Texture* texture_nenuphar = IMG_LoadTexture(renderer, "sprites/biome prairie/nenuphar.png");
     SDL_Texture* texture_route_deb1 = IMG_LoadTexture(renderer, "sprites/route_debut_1.png");
     SDL_Texture* texture_route_unique = IMG_LoadTexture(renderer, "sprites/route_unique.png");
     SDL_Texture* texture_route_milieu1 = IMG_LoadTexture(renderer, "sprites/route_milieu_1.png");
@@ -143,13 +143,13 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
     tab = genereTabVisuMap(map, tab);
     int routeEnCours = 0;
     Map* mapIntermediaire = mapCopy(map); 
-    TabVisu* tabIntermediaire = tabVisuCopy(tab);
     Lane* lane;
     Lane* laneSuivante;
     int* tabVisuInt;
     char nextLaneType;
     int time = 100; // ???? à trouver par tatonnement
     int positionPoulet = 1; // numéro de la lane où se situe le poulet
+    int direction_obstacles;
     
     while(!leavePage){
         // Nettoie la page avant de faire apparaître le reste
@@ -254,15 +254,21 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
                     break;
                 case('b'):
                     lanesSdlRondins(renderer, i, j, texture_eau, lane);
+                    if(lane->direction){
+                        direction_obstacles = 1;
+                    }
+                    else{
+                        direction_obstacles = -1;
+                    }
                     switch(lane->lenObstacle){
                         case(1):
-                            genereSdlRondin(renderer, lane, texture_rondin1, i, j);
+                            genereSdlRondin(renderer, lane, texture_rondin1, i, j, direction_obstacles);
                             break;
                         case(2):
-                            genereSdlRondin(renderer, lane, texture_rondin2, i, j);
+                            genereSdlRondin(renderer, lane, texture_rondin2, i, j, direction_obstacles);
                             break;
                         case(3):
-                            genereSdlRondin(renderer, lane, texture_rondin3, i, j);
+                            genereSdlRondin(renderer, lane, texture_rondin3, i, j, direction_obstacles);
                             break;
                     }                    
                     break;
@@ -317,7 +323,6 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
     }
     // Une fois qu'on a appuyé sur Echap
 Quit:
-    removeTabVisu(tabIntermediaire);
     removeTabVisu(tab);
     removeMap(map);
     
