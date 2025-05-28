@@ -106,6 +106,8 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
     SDL_Texture* cuisse = IMG_LoadTexture(renderer, "sprites/cuisse.png");
 
     // Importation des textures 
+    // SDL_Texture* texture_herbe = IMG_LoadTexture(renderer, "sprites/"+biome+"/herbe.png");
+
     SDL_Texture* texture_herbe = IMG_LoadTexture(renderer, "sprites/biome prairie/herbe.png");
     SDL_Texture* texture_herbe_fleurie = IMG_LoadTexture(renderer, "sprites/biome prairie/herbe_fleurs.png");
     SDL_Texture* texture_arbre = IMG_LoadTexture(renderer, "sprites/biome prairie/arbre.png");
