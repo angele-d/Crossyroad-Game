@@ -210,7 +210,6 @@ int* IA_5(Map* map,int xPoulet, int yPoulet){int* coordsReturn = malloc(sizeof(i
 int* IA_6(Map* map_o,int xPoulet, int yPoulet){
     // Recopier la map
     Map* map = mapCopy(map_o);
-    Map* map2 = mapCopy(map_o);
     int a1;
     int b1;
     int c1;
@@ -225,7 +224,7 @@ int* IA_6(Map* map_o,int xPoulet, int yPoulet){
     // Poulet peut aller en bas ?
     int d = droit(map,xPoulet, yPoulet-1);
     avancement(map);
-    avancement(map2);
+    Map* map2 = mapCopy(map_o);
     avancement(map2);
     if(a > 0){
         // Poulet peut aller à droite ?
