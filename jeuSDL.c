@@ -255,6 +255,9 @@ void genereSdlRondin(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_ro
 // SDL_Rect rect = {2250+i*2-j*260-(15-j)*116+*(lane->coords+l)*2+(8-8*direction)+144*((int)(VIEWLENGTH/2)+1),350-i-(15-j)*72+*(lane->coords+l)*1+(36-36*direction)+72*(1+(int)(VIEWLENGTH/2)),360+180*(1*lane->lenObstacle-1),540};
 // lane->spacing
 
+void genereSdlTrain(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_wagon, int i, int j, int direction){}
+
+
 void removeTexture(SDL_Texture* texture){
     if(texture != NULL){
         SDL_DestroyTexture(texture);

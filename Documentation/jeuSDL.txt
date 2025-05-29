@@ -190,6 +190,20 @@ genereSdlRondin{
         permet d'afficher les rondins sur une lane
 }
 
+genereSdlTrain{
+    :param entrée:
+        SDL_Renderer* renderer
+        Lane* lane
+        SDL_Texture* texture_wagon
+        int i
+        int j
+        int direction
+    :param sortie:
+        void
+    :description:
+        permet d'afficher les trains
+}
+
 void removeTexture(SDL_Texture* texture){
     :param entrée:
         SDL_Texture* texture : texture à détruire

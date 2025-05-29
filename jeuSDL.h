@@ -49,4 +49,6 @@ void genereSdlVoiture(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_v
 
 void genereSdlRondin(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_rondin, int i, int j, int direction);
 
+void genereSdlTrain(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_wagon, int i, int j, int direction);
+
 void removeTexture(SDL_Texture* texture);

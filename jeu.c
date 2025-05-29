@@ -231,6 +231,9 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix){
                     break;
                 case('t'):
                     laneSdlTrain(renderer, i, j, texture_rail);
+                    if(lane -> timer <= 1500){
+                        genereSdlTrain(renderer, lane, texture_wagon, i, j, lane->direction);
+                    }
                     break;
                 case('l'):
                     laneSdlRiviereLylipad(renderer ,i , j, texture_eau, texture_nenuphar,lane);
