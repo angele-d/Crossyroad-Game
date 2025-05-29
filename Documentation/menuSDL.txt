@@ -41,5 +41,5 @@ menuSDL{
     :param sortie: 
         int : renvoie 0 si programme réussi
     :description:
-    Execute le code pour afficher la fenêtre à l'écran avec tous ce qu'on veut afficher
+    Execute le code pour afficher la fenêtre à l'écran avec tout ce qu'on veut afficher
 }
