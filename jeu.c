@@ -186,6 +186,9 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix){
     int time = 100; // ???? à trouver par tatonnement
     int positionPoulet = 1; // numéro de la lane où se situe le poulet
     int direction_obstacles;
+    bool trainEnCours = false;
+    int trainDirection = 0;
+    float coordTrain = 0;
     
     while(!leavePage){
         // Nettoie la page avant de faire apparaître le reste
@@ -231,8 +234,38 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix){
                     break;
                 case('t'):
                     laneSdlTrain(renderer, i, j, texture_rail);
-                    if(lane -> timer <= 1500){
-                        genereSdlTrain(renderer, lane, texture_wagon, i, j, lane->direction);
+                    if(trainEnCours){
+                        genereSdlTrain(renderer, lane, texture_wagon, i, j, coordTrain);
+                        if(trainDirection == 0 ){
+                            coordTrain --;
+                        }
+                        else{
+                            coordTrain ++;
+                        }
+                        if(coordTrain==0 || coordTrain==150){
+                            //fin du passage du train
+                            trainEnCours=false;
+                        }
+                    }
+                    else{
+                        if(lane -> timer <= 1500){
+                            trainDirection = randomNb(2);
+                            if (trainDirection == 0){
+                                //le train va vers la gauche
+                                coordTrain = 150;
+                            }
+                            else{
+                                coordTrain = 0;
+                            }
+                            genereSdlTrain(renderer, lane, texture_wagon, i, j, coordTrain);
+                            trainEnCours = true;
+                            if(trainDirection == 0 ){
+                                coordTrain --;
+                            }
+                            else{
+                                coordTrain ++;
+                            }
+                        }
                     }
                     break;
                 case('l'):
@@ -293,21 +326,15 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix){
                     break;
                 case('b'):
                     lanesSdlRondins(renderer, i, j, texture_eau, lane);
-                    if(lane->direction){
-                        direction_obstacles = 1;
-                    }
-                    else{
-                        direction_obstacles = -1;
-                    }
                     switch(lane->lenObstacle){
                         case(1):
-                            genereSdlRondin(renderer, lane, texture_rondin1, i, j, direction_obstacles);
+                            genereSdlRondin(renderer, lane, texture_rondin1, i, j);
                             break;
                         case(2):
-                            genereSdlRondin(renderer, lane, texture_rondin2, i, j, direction_obstacles);
+                            genereSdlRondin(renderer, lane, texture_rondin2, i, j);
                             break;
                         case(3):
-                            genereSdlRondin(renderer, lane, texture_rondin3, i, j, direction_obstacles);
+                            genereSdlRondin(renderer, lane, texture_rondin3, i, j);
                             break;
                     }                    
                     break;
