@@ -1,5 +1,6 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
+#include <SDL2/SDL_mixer.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -95,12 +96,45 @@ int* deplacement(SDL_Renderer *renderer, int sens, int* coord,SDL_Texture *cuiss
     return coord;
 }
 
-int mainGame(SDL_Window* window, SDL_Renderer* renderer){
+int mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix){
+    if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0) {
+        fprintf(stderr, "Erreur SDL_mixer : %s\n", Mix_GetError());
+        exit(1);
+    }
     srand(time(NULL));
     
     int statut = EXIT_SUCCESS;
     // Créer ce qui va nous permettre de dessiner et d'agir sur la fenêtre
-    
+    Mix_Chunk *map_son = NULL;
+    switch(*choix){
+        case 1:
+            map_son = Mix_LoadWAV("Musique/map1.wav");
+            break;
+        case 2:
+            map_son = Mix_LoadWAV("Musique/map2.wav");
+            break;
+        case 3:
+            map_son = Mix_LoadWAV("Musique/map3.wav");
+            break;
+        default:
+            break;
+    }
+    Mix_Chunk *poulet_son = NULL;
+    switch(*(choix+1)){
+        case 1:
+            poulet_son = Mix_LoadWAV("Musique/boing1.wav");
+            break;
+        case 2:
+            poulet_son = Mix_LoadWAV("Musique/boing2.wav");
+            break;
+        case 3:
+            poulet_son = Mix_LoadWAV("Musique/boing3.wav");
+            break;
+        default:
+            break;
+    }
+    Mix_Volume(-1, MIX_MAX_VOLUME);
+    Mix_PlayChannel(-1, map_son, -1);
 
     SDL_Texture* texture = IMG_LoadTexture(renderer, "tiles.png");
     SDL_Texture* cuisse = IMG_LoadTexture(renderer, "sprites/cuisse.png");
@@ -144,7 +178,7 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
     TabVisu* tab = createVisu();
     tab = genereTabVisuMap(map, tab);
     int routeEnCours = 0;
-    Map* mapIntermediaire = mapCopy(map); 
+    //Map* mapIntermediaire = mapCopy(map); 
     Lane* lane;
     Lane* laneSuivante;
     int* tabVisuInt;
@@ -289,6 +323,8 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
         if(event.type == SDL_QUIT || event.key.keysym.sym == SDLK_ESCAPE)
             leavePage = SDL_TRUE;
         if(event.type == SDL_KEYDOWN)//Touche pressée
+            Mix_PlayChannel(-1, poulet_son, 0);
+            Mix_VolumeChunk(poulet_son, 20);
             if(*(coord_poulet+2) == 0){
                 *(coord_poulet+2) = 1;
             }
@@ -327,7 +363,13 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer){
 Quit:
     removeTabVisu(tab);
     removeMap(map);
-    
+    if(map_son!=NULL){
+        Mix_FreeChunk(map_son);
+    }
+    if(poulet_son!=NULL){
+        Mix_FreeChunk(poulet_son);
+    }
+    free(choix);
     // destruction des textures
     removeTexture(texture_arbre);
     removeTexture(texture_caillou);
@@ -387,21 +429,27 @@ int main(void){
         statut = EXIT_FAILURE;
         goto Quit;
     }
+    if (Mix_Init(MIX_INIT_MP3 | MIX_INIT_OGG) == 0) {
+        printf("Erreur Mix_Init : %s\n", Mix_GetError());
+        SDL_Quit();
+        return EXIT_FAILURE;
+    }
+    if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0) {
+        fprintf(stderr, "Erreur SDL_mixer : %s\n", Mix_GetError());
+        exit(1);
+    }
      
     statut = EXIT_SUCCESS;
 
     //Lancement du menu
     
-    if (menuSDL(window, renderer) == EXIT_FAILURE){
-        fprintf(stderr, "Erreur dans menuSDL: %s", SDL_GetError());
-        goto Quit;
-    }
+    int* choix = menuSDL(window, renderer);
     
     printf("Menu closed \n");
 
 
     //Lancement du jeu !
-    if (mainGame(window, renderer) == EXIT_FAILURE){
+    if (mainGame(window, renderer,choix) == EXIT_FAILURE){
         fprintf(stderr,"Erreur dans mainGame : %s", SDL_GetError());
         goto Quit;
     }

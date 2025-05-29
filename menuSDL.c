@@ -80,8 +80,7 @@ void makeIADestroyTextures(SDL_Renderer* renderer, int rendererWidth, int render
     }
 }
 
-int menuSDL(SDL_Window* window, SDL_Renderer* renderer){
-    int statut = EXIT_SUCCESS;
+int* menuSDL(SDL_Window* window, SDL_Renderer* renderer){
     //Initialisation
     
     SDL_Texture* fondMenu = NULL;
@@ -89,33 +88,22 @@ int menuSDL(SDL_Window* window, SDL_Renderer* renderer){
     SDL_Texture* buttonOption = NULL;
     
 
-    if (Mix_Init(MIX_INIT_MP3 | MIX_INIT_OGG) == 0) {
-        printf("Erreur Mix_Init : %s\n", Mix_GetError());
-        SDL_Quit();
-        return EXIT_FAILURE;
-    }
-    if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0) {
-        printf("Erreur Mix_OpenAudio : %s\n", Mix_GetError());
-        SDL_Quit();
-        return EXIT_FAILURE;
-    }
+    
     Mix_Chunk *musique = Mix_LoadWAV("Musique/Detente.wav");
     Mix_Chunk *bip = Mix_LoadWAV("Musique/bip.wav");
     Mix_Chunk *play = Mix_LoadWAV("Musique/play.wav");
     if (!musique || !bip || !play) {
         printf("Erreur chargement son : %s\n", Mix_GetError());
-        statut = EXIT_FAILURE;
         goto Quit;
     }
     // Boucle infinie
-    int canal = Mix_PlayChannel(-1, musique, -1);
+    Mix_PlayChannel(-1, musique, -1);
     // Mix_HaltChannel(canal);
 
     fondMenu = IMG_LoadTexture(renderer, "templatesMenu/fondMenuTEMP.png");
     if(NULL == fondMenu)
     {
         fprintf(stderr, "Erreur IMG_LoadTexture : %s", SDL_GetError());
-        statut = EXIT_FAILURE;
         goto Quit;
     }
     SDL_SetTextureBlendMode(fondMenu, SDL_BLENDMODE_BLEND);
@@ -129,12 +117,10 @@ int menuSDL(SDL_Window* window, SDL_Renderer* renderer){
     buttonOption = IMG_LoadTexture(renderer, "templatesMenu/option.png");
     if(NULL == buttonPlay){
         fprintf(stderr, "Erreur IMG_LoadTexture : %s", SDL_GetError());
-        statut = EXIT_FAILURE;
         goto Quit;
     }
     if(NULL == buttonOption){
         fprintf(stderr, "Erreur IMG_LoadTexture : %s", SDL_GetError());
-        statut = EXIT_FAILURE;
         goto Quit;
     }
     SDL_Rect rectPlay = {(rendererWidth-500)/2,-50,500,500};
@@ -151,8 +137,8 @@ int menuSDL(SDL_Window* window, SDL_Renderer* renderer){
 
     SDL_Event event;
     SDL_bool leavePage = SDL_FALSE;
-    int bruit_poulet = 0;
-    int bruit_map = 0;
+    int bruit_poulet = 1;
+    int bruit_map = 1;
 
     while(!leavePage){
 
@@ -213,6 +199,9 @@ int menuSDL(SDL_Window* window, SDL_Renderer* renderer){
     }
 
 Quit:
+    int* choix = malloc(sizeof(int)*2);
+    *choix = bruit_map;
+    *(choix+1) = bruit_poulet;
     Mix_HaltChannel(-1);
     Mix_FreeChunk(musique);
     Mix_FreeChunk(bip);
@@ -224,5 +213,5 @@ Quit:
     if(NULL != fondMenu)
         SDL_DestroyTexture(fondMenu);
     Mix_Quit();
-    return statut;
+    return choix;
 }

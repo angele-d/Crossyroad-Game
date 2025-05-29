@@ -15,6 +15,6 @@ int checkRectAtPos(SDL_Point click);
 void addRect(SDL_Rect rect, SDL_Texture* texture);
 void drawRects(SDL_Renderer* renderer);
 void libereAllRects(void);
-int menuSDL(SDL_Window* window, SDL_Renderer* renderer);
+int* menuSDL(SDL_Window* window, SDL_Renderer* renderer);
 
 #endif

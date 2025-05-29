@@ -497,6 +497,9 @@ Map* mapY(Map* map,int y){
 
 // Copie un tableau de bool
 bool* tabBoolCopy(bool* tab){
+    if (tab==NULL){
+        return NULL;
+    }
     bool* copiedTab = malloc(sizeof(bool) * VIEWLENGTH);
     for(int i = 0; i < VIEWLENGTH; i++){
         copiedTab[i] = tab[i];
