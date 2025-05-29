@@ -198,7 +198,7 @@ genereSdlTrain{
         int i
         int j
         int direction
-        float coord
+        int coord
     :param sortie:
         void
     :description:

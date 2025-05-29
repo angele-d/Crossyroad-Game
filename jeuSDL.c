@@ -255,9 +255,9 @@ void genereSdlRondin(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_ro
 // SDL_Rect rect = {2250+i*2-j*260-(15-j)*116+*(lane->coords+l)*2+(8-8*direction)+144*((int)(VIEWLENGTH/2)+1),350-i-(15-j)*72+*(lane->coords+l)*1+(36-36*direction)+72*(1+(int)(VIEWLENGTH/2)),360+180*(1*lane->lenObstacle-1),540};
 // lane->spacing
 
-void genereSdlTrain(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_wagon, int i, int j, float coord){
-    for(int l=0; l<7; l++){ // 7 = longueur du train, on peut la changer
-        SDL_Rect rect = {-160+2250+i*2-j*260-(15-j)*116+l*144+coord*30,-80+350-i-(15-j)*72+l*72+coord*15, 288, 432};
+void genereSdlTrain(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_wagon, int i, int j, int coord){
+    for(int l=0; l<8; l++){ // 7 = longueur du train, on peut la changer
+        SDL_Rect rect = {-160+2250+i*2-j*260-(15-j)*116+l*146+coord*30,-80+350-i-(15-j)*74+l*72+coord*15, 288, 432};
         SDL_RenderCopy(renderer, texture_wagon, NULL, &rect);
     }
 }
