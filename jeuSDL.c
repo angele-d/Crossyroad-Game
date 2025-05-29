@@ -238,17 +238,22 @@ SDL_Rect genereRect(int i, int j, int k){
 }
 
 void genereSdlVoiture(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_voiture, int i, int j){
-    SDL_Rect rect = {};
-    SDL_RenderCopy(renderer, texture_voiture, NULL, &rect);
+    for(int l=0; l < 15; l++){ // on regarde à chaque fois si il y a un obstacle mouvant et on récupère ses coordonnées
+        SDL_Rect rect = {-38+2250-153*(lane->lenObstacle-1)+i*2-j*260-(15-j)*116+*(lane->coords+l)*18,19+350-i-(15-j)*72+*(lane->coords+l)*9,306+153*(lane->lenObstacle-1),459};
+        SDL_RenderCopy(renderer, texture_voiture, NULL, &rect); 
+    }
 }
 
 void genereSdlRondin(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_rondin, int i, int j, int direction){
-    for(int l=0; l < 15; l++){ // on regarde à chaque fois si il y a un bobstacle mouvant et on récupère ses coordonnées
-        SDL_Rect rect = {2250+i*2-j*260-(15-j)*116+*(lane->coords+l)*2+(8-8*direction),350-i-(15-j)*72+*(lane->coords+l)*1+(36-36*direction),360+180*(1*lane->lenObstacle-1),540};
+    for(int l=0; l < 15; l++){ // on regarde à chaque fois si il y a un obstacle mouvant et on récupère ses coordonnées
+        SDL_Rect rect = {-180+2250-180*(lane->lenObstacle-1)+i*2-j*260-(15-j)*116+*(lane->coords+l)*16,-90+350-i-(15-j)*72+*(lane->coords+l)*8,360+180*(lane->lenObstacle-1),540};
         SDL_RenderCopy(renderer, texture_rondin, NULL, &rect); 
     }
 
 }
+
+// SDL_Rect rect = {2250+i*2-j*260-(15-j)*116+*(lane->coords+l)*2+(8-8*direction)+144*((int)(VIEWLENGTH/2)+1),350-i-(15-j)*72+*(lane->coords+l)*1+(36-36*direction)+72*(1+(int)(VIEWLENGTH/2)),360+180*(1*lane->lenObstacle-1),540};
+// lane->spacing
 
 void removeTexture(SDL_Texture* texture){
     if(texture != NULL){

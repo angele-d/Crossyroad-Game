@@ -48,22 +48,22 @@ void fond(SDL_Renderer *renderer,int i, int j ,SDL_Texture *texture){
 int* sens_dep(int sens,int bond, int* coord){
     switch (sens){
         case 1:
-            printf("Flèche droite pressée\n");
+            // printf("Flèche droite pressée\n");
             *coord += bond*2;
             *(coord+1) += bond;
             break;
         case 2:
-            printf("Flèche gauche pressée\n");
+            // printf("Flèche gauche pressée\n");
             *coord -= bond*2;
             *(coord+1) -= bond;
             break;
         case 3:
-            printf("Flèche haut pressée\n");
+            // printf("Flèche haut pressée\n");
             *coord += bond*2;
             *(coord+1) -= bond;
             break;
         case 4:
-            printf("Flèche bas pressée\n");
+            // printf("Flèche bas pressée\n");
             *coord -= bond*2;
             *(coord+1) += bond;
             break;
@@ -330,22 +330,22 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix){
             }
             switch (event.key.keysym.scancode){
                 case SDL_SCANCODE_RIGHT:
-                    printf("Flèche droite pressée\n");
+                    // printf("Flèche droite pressée\n");
                     deplacement(renderer, 1, coord_poulet,cuisse);
                     break;
                 case SDL_SCANCODE_LEFT:
-                    printf("Flèche gauche pressée\n");
+                    //printf("Flèche gauche pressée\n");
                     deplacement(renderer, 2, coord_poulet,cuisse);
                     break;
                 case SDL_SCANCODE_UP: //ici à modifier pour aussi faire bouger le fond
-                    printf("Flèche haut pressée\n");
+                    //printf("Flèche haut pressée\n");
                     deplacement(renderer, 3, coord_poulet,cuisse);
                     i=i-23;
                     *coord_poulet -= 20*2;
                     *(coord_poulet+1) += 20;
                     break;
                 case SDL_SCANCODE_DOWN:
-                    printf("Flèche bas pressée\n");
+                    //printf("Flèche bas pressée\n");
                     deplacement(renderer, 4, coord_poulet,cuisse);
                     break;
                 default:
