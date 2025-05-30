@@ -12,6 +12,7 @@ int purchasedIA[8] = {0,0,0,0,0,0,0,0};
 RectInfo allRects[LENALLRECTS];
 RectInfo coin_tab[4];
 SDL_Texture* num[10];
+SDL_Texture* IA_text[8];
 
 int checkRectAtPos(SDL_Point click){
     /* Verifie quel "bouton" du menu a été pressé par la souris
@@ -44,6 +45,13 @@ void addRect(SDL_Rect rect, SDL_Rect sprite, SDL_Texture* texture){
     nbRects++;
 }
 
+void remplaceRect(SDL_Rect rect, SDL_Rect sprite, SDL_Texture* texture, int nbRects){
+    if(nbRects >= LENALLRECTS) return;
+    allRects[nbRects].rect = rect;
+    allRects[nbRects].sprite = sprite;
+    allRects[nbRects].texture = texture;
+}
+
 void drawRects(SDL_Renderer* renderer, RectInfo* allRects, int nbRects){
     for(int i = 0; i < nbRects; i++){
         if(i<2 || i>9 || nbRects<=4){
@@ -73,27 +81,17 @@ void drawPurshasedIA(SDL_Renderer* renderer, int rendererHeight){
     }
 }
 
-void makeIATextures(SDL_Renderer* renderer, int rendererWidth, int rendererHeight, int offsetX, int spriteWidth,int offsetY,int spriteHeight){
-    SDL_Texture *spriteTexture = NULL;
+void makeIATextures(SDL_Renderer* renderer, int rendererWidth, int rendererHeight, int offsetX, int spriteWidth,int offsetY,int spriteHeight, SDL_Texture* IA_tab[]){
     char path[100];
     for(int i = 0; i < 8; i++){ //8 poulets IA differents
-        sprintf(path, "sprites/poulet/poulet_spritesheet_IA%d.png", i+1);
-        SDL_Surface* spriteSurface = IMG_Load(path);
-        if (!spriteSurface) {
-            SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Error in sprite surface init: %s", IMG_GetError());
-            exit(-1);
-        }
-        spriteTexture = SDL_CreateTextureFromSurface(renderer, spriteSurface);
-        if (!spriteTexture) {
-            SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Error in sprite texture init: %s", SDL_GetError());
-            exit(-1);
+        SDL_Rect spriteRect = {.x = offsetX*spriteWidth, .y = offsetY*spriteHeight, .w = spriteWidth, .h = spriteHeight};
+        SDL_Rect rectIA = {(rendererWidth)/7+180*i,(rendererHeight)/3-30,120,180};
+        if(nbRects<10){
+            addRect(rectIA,spriteRect,IA_tab[i]);
         }
         else{
-            SDL_Rect spriteRect = {.x = offsetX*spriteWidth, .y = offsetY*spriteHeight, .w = spriteWidth, .h = spriteHeight};
-            SDL_Rect rectIA = {(rendererWidth)/7+180*i,(rendererHeight)/3-30,120,180};
-            addRect(rectIA,spriteRect,spriteTexture);
+            remplaceRect(rectIA,spriteRect,IA_tab[i], i+2);
         }
-        SDL_FreeSurface(spriteSurface);
     }
 }
 
@@ -176,14 +174,24 @@ int* menuSDL(SDL_Window* window, SDL_Renderer* renderer, int coin){
     num[8] = IMG_LoadTexture(renderer,"sprites/Numéro/8.png");
     num[9] = IMG_LoadTexture(renderer,"sprites/Numéro/9.png");
 
+    IA_text[0] = IMG_LoadTexture(renderer,"sprites/poulet/poulet_spritesheet_IA1.png");
+    IA_text[1] = IMG_LoadTexture(renderer,"sprites/poulet/poulet_spritesheet_IA2.png");
+    IA_text[2] = IMG_LoadTexture(renderer,"sprites/poulet/poulet_spritesheet_IA3.png");
+    IA_text[3] = IMG_LoadTexture(renderer,"sprites/poulet/poulet_spritesheet_IA4.png");
+    IA_text[4] = IMG_LoadTexture(renderer,"sprites/poulet/poulet_spritesheet_IA5.png");
+    IA_text[5] = IMG_LoadTexture(renderer,"sprites/poulet/poulet_spritesheet_IA6.png");
+    IA_text[6] = IMG_LoadTexture(renderer,"sprites/poulet/poulet_spritesheet_IA7.png");
+    IA_text[7] = IMG_LoadTexture(renderer,"sprites/poulet/poulet_spritesheet_IA8.png");
+
 
     SDL_Texture* fondMenu = NULL;
     SDL_Texture* buttonPlay = NULL;
     SDL_Texture* buttonOption = NULL;
     int spriteWidth = 30;
     int spriteHeight = 45;
-    int offsetX = 1;
-    int offsetY = 1;
+    int offsetX = 0;
+    int offsetY = 0;
+    int time_frame = 0;
 
     
     Mix_Chunk *musique = Mix_LoadWAV("Musique/Detente.wav");
@@ -227,7 +235,7 @@ int* menuSDL(SDL_Window* window, SDL_Renderer* renderer, int coin){
     addRect(rectOption,rectOption,buttonOption);
 
     //Achat de pouletos
-    makeIATextures(renderer,rendererWidth,rendererHeight, offsetX, spriteWidth, offsetY, spriteHeight);
+    makeIATextures(renderer,rendererWidth,rendererHeight, offsetX, spriteWidth, offsetY, spriteHeight,IA_text);
     makeIADestroyTextures(renderer,rendererWidth,rendererHeight);
     prix_poulet(renderer, rendererWidth, rendererHeight,num);
 
@@ -245,7 +253,6 @@ int* menuSDL(SDL_Window* window, SDL_Renderer* renderer, int coin){
     int bruit_map = 1;
 
     while(!leavePage){
-
         SDL_RenderClear(renderer);
         SDL_SetRenderDrawColor(renderer, 211, 211, 211, 255);
         SDL_RenderCopy(renderer,fondMenu,NULL,NULL);
@@ -310,7 +317,14 @@ int* menuSDL(SDL_Window* window, SDL_Renderer* renderer, int coin){
                 }
             }
         }
-        // Met à jour la fenêtre
+        if(offsetX==3){
+            offsetX = 0;
+        }
+        else{
+            offsetX += 1;
+        }
+        makeIATextures( renderer, rendererWidth, rendererHeight, offsetX, spriteWidth,offsetY,spriteHeight, IA_text);
+        SDL_Delay(60);
         SDL_RenderPresent(renderer);
     }
 
