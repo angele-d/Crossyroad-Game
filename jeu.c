@@ -97,13 +97,12 @@ int* deplacement(SDL_Renderer *renderer, int sens, int* coord,SDL_Texture *cuiss
 }
 
 int mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix){
+    int coin = 0;
     if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0) {
         fprintf(stderr, "Erreur SDL_mixer : %s\n", Mix_GetError());
         exit(1);
     }
     srand(time(NULL));
-    
-    int statut = EXIT_SUCCESS;
     // Créer ce qui va nous permettre de dessiner et d'agir sur la fenêtre
     Mix_Chunk *map_son = NULL;
     switch(*choix){
@@ -467,6 +466,6 @@ Quit:
         SDL_DestroyWindow(window);
     IMG_Quit();
     SDL_Quit();
-    return statut;
+    return coin;
 }
 
