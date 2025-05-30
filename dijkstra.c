@@ -172,24 +172,48 @@ int* dijkstra (Map* map, int Xpoulet, int Ypoulet){
 
     // L'IA ne sera pas capable de revenir en arrière, on prendra donc la lane a partir de Y.
     map = mapY(map,Ypoulet);
-    map = mapCopy(map);
+    Map* copy = mapCopy(map);
+    Map* mapparcour = copy;
     int newYpoulet = 0;
     int yObjectif = 0;
-    Map* mapparcour = map;
 
     //Il nous faut maintenant définir un objectif pour l'algorithme de dijkstra, le but sera d'atteindre une prairie sécurisée.
     // * Durant le parcours, lorsque j'aurais la fonction pour copier la map, on updatera la map de tempsreflexionIA a chaque itération de parcours 
     //Pour éviter que le poulet reste coincé, on veut arriver à la FIN de la prochaine prairie sécurisé.
-    while(mapparcour->next->lane->type == 'p'){
+    //! IL N'EN ONT PEUT ETRE PAS L'AIR MAIS CES TROIS WHILE SONT UTILE, MERCI DE NE PAS LES SUPPRIMER.
+    while(mapparcour != NULL && mapparcour->lane->type == 'p'){
+        updateMap(mapparcour,TEMPSREFLEXIONIA8*1.25);// Je pars du principe que le poulet tourne qu'une seule fois sur 4 en moyenne
         mapparcour =mapparcour->next;
-        updateMap(mapparcour,TEMPSREFLEXIONIA8*1.25);// Je pars du principe que wala
         yObjectif++;
-        if(mapparcour == NULL){ // ? Cas où le poulet est trop avancé pour voir la prochaine prairie : il attend.
+    }
+    if(mapparcour == NULL){ // ? Cas où le poulet est trop avancé pour voir la prochaine prairie : il attend.
             coordsReturn[0] = Xpoulet;
             coordsReturn[1] = Ypoulet;
+            removeMap(copy);
             return coordsReturn;
         }
+    while(mapparcour != NULL && mapparcour->lane->type != 'p'){
+        updateMap(mapparcour,TEMPSREFLEXIONIA8*1.25);// Je pars du principe que le poulet tourne qu'une seule fois sur 4 en moyenne
+        mapparcour =mapparcour->next;
+        yObjectif++;
     }
+    if(mapparcour == NULL){ // ? Cas où le poulet est trop avancé pour voir la prochaine prairie : il attend.
+            coordsReturn[0] = Xpoulet;
+            coordsReturn[1] = Ypoulet;
+            removeMap(copy);
+            return coordsReturn;
+        }
+    while(mapparcour != NULL && mapparcour->lane->type == 'p'){
+        updateMap(mapparcour,TEMPSREFLEXIONIA8*1.25);// Je pars du principe que le poulet tourne qu'une seule fois sur 4 en moyenne
+        mapparcour =mapparcour->next;
+        yObjectif++;
+    }
+    if(mapparcour == NULL){ // ? Cas où le poulet est trop avancé pour voir la prochaine prairie : il attend.
+            coordsReturn[0] = Xpoulet;
+            coordsReturn[1] = Ypoulet;
+            removeMap(copy);
+            return coordsReturn;
+        }
 
     //Maintenant, il va nous falloir faire dijkstra
 
@@ -221,6 +245,7 @@ int* dijkstra (Map* map, int Xpoulet, int Ypoulet){
     int* sortie = malloc(sizeof(int)*2);
     sortie[0] = parcours->x;
     sortie[1] = parcours->y + Ypoulet;
+    removeMap(copy);
     // On renvoie les coordonnées de ce coup
     return sortie;
 }

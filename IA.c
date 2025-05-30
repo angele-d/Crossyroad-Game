@@ -386,6 +386,7 @@ int* IA_7(Map* map,int xPoulet, int yPoulet){
         //que le fond défile.
             sortie[1] = yPoulet;
         }
+        removeMap(mapfront);
         return sortie;
     }
 
