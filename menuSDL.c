@@ -384,8 +384,9 @@ int main(void){
     }
      
     statut = EXIT_SUCCESS;
-
-    
+    int* result = malloc(sizeof(int)*2);
+    *(result+1) = 0;
+    while(*(result+1) == 0){
     //Lancement du menu
     int* choix = menuSDL(window, renderer,coin);
     
@@ -393,7 +394,9 @@ int main(void){
 
 
     //Lancement du jeu !
-    int coinGame = mainGame(window, renderer,choix);
+    result = mainGame(window, renderer,choix,result);
+    coin += *result;
+    }
 
 Quit:
     if(NULL != renderer)
@@ -401,6 +404,7 @@ Quit:
     if(NULL != window)
         SDL_DestroyWindow(window);
     libereNum(num);
+    free(result);
     IMG_Quit();
     SDL_Quit();
     Mix_Quit();

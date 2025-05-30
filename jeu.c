@@ -96,8 +96,9 @@ int* deplacement(SDL_Renderer *renderer, int sens, int* coord,SDL_Texture *cuiss
     return coord;
 }
 
-int mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix){
+int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* result){
     int coin = 0;
+    int quitter = 0;
     if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0) {
         fprintf(stderr, "Erreur SDL_mixer : %s\n", Mix_GetError());
         exit(1);
@@ -376,6 +377,7 @@ int mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix){
         // Pour pouvoir quitter avec Echap
         if(event.type == SDL_QUIT || event.key.keysym.sym == SDLK_ESCAPE)
             leavePage = SDL_TRUE;
+            quitter = 1;
         if(event.type == SDL_KEYDOWN)//Touche pressée
             Mix_PlayChannel(-1, poulet_son, 0);
             Mix_VolumeChunk(poulet_son, 20);
@@ -464,6 +466,8 @@ Quit:
         SDL_DestroyRenderer(renderer);
     if(NULL != window)
         SDL_DestroyWindow(window);
-    return coin;
+    *result = coin;
+    *(result+1) = quitter;
+    return result;
 }
 

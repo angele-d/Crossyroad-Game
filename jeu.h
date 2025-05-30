@@ -5,7 +5,7 @@ void test(SDL_Renderer *renderer,int i, int j ,SDL_Texture *texture_herbe, SDL_T
 void fond(SDL_Renderer *renderer,int i, int j ,SDL_Texture *texture);
 int* sens_dep(int sens,int bond, int* coord);
 int* deplacement(SDL_Renderer *renderer, int sens, int* coord,SDL_Texture *cuisse);
-int mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix);
+int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix,int* result);
 
 
 #endif
