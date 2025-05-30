@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "lanes.h"
+#include "IA.h"
 #include "dijkstra.h"
 
 int droit(Map* map, int x, int y){
@@ -348,13 +349,13 @@ int* IA_6(Map* map_o,int xPoulet, int yPoulet){
 // IA QUI ATTEND LE MEILLEUR MOMENT POUR COMMENCER A AVANCER EN SIMULANT CE QU'IL SE PASSERAIT SI ELLE AVANCAIT
 int* IA_7(Map* map,int xPoulet, int yPoulet){
     Map * mapfront = mapY(map,yPoulet);
-    if(mapfront->lane->type != 'p' ||mapfront->lane->type !='l' || nextLaneType(mapfront)=='p'|| nextLaneType(mapfront)=='l'){
+    if(mapfront->lane->type != 'p' ||mapfront->lane->type !='l' || mapfront->next->lane->type=='p'|| mapfront->next->lane->type=='l'){
         return IA_5(map,xPoulet,yPoulet);
     }
-    int* sortie = malloc(sizeof(int)*2);
-    sortie[0] = xPoulet;
-    sortie[1] = yPoulet +1;
     else{
+        int* sortie = malloc(sizeof(int)*2);
+        sortie[0] = xPoulet;
+        sortie[1] = yPoulet +1;
         mapfront = mapCopy(mapfront);
         int iter = 0;
         int x =0;
@@ -365,13 +366,13 @@ int* IA_7(Map* map,int xPoulet, int yPoulet){
             if(sortie[1] != y){
             mapfront = mapfront->next; //Si l'IA5 nous ferait avancer, c'est que tout va bien
             updateMap(mapfront,TEMPSREFLEXIONIA7);
-            y++
+            y++;
             }
 
             else{// Si on avance pas, est ce que cela nous tuerais ?
                 x = sortie[0];
                 updateMap(mapfront,TEMPSREFLEXIONIA7);
-                if(mort(mapfront,x,y)){ //Si oui alors mieux vaut ne pas avancer du tout
+                if(death(mapfront,x,y)){ //Si oui alors mieux vaut ne pas avancer du tout
                 sortie[0] = xPoulet;
                 sortie[1] = yPoulet;
                     break; 
@@ -386,13 +387,11 @@ int* IA_7(Map* map,int xPoulet, int yPoulet){
             sortie[1] = yPoulet;
         }
         return sortie;
-
     }
 
 }
 
 int* IA_8(Map* map,int xPoulet, int yPoulet){
-    return dijkstra(map, xPoulet, Ypoulet);
+    return dijkstra(map, xPoulet, yPoulet);
 }
-
 
