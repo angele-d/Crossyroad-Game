@@ -56,7 +56,7 @@ void drawPurshasedIA(SDL_Renderer* renderer, int rendererHeight){
     int nbPurshasedIA = 0;
     for(int i = 0; i < 8; i++){
         for(int j = 1 ; j <= purchasedIA[i] ; j++){
-            SDL_Rect rect = {20+110*(nbPurshasedIA%17),2*rendererHeight/3+110*(nbPurshasedIA/17)+30,100,100};
+            SDL_Rect rect = {110*(nbPurshasedIA%17),2*rendererHeight/3+110*(nbPurshasedIA/17)-60,120,180};
             SDL_RenderCopy(renderer, allRects[i+2].texture, &allRects[i+2].sprite,&rect);
             nbPurshasedIA += 1;
         }
@@ -99,7 +99,59 @@ void makeIADestroyTextures(SDL_Renderer* renderer, int rendererWidth, int render
     }
 }
 
-int* menuSDL(SDL_Window* window, SDL_Renderer* renderer){
+void affiche_coin(int coin,SDL_Renderer* renderer){
+    int reste = 0;
+    int i = 0;
+    char path[100];
+    if(coin == 0){
+        sprintf(path, "sprites/Numéro/%d.png", 0);
+        SDL_Surface* spriteSurface = IMG_Load(path);
+        SDL_Texture* coin_png= SDL_CreateTextureFromSurface(renderer, spriteSurface);
+        SDL_Rect rect = {1700,30,140,180};
+        addRect(rect,rect,coin_png);
+        SDL_FreeSurface(spriteSurface);
+    }
+    while(coin > 0){
+        reste = coin % 10;
+        if(coin > 0){
+            coin = coin / 10;
+            sprintf(path, "sprites/Numéro/%d.png", reste);
+            SDL_Surface* spriteSurface = IMG_Load(path);
+            SDL_Texture* coin_png= SDL_CreateTextureFromSurface(renderer, spriteSurface);
+            SDL_Rect rect = {1700-i*80,30,140,180};
+            addRect(rect,rect,coin_png);
+            SDL_FreeSurface(spriteSurface);
+            i++;
+        }
+    }
+}
+
+void prix_poulet(SDL_Renderer* renderer, int rendererWidth, int rendererHeight){
+    SDL_Texture* coin_png = NULL;
+    char path[100];
+    int reste = 0;
+    int coin = 0;
+    int j;
+    for(int i = 0; i < 8; i++){ //8 destroyers de poulet IA differents
+        coin = (i+1)*5;
+        while(coin > 0){
+            j = 0;
+            reste = coin % 10;
+            if(coin > 0){
+                coin = coin / 10;
+                sprintf(path, "sprites/Numéro/%d.png", reste);
+                SDL_Surface* spriteSurface = IMG_Load(path);
+                SDL_Texture* coin_png= SDL_CreateTextureFromSurface(renderer, spriteSurface);
+                SDL_Rect rect = {(rendererWidth)/7+180*i+10+j*50,(rendererHeight)/3+200,100,60};
+                addRect(rect,rect,coin_png);
+                SDL_FreeSurface(spriteSurface);
+                i++;
+            }
+        }
+    }
+}
+
+int* menuSDL(SDL_Window* window, SDL_Renderer* renderer, int coin){
     //Initialisation
     
     //Au cas où il y a des "Goto Quit" (pour pas faire bug)
@@ -160,6 +212,13 @@ int* menuSDL(SDL_Window* window, SDL_Renderer* renderer){
     //Achat de pouletos
     makeIATextures(renderer,rendererWidth,rendererHeight, offsetX, spriteWidth, offsetY, spriteHeight);
     makeIADestroyTextures(renderer,rendererWidth,rendererHeight);
+    prix_poulet(renderer, rendererWidth, rendererHeight);
+
+    SDL_Texture* coin_piece = IMG_LoadTexture(renderer,"sprites/piece.png");
+    SDL_Rect rect_coin = {1780,-800,800,1000};
+    addRect(rect_coin,rect_coin,coin_piece);
+
+    affiche_coin(coin,renderer);
 
     //Events
 
@@ -241,7 +300,6 @@ Quit:
     if (buttonPlay) SDL_DestroyTexture(buttonPlay);
     if(NULL != fondMenu)
         SDL_DestroyTexture(fondMenu);
-    Mix_Quit();
     return choix;
 }
 
@@ -250,6 +308,7 @@ int main(void){
     // Initialise la fenêtre
     SDL_Renderer *renderer = NULL;
     int statut = EXIT_FAILURE;
+    int coin = 50;
 
     if(0 < SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO))
     {
@@ -281,18 +340,15 @@ int main(void){
      
     statut = EXIT_SUCCESS;
 
-    //Lancement du menu
     
-    int* choix = menuSDL(window, renderer);
+    //Lancement du menu
+    int* choix = menuSDL(window, renderer,coin);
     
     printf("Menu closed \n");
 
 
     //Lancement du jeu !
-    if (mainGame(window, renderer,choix) == EXIT_FAILURE){
-        fprintf(stderr,"Erreur dans mainGame : %s", SDL_GetError());
-        goto Quit;
-    }
+    int coinGame = mainGame(window, renderer,choix);
 
 Quit:
     if(NULL != renderer)
@@ -301,6 +357,7 @@ Quit:
         SDL_DestroyWindow(window);
     IMG_Quit();
     SDL_Quit();
+    Mix_Quit();
     return statut;
 }
 

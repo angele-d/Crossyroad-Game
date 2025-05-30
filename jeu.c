@@ -464,8 +464,6 @@ Quit:
         SDL_DestroyRenderer(renderer);
     if(NULL != window)
         SDL_DestroyWindow(window);
-    IMG_Quit();
-    SDL_Quit();
     return coin;
 }
 
