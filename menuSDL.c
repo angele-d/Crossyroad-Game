@@ -26,16 +26,22 @@ int checkRectAtPos(SDL_Point click){
    return -1;
 }
 
-void addRect(SDL_Rect rect, SDL_Texture* texture){
+void addRect(SDL_Rect rect, SDL_Rect sprite, SDL_Texture* texture){
     if(nbRects >= LENALLRECTS) return;
     allRects[nbRects].rect = rect;
+    allRects[nbRects].sprite = sprite;
     allRects[nbRects].texture = texture;
     nbRects++;
 }
 
 void drawRects(SDL_Renderer* renderer){
     for(int i = 0; i < nbRects; i++){
-        SDL_RenderCopy(renderer, allRects[i].texture, NULL, &allRects[i].rect);
+        if(i<2 || i>9){
+            SDL_RenderCopy(renderer, allRects[i].texture, NULL, &allRects[i].rect);
+        }
+        else{
+            SDL_RenderCopy(renderer, allRects[i].texture, &allRects[i].sprite, &allRects[i].rect);
+        }
     }
 }
 
@@ -50,22 +56,34 @@ void drawPurshasedIA(SDL_Renderer* renderer, int rendererHeight){
     int nbPurshasedIA = 0;
     for(int i = 0; i < 8; i++){
         for(int j = 1 ; j <= purchasedIA[i] ; j++){
-            SDL_Rect rect = {20+110*(nbPurshasedIA%17),2*rendererHeight/3+110*(nbPurshasedIA/17),100,100};
-            SDL_RenderCopy(renderer,allRects[i+2].texture, NULL, &rect);
+            SDL_Rect rect = {20+110*(nbPurshasedIA%17),2*rendererHeight/3+110*(nbPurshasedIA/17)+30,100,100};
+            SDL_RenderCopy(renderer, allRects[i+2].texture, &allRects[i+2].sprite,&rect);
             nbPurshasedIA += 1;
         }
     }
 }
 
-void makeIATextures(SDL_Renderer* renderer, int rendererWidth, int rendererHeight){
-    SDL_Texture* IA = NULL;
+void makeIATextures(SDL_Renderer* renderer, int rendererWidth, int rendererHeight, int offsetX, int spriteWidth,int offsetY,int spriteHeight){
+    SDL_Texture *spriteTexture = NULL;
+    char path[100];
     for(int i = 0; i < 8; i++){ //8 poulets IA differents
-        IA = IMG_LoadTexture(renderer,"templatesMenu/pouletIATEMP.png");
-        if(NULL == IA){fprintf(stderr, "Erreur IMG_LoadTexture : %s", SDL_GetError());}
-        else{
-            SDL_Rect rectIA = {(rendererWidth)/7+180*i,(rendererHeight)/3,120,120};
-            addRect(rectIA,IA);
+        sprintf(path, "sprites/poulet/poulet_spritesheet_IA%d.png", i+1);
+        SDL_Surface* spriteSurface = IMG_Load(path);
+        if (!spriteSurface) {
+            SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Error in sprite surface init: %s", IMG_GetError());
+            exit(-1);
         }
+        spriteTexture = SDL_CreateTextureFromSurface(renderer, spriteSurface);
+        if (!spriteTexture) {
+            SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Error in sprite texture init: %s", SDL_GetError());
+            exit(-1);
+        }
+        else{
+            SDL_Rect spriteRect = {.x = offsetX*spriteWidth, .y = offsetY*spriteHeight, .w = spriteWidth, .h = spriteHeight};
+            SDL_Rect rectIA = {(rendererWidth)/7+180*i,(rendererHeight)/3-30,120,180};
+            addRect(rectIA,spriteRect,spriteTexture);
+        }
+        SDL_FreeSurface(spriteSurface);
     }
 }
 
@@ -75,8 +93,8 @@ void makeIADestroyTextures(SDL_Renderer* renderer, int rendererWidth, int render
         IADestroyer = IMG_LoadTexture(renderer,"templatesMenu/IADestroyerTEMP.png");
         if(NULL == IADestroyer){fprintf(stderr, "Erreur IMG_LoadTexture : %s", SDL_GetError());}
         else{
-            SDL_Rect rectIA = {(rendererWidth)/7+180*i+10,(rendererHeight)/3+130,100,60};
-            addRect(rectIA,IADestroyer);
+            SDL_Rect rectIA = {(rendererWidth)/7+180*i+10,(rendererHeight)/3+160,100,60};
+            addRect(rectIA,rectIA,IADestroyer);
         }
     }
 }
@@ -93,7 +111,10 @@ int* menuSDL(SDL_Window* window, SDL_Renderer* renderer){
     SDL_Texture* fondMenu = NULL;
     SDL_Texture* buttonPlay = NULL;
     SDL_Texture* buttonOption = NULL;
-    
+    int spriteWidth = 30;
+    int spriteHeight = 45;
+    int offsetX = 1;
+    int offsetY = 1;
 
     
     Mix_Chunk *musique = Mix_LoadWAV("Musique/Detente.wav");
@@ -131,13 +152,13 @@ int* menuSDL(SDL_Window* window, SDL_Renderer* renderer){
         goto Quit;
     }
     SDL_Rect rectPlay = {(rendererWidth-500)/2,-50,500,500};
-    addRect(rectPlay,buttonPlay);
+    addRect(rectPlay,rectPlay,buttonPlay);
 
-    SDL_Rect rectOption = {(rendererWidth-400)/2,600,400,100};
-    addRect(rectOption,buttonOption);
+    SDL_Rect rectOption = {(rendererWidth-400)/2,900,600,150};
+    addRect(rectOption,rectOption,buttonOption);
 
     //Achat de pouletos
-    makeIATextures(renderer,rendererWidth,rendererHeight);
+    makeIATextures(renderer,rendererWidth,rendererHeight, offsetX, spriteWidth, offsetY, spriteHeight);
     makeIADestroyTextures(renderer,rendererWidth,rendererHeight);
 
     //Events
@@ -278,6 +299,7 @@ Quit:
         SDL_DestroyRenderer(renderer);
     if(NULL != window)
         SDL_DestroyWindow(window);
+    IMG_Quit();
     SDL_Quit();
     return statut;
 }
