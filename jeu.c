@@ -6,7 +6,6 @@
 #include <time.h>
 #include "lanes.h"
 #include "jeuSDL.h"
-#include "menuSDL.h"
 
 void test(SDL_Renderer *renderer,int i, int j ,SDL_Texture *texture_herbe, SDL_Texture* texture_herbe_fleurie, SDL_Texture* texture_souche ,SDL_Texture* texture_arbre, SDL_Texture* texture_caillou){
     // Créer un rectangle pour mettre l'image du fond dedans
@@ -470,60 +469,3 @@ Quit:
     return statut;
 }
 
-
-int main(void){
-    // Initialise la fenêtre
-    SDL_Renderer *renderer = NULL;
-    int statut = EXIT_FAILURE;
-
-    if(0 < SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO))
-    {
-        fprintf(stderr, "Erreur SDL_Init : %s", SDL_GetError());
-        goto Quit;
-    }
-    SDL_Window* window = SDL_CreateWindow("Jeu de le poulet", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 800, 600, SDL_WINDOW_FULLSCREEN_DESKTOP | SDL_WINDOW_SHOWN);
-    if(NULL == window)
-    {
-        fprintf(stderr, "Erreur SDL_CreateWindow : %s", SDL_GetError());
-        goto Quit;
-    }
-    renderer = SDL_CreateRenderer(window, -1,SDL_RENDERER_PRESENTVSYNC);
-    if(NULL == renderer)
-    {
-        fprintf(stderr, "Erreur SDL_CreateRenderer : %s", SDL_GetError());
-        statut = EXIT_FAILURE;
-        goto Quit;
-    }
-    if (Mix_Init(MIX_INIT_MP3 | MIX_INIT_OGG) == 0) {
-        printf("Erreur Mix_Init : %s\n", Mix_GetError());
-        SDL_Quit();
-        return EXIT_FAILURE;
-    }
-    if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0) {
-        fprintf(stderr, "Erreur SDL_mixer : %s\n", Mix_GetError());
-        exit(1);
-    }
-     
-    statut = EXIT_SUCCESS;
-
-    //Lancement du menu
-    
-    int* choix = menuSDL(window, renderer);
-    
-    printf("Menu closed \n");
-
-
-    //Lancement du jeu !
-    if (mainGame(window, renderer,choix) == EXIT_FAILURE){
-        fprintf(stderr,"Erreur dans mainGame : %s", SDL_GetError());
-        goto Quit;
-    }
-
-Quit:
-    if(NULL != renderer)
-        SDL_DestroyRenderer(renderer);
-    if(NULL != window)
-        SDL_DestroyWindow(window);
-    SDL_Quit();
-    return statut;
-}
