@@ -6,7 +6,7 @@
 #include <SDL2/SDL_mixer.h>
 
 int dedans(SDL_Point click, SDL_Rect* list){
-    for(int i = 0 ; i < 9 ; i++){
+    for(int i = 0 ; i < 8 ; i++){
         if(SDL_PointInRect(&click, &list[i])){
             return i;
         }
@@ -25,20 +25,19 @@ int* option(SDL_Renderer* renderer, SDL_Texture* fondMenu,SDL_Event event, int b
     SDL_Texture* im_map1 = IMG_LoadTexture(renderer, "templatesMenu/fond_menu_son_1.png");
     SDL_Texture* im_map2 = IMG_LoadTexture(renderer, "templatesMenu/fond_menu_son_2.png");
     SDL_Texture* im_map3 = IMG_LoadTexture(renderer, "templatesMenu/fond_menu_son_3.png");
-    SDL_Texture* im_map4 = IMG_LoadTexture(renderer, "templatesMenu/fond_menu_son_4.png");
     SDL_Texture* im_poulet1 = IMG_LoadTexture(renderer, "templatesMenu/fond_menu_son_poulet_1.png");
     SDL_Texture* im_poulet2 = IMG_LoadTexture(renderer, "templatesMenu/fond_menu_son_poulet_2.png");
     SDL_Texture* im_poulet3 = IMG_LoadTexture(renderer, "templatesMenu/fond_menu_son_poulet_3.png");
     SDL_Texture* im_poulet4 = IMG_LoadTexture(renderer, "templatesMenu/fond_menu_son_poulet_4.png");
-    SDL_Rect* rect_list = malloc(sizeof(SDL_Rect)*9);
+    SDL_Rect* rect_list = malloc(sizeof(SDL_Rect)*8);
     SDL_RenderClear(renderer);
     SDL_RenderCopy(renderer,fondMenu,NULL,NULL);
 
     int rendererWidth, rendererHeight; //Taille du renderer
     SDL_GetRendererOutputSize(renderer, &rendererWidth, &rendererHeight);
 
-    for(int i = 0 ; i < 8 ; i++){
-        if(i<4){
+    for(int i = 0 ; i < 7 ; i++){
+        if(i<3){
             *(rect_list + i) = (SDL_Rect){400 + i*300,2*rendererHeight/5,100,100};
             if(i == 0){
                 SDL_RenderCopy(renderer,im_map1, NULL, &rect_list[i]);
@@ -49,19 +48,16 @@ int* option(SDL_Renderer* renderer, SDL_Texture* fondMenu,SDL_Event event, int b
             else if(i == 2){
                 SDL_RenderCopy(renderer,im_map3, NULL, &rect_list[i]);
             }
-            else{
-                SDL_RenderCopy(renderer,im_map4, NULL, &rect_list[i]);
-            }
         }
         else{
-            *(rect_list + i) = (SDL_Rect){400 + (i-4)*300,3*rendererHeight/5-50,100,100};
-            if(i == 4){
+            *(rect_list + i) = (SDL_Rect){400 + (i-3)*300,3*rendererHeight/5-50,100,100};
+            if(i == 3){
                 SDL_RenderCopy(renderer,im_poulet1, NULL, &rect_list[i]);
             }
-            else if(i == 5){
+            else if(i == 4){
                 SDL_RenderCopy(renderer,im_poulet2, NULL, &rect_list[i]);
             }
-            else if(i == 6){
+            else if(i == 5){
                 SDL_RenderCopy(renderer,im_poulet3, NULL, &rect_list[i]);
             }
             else{
@@ -69,8 +65,8 @@ int* option(SDL_Renderer* renderer, SDL_Texture* fondMenu,SDL_Event event, int b
             }
         }
     }
-    *(rect_list + 8) = (SDL_Rect){rendererWidth/2-100,4*rendererHeight/5,200,200}; //Ca c'est le truc de retour à la page d'accueil
-    SDL_RenderCopy(renderer,text, NULL, &rect_list[8]);
+    *(rect_list + 7) = (SDL_Rect){rendererWidth/2-100,4*rendererHeight/5,200,200}; //Ca c'est le truc de retour à la page d'accueil
+    SDL_RenderCopy(renderer,text, NULL, &rect_list[7]);
     int leave = 0;
     int canals = -1;
     int* optionChoice = malloc(sizeof(int)*2);
@@ -85,37 +81,34 @@ int* option(SDL_Renderer* renderer, SDL_Texture* fondMenu,SDL_Event event, int b
                 if(canals >= 0 && Mix_Playing(canals))
                     Mix_HaltChannel(canals);
                 switch (dedans(click,rect_list)){
-                case 0:
+                case 3:
                     canals = Mix_PlayChannel(-1, boing1, 0);
                     bruit_poulet = 1;
                     break;
-                case 1:
+                case 4:
                     canals = Mix_PlayChannel(-1, boing2, 0);
                     bruit_poulet = 2;
                     break;
-                case 2:
+                case 5:
                     canals = Mix_PlayChannel(-1, boing3, 0);
                     bruit_poulet = 3;
                     break;
-                case 3: // Pas de son pour le poulet qui se déplace
+                case 6: // Pas de son pour le poulet qui se déplace
                     bruit_poulet = 0;
                     break;
-                case 4:
+                case 0:
                     canals = Mix_PlayChannel(-1, map1, 0);
                     bruit_map = 1;
                     break;
-                case 5:
+                case 1:
                     canals = Mix_PlayChannel(-1, map2, 0);
                     bruit_map = 2;
                     break;
-                case 6:
+                case 2:
                     canals = Mix_PlayChannel(-1, map3, 0);
                     bruit_map = 3;
                     break;
-                case 7: // Pas de son de fond
-                    bruit_map = 0;
-                    break;
-                case 8:
+                case 7:
                     leave = 1;
                     break;
                 default:
@@ -137,7 +130,6 @@ int* option(SDL_Renderer* renderer, SDL_Texture* fondMenu,SDL_Event event, int b
     SDL_DestroyTexture(im_map1);
     SDL_DestroyTexture(im_map2);
     SDL_DestroyTexture(im_map3);
-    SDL_DestroyTexture(im_map4);
     SDL_DestroyTexture(im_poulet1);
     SDL_DestroyTexture(im_poulet2);
     SDL_DestroyTexture(im_poulet3);
