@@ -132,21 +132,33 @@ void prix_poulet(SDL_Renderer* renderer, int rendererWidth, int rendererHeight){
     int reste = 0;
     int coin = 0;
     int j;
-    for(int i = 0; i < 8; i++){ //8 destroyers de poulet IA differents
+    sprintf(path, "sprites/Numéro/%d.png", 5);
+    SDL_Surface* spriteSurface = IMG_Load(path);
+    coin_png= SDL_CreateTextureFromSurface(renderer, spriteSurface);
+    SDL_Rect rect = {(rendererWidth)/7+10,(rendererHeight)/3+200,100,60};
+    addRect(rect,rect,coin_png);
+    SDL_FreeSurface(spriteSurface);
+    for(int i = 1; i < 8; i++){
         coin = (i+1)*5;
+        j = 0;
         while(coin > 0){
-            j = 0;
             reste = coin % 10;
-            if(coin > 0){
-                coin = coin / 10;
-                sprintf(path, "sprites/Numéro/%d.png", reste);
-                SDL_Surface* spriteSurface = IMG_Load(path);
-                SDL_Texture* coin_png= SDL_CreateTextureFromSurface(renderer, spriteSurface);
-                SDL_Rect rect = {(rendererWidth)/7+180*i+10+j*50,(rendererHeight)/3+200,100,60};
-                addRect(rect,rect,coin_png);
-                SDL_FreeSurface(spriteSurface);
-                i++;
+            coin = coin / 10;
+            sprintf(path, "sprites/Numéro/%d.png", reste);
+            SDL_Surface* spriteSurface = IMG_Load(path);
+            if (!spriteSurface) {
+                printf("Erreur: Impossible de charger l'image %s : %s\n", path, IMG_GetError());
+                break; // ou continue, selon ton besoin
             }
+            coin_png= SDL_CreateTextureFromSurface(renderer, spriteSurface);
+            SDL_FreeSurface(spriteSurface);
+            if (!coin_png) {
+                printf("Erreur SDL_CreateTextureFromSurface pour %s\n", path);
+                break; // ou continue;
+            }
+            SDL_Rect rect = {(rendererWidth)/7+180*i+40-j*50,(rendererHeight)/3+200,100,60};
+            addRect(rect,rect,coin_png);
+            j++;
         }
     }
 }
@@ -300,6 +312,7 @@ Quit:
     if (buttonPlay) SDL_DestroyTexture(buttonPlay);
     if(NULL != fondMenu)
         SDL_DestroyTexture(fondMenu);
+    IMG_Quit();
     return choix;
 }
 
