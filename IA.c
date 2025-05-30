@@ -390,8 +390,8 @@ int* IA_7(Map* map,int xPoulet, int yPoulet){
 
 }
 
-/*
-// IA Dijkstra
-int* IA_8(Map* map,int xPoulet, int yPoulet){}
+int* IA_8(Map* map,int xPoulet, int yPoulet){
+    return dijkstra(map, xPoulet, Ypoulet);
+}
 
-*/
+
