@@ -1,7 +1,7 @@
 #ifndef IA_H
 #define IA_H
 #include "lanes.h"
-
+#define TEMPSREFLEXIONIA7 100
 int* IA_1(Map* map,int xPoulet, int yPoulet);
 int* IA_2(Map* map,int xPoulet, int yPoulet); 
 int* IA_3(Map* map,int xPoulet, int yPoulet);

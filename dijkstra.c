@@ -168,25 +168,23 @@ int* dijkstra (Map* map, int Xpoulet, int Ypoulet){
 
     // L'IA ne sera pas capable de revenir en arrière, on prendra donc la lane a partir de Y.
     Map* map = mapY(map,Ypoulet);
+    map = mapCopy(map);
     int newYpoulet = 0;
     int yObjectif = 0;
     Map* mapparcour = map;
 
     //Il nous faut maintenant définir un objectif pour l'algorithme de dijkstra, le but sera d'atteindre une prairie sécurisée.
-    //! Pour l'instant, on suppose qu'il y a au moins une prairie après le poulet dans la map
     // * Durant le parcours, lorsque j'aurais la fonction pour copier la map, on updatera la map de tempsreflexionIA a chaque itération de parcours 
-    while(mapparcour->lane->type == 'p'){
-        mapparcour = mapparcour->next;
-        yObjectif++;
-    }
-    while(mapparcour->lane->type != 'p'){
-        mapparcour = mapparcour->next;
-        yObjectif++;
-    }
     //Pour éviter que le poulet reste coincé, on veut arriver à la FIN de la prochaine prairie sécurisé.
     while(mapparcour->next->lane->type == 'p'){
         mapparcour =mapparcour->next;
+        updateMap(mapparcour(TEMPSREFLEXIONIA8*1.25));
         yObjectif++
+        if(mapparcour == NULL){ // ? Cas où le poulet est trop avancé pour voir la prochaine prairie : il attend.
+            coordsReturn[0] = Xpoulet;
+            coordsReturn[1] = Ypoulet;
+            return coordsReturn;
+        }
     }
     laneObjectif = mapparcour->lane;
 

@@ -1,6 +1,7 @@
 #include "lanes.h"
 #define MAXRECHERCHE 500
 #define INF 10000
+#define TEMPSREFLEXIONIA8 100
 typedef struct _case_dijkstra{
     int x;
     int y;
