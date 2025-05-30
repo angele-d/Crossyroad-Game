@@ -381,7 +381,8 @@ int* IA_7(Map* map,int xPoulet, int yPoulet){
                 break;
             }
         }
-        if(iter >= 499){
+        if(iter < 499){ //Si le problème n'est pas qu'il a réfléchit trop longtemps, alors il ne faut pas bouger, le temps
+        //que le fond défile.
             sortie[1] = yPoulet;
         }
         return sortie;
