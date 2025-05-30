@@ -6,7 +6,6 @@
 #include <time.h>
 #include "lanes.h"
 #include "jeuSDL.h"
-#include "menuSDL.h"
 
 void test(SDL_Renderer *renderer,int i, int j ,SDL_Texture *texture_herbe, SDL_Texture* texture_herbe_fleurie, SDL_Texture* texture_souche ,SDL_Texture* texture_arbre, SDL_Texture* texture_caillou){
     // Créer un rectangle pour mettre l'image du fond dedans
@@ -470,6 +469,7 @@ Quit:
     return statut;
 }
 
+<<<<<<< HEAD
 
 int main(void){
     // Initialise la fenêtre
@@ -528,3 +528,5 @@ Quit:
     SDL_Quit();
     return statut;
 }
+=======
+>>>>>>> 36e19bf36632cc0abcef7930e8826abef4707c18

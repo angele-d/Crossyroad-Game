@@ -5,6 +5,7 @@
 #include <SDL2/SDL_mixer.h>
 #include "menuSDL.h"
 #include "option.h"
+#include "jeu.h"
 
 int nbRects = 0;
 int purchasedIA[8] = {0,0,0,0,0,0,0,0};
@@ -101,6 +102,12 @@ void makeIADestroyTextures(SDL_Renderer* renderer, int rendererWidth, int render
 int* menuSDL(SDL_Window* window, SDL_Renderer* renderer){
     //Initialisation
     
+    //Au cas où il y a des "Goto Quit" (pour pas faire bug)
+    int* choix = malloc(sizeof(int)*2);
+    *choix = -1;
+    *(choix+1) = -1;
+
+
     SDL_Texture* fondMenu = NULL;
     SDL_Texture* buttonPlay = NULL;
     SDL_Texture* buttonOption = NULL;
@@ -219,10 +226,11 @@ int* menuSDL(SDL_Window* window, SDL_Renderer* renderer){
         SDL_RenderPresent(renderer);
     }
 
-Quit:
-    int* choix = malloc(sizeof(int)*2);
+    
     *choix = bruit_map;
     *(choix+1) = bruit_poulet;
+
+Quit:
     Mix_HaltChannel(-1);
     Mix_FreeChunk(musique);
     Mix_FreeChunk(bip);
@@ -236,3 +244,62 @@ Quit:
     Mix_Quit();
     return choix;
 }
+
+
+int main(void){
+    // Initialise la fenêtre
+    SDL_Renderer *renderer = NULL;
+    int statut = EXIT_FAILURE;
+
+    if(0 < SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO))
+    {
+        fprintf(stderr, "Erreur SDL_Init : %s", SDL_GetError());
+        goto Quit;
+    }
+    SDL_Window* window = SDL_CreateWindow("Jeu de le poulet", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 800, 600, SDL_WINDOW_FULLSCREEN_DESKTOP | SDL_WINDOW_SHOWN);
+    if(NULL == window)
+    {
+        fprintf(stderr, "Erreur SDL_CreateWindow : %s", SDL_GetError());
+        goto Quit;
+    }
+    renderer = SDL_CreateRenderer(window, -1,SDL_RENDERER_PRESENTVSYNC);
+    if(NULL == renderer)
+    {
+        fprintf(stderr, "Erreur SDL_CreateRenderer : %s", SDL_GetError());
+        statut = EXIT_FAILURE;
+        goto Quit;
+    }
+    if (Mix_Init(MIX_INIT_MP3 | MIX_INIT_OGG) == 0) {
+        printf("Erreur Mix_Init : %s\n", Mix_GetError());
+        SDL_Quit();
+        return EXIT_FAILURE;
+    }
+    if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0) {
+        fprintf(stderr, "Erreur SDL_mixer : %s\n", Mix_GetError());
+        exit(1);
+    }
+     
+    statut = EXIT_SUCCESS;
+
+    //Lancement du menu
+    
+    int* choix = menuSDL(window, renderer);
+    
+    printf("Menu closed \n");
+
+
+    //Lancement du jeu !
+    if (mainGame(window, renderer,choix) == EXIT_FAILURE){
+        fprintf(stderr,"Erreur dans mainGame : %s", SDL_GetError());
+        goto Quit;
+    }
+
+Quit:
+    if(NULL != renderer)
+        SDL_DestroyRenderer(renderer);
+    if(NULL != window)
+        SDL_DestroyWindow(window);
+    SDL_Quit();
+    return statut;
+}
+

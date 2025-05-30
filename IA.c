@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "lanes.h"
+#include "dijkstra.h"
 
 int droit(Map* map, int x, int y){
     Lane* lane = laneY(map,y);
@@ -343,11 +344,55 @@ int* IA_6(Map* map_o,int xPoulet, int yPoulet){
     removeMap(map2);
     return coordsReturn;
 }
-/*
-// IA Neat(algo dispo sur drive 1A)
-int* IA_7(Map* map,int xPoulet, int yPoulet){}
 
-// IA Dijkstra
-int* IA_8(Map* map,int xPoulet, int yPoulet){}
+// IA QUI ATTEND LE MEILLEUR MOMENT POUR COMMENCER A AVANCER EN SIMULANT CE QU'IL SE PASSERAIT SI ELLE AVANCAIT
+int* IA_7(Map* map,int xPoulet, int yPoulet){
+    Map * mapfront = mapY(map,yPoulet);
+    if(mapfront->lane->type != 'p' ||mapfront->lane->type !='l' || nextLaneType(mapfront)=='p'|| nextLaneType(mapfront)=='l'){
+        return IA_5(map,xPoulet,yPoulet);
+    }
+    int* sortie = malloc(sizeof(int)*2);
+    sortie[0] = xPoulet;
+    sortie[1] = yPoulet +1;
+    else{
+        mapfront = mapCopy(mapfront);
+        int iter = 0;
+        int x =0;
+        int y = 0;
+        while(mapfront->next != NULL && iter != 500){
+            iter++;
+            int* sortie = (IA_5(map,xPoulet,yPoulet));
+            if(sortie[1] != y){
+            mapfront = mapfront->next; //Si l'IA5 nous ferait avancer, c'est que tout va bien
+            updateMap(mapfront,TEMPSREFLEXIONIA7);
+            y++
+            }
 
-*/
+            else{// Si on avance pas, est ce que cela nous tuerais ?
+                x = sortie[0];
+                updateMap(mapfront,TEMPSREFLEXIONIA7);
+                if(mort(mapfront,x,y)){ //Si oui alors mieux vaut ne pas avancer du tout
+                sortie[0] = xPoulet;
+                sortie[1] = yPoulet;
+                    break; 
+                } 
+            }
+            if(mapfront->lane->type == 'p'){
+                break;
+            }
+        }
+        if(iter < 499){ //Si le problème n'est pas qu'il a réfléchit trop longtemps, alors il ne faut pas bouger, le temps
+        //que le fond défile.
+            sortie[1] = yPoulet;
+        }
+        return sortie;
+
+    }
+
+}
+
+int* IA_8(Map* map,int xPoulet, int yPoulet){
+    return dijkstra(map, xPoulet, Ypoulet);
+}
+
+
