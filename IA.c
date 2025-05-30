@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "lanes.h"
+#include "dijkstra.h"
 
 int droit(Map* map, int x, int y){
     Lane* lane = laneY(map,y);
