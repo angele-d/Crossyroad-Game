@@ -99,6 +99,7 @@ int* deplacement(SDL_Renderer *renderer, int sens, int* coord,SDL_Texture *cuiss
 int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* result){
     int coin = 0;
     int quitter = 0;
+    int score = 0;
     if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0) {
         fprintf(stderr, "Erreur SDL_mixer : %s\n", Mix_GetError());
         exit(1);
@@ -467,7 +468,8 @@ Quit:
     if(NULL != window)
         SDL_DestroyWindow(window);
     *result = coin;
-    *(result+1) = quitter;
+    *(result+1) = score;
+    *(result+2) = quitter;
     return result;
 }
 

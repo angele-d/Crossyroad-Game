@@ -384,9 +384,10 @@ int main(void){
     }
      
     statut = EXIT_SUCCESS;
-    int* result = malloc(sizeof(int)*2);
-    *(result+1) = 0;
-    while(*(result+1) == 0){
+    int* result = malloc(sizeof(int)*3);
+    *(result+2) = 0;
+    int score = 0;
+    while(*(result+2) == 0){
     //Lancement du menu
     int* choix = menuSDL(window, renderer,coin);
     
@@ -396,6 +397,7 @@ int main(void){
     //Lancement du jeu !
     result = mainGame(window, renderer,choix,result);
     coin += *result;
+    score = *(result+1);
     }
 
 Quit:
