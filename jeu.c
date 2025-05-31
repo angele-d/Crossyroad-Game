@@ -479,15 +479,12 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
         update_pos_Poulet(poulet, time);
         check_if_is_dead(poulet);
         if(!(poulet->alive)){
-            //il faut arrêter le jeu et retourner au menu ?
-            printf("mort! \n");
+            //il faut arrêter le jeu et retourner au menu 
             leavePage=SDL_TRUE;
-            quitter = 1;
         }
     }
     // Une fois qu'on a appuyé sur Echap
 Quit:
-    destroyPoulet(poulet);
     removeTabVisu(tab);
     removeMap(map);
     if(map_son!=NULL){
@@ -511,11 +508,13 @@ Quit:
     removeTexture(texture_piece);
     removeTexture(spriteDecor);
     removeTexture(spriteTexture);
-
-    if(NULL != renderer)
-        SDL_DestroyRenderer(renderer);
-    if(NULL != window)
-        SDL_DestroyWindow(window);
+    if(poulet->alive){
+        if(NULL != renderer)
+            SDL_DestroyRenderer(renderer);
+        if(NULL != window)
+            SDL_DestroyWindow(window);
+    }
+    destroyPoulet(poulet);
     *result = coin;
     *(result+1) = score;
     *(result+2) = quitter;
