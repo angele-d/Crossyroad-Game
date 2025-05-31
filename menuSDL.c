@@ -193,7 +193,6 @@ int* menuSDL(SDL_Window* window, SDL_Renderer* renderer, int coin){
     int offsetY = 0;
     int time_frame = 0;
 
-    
     Mix_Chunk *musique = Mix_LoadWAV("Musique/Detente.wav");
     Mix_Chunk *bip = Mix_LoadWAV("Musique/bip.wav");
     Mix_Chunk *play = Mix_LoadWAV("Musique/play.wav");
@@ -354,6 +353,7 @@ int main(void){
     SDL_Renderer *renderer = NULL;
     int statut = EXIT_FAILURE;
     int coin = 50;
+    char* biome = "prairie";
 
     if(0 < SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO))
     {
@@ -395,7 +395,7 @@ int main(void){
 
 
     //Lancement du jeu !
-    result = mainGame(window, renderer,choix,result);
+    result = mainGame(window, renderer,choix,result,biome);
     coin += *result;
     score = *(result+1);
     }

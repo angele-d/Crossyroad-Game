@@ -6,6 +6,9 @@
 #include "lanes.h"
 #include "structures.h"
 
+#define SPRITEWIDTH 30
+#define SPRITEHEIGHT 45
+
 typedef struct tabVisu{
     int* tab;
     struct tabVisu* next;

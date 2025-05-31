@@ -5,7 +5,6 @@
 #include <stdlib.h>
 #include <time.h>
 #include "lanes.h"
-#include "jeuSDL.h"
 #include "jeu.h"
 
 void fond(SDL_Renderer *renderer,int i, int j ,SDL_Texture *texture){
@@ -44,7 +43,7 @@ int* sens_dep(int sens,int bond, int* coord){
 
 int* deplacement(SDL_Renderer *renderer, int sens, int* coord,SDL_Texture *cuisse, int orientationPoulet, SDL_Texture* spriteTexture){
     //longueur du saut du poulet
-    int bond = 36;
+    int bond = 37;
     coord = sens_dep(sens,bond, coord);
     int offsetY = orientationPoulet + 4;
     int offsetX;
@@ -83,7 +82,7 @@ int* deplacement(SDL_Renderer *renderer, int sens, int* coord,SDL_Texture *cuiss
     return coord;
 }
 
-int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* result){
+int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* result, char* biome){
     int coin = 0;
     int quitter = 0;
     int score = 0;
@@ -173,12 +172,12 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
     SDL_Texture* texture_piece = IMG_LoadTexture(renderer, "sprites/piece.png");
 
 
-    SDL_Rect cuisse_rect = {-200,-200,300,300};
+    SDL_Rect cuisse_rect = {-200,-200,360,540};
     SDL_Event event;
     SDL_bool leavePage = SDL_FALSE;
     int i=300;
     // Coordonnées du poulet initiales
-    int coord_poulet[] = {300, -100, 0};
+    int coord_poulet[] = {350, 300, 0};
     SDL_RenderCopy(renderer, cuisse, NULL, &cuisse_rect);
 
     Map* map = startMap(17);
@@ -197,8 +196,8 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
     int coordTrain = 0;
 
     // pour gestion affichage poulet
-    int numLanePoulet;
-    int numTilePoulet;
+    int numLanePoulet = 5;
+    int numTilePoulet = 7;
     bool pouletSurLane = false;
 
     //pour gestion sprite sheet
@@ -239,6 +238,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
             }
             tab = majTabVisu(tab, map->lane);
             i=300;
+            numLanePoulet --;
         }
         // Céer les multiples bandes de la map
 
@@ -387,19 +387,19 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                     // printf("Flèche droite pressée\n");
                     numTilePoulet ++;
                     orientationPoulet = 3;
-                    deplacement(renderer, 1, coord_poulet,spriteTexture, orientationPoulet, spriteTexture);
+                    //deplacement(renderer, 1, coord_poulet,spriteTexture, orientationPoulet, spriteTexture);
                     break;
                 case SDL_SCANCODE_LEFT:
                     //printf("Flèche gauche pressée\n");
                     numTilePoulet --;
                     orientationPoulet = 2;
-                    deplacement(renderer, 2, coord_poulet,spriteTexture, orientationPoulet, spriteTexture);
+                    //deplacement(renderer, 2, coord_poulet,spriteTexture, orientationPoulet, spriteTexture);
                     break;
                 case SDL_SCANCODE_UP: //ici à modifier pour aussi faire bouger le fond
                     //printf("Flèche haut pressée\n");
                     numLanePoulet ++;
                     orientationPoulet = 1;
-                    deplacement(renderer, 3, coord_poulet,spriteTexture, orientationPoulet, spriteTexture);
+                    //deplacement(renderer, 3, coord_poulet,spriteTexture, orientationPoulet, spriteTexture);
                     i=i-23;
                     *coord_poulet -= 20*2;
                     *(coord_poulet+1) += 20;
@@ -408,7 +408,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                     //printf("Flèche bas pressée\n");
                     numLanePoulet --;
                     orientationPoulet = 0;
-                    deplacement(renderer, 4, coord_poulet,spriteTexture, orientationPoulet, spriteTexture);
+                    //deplacement(renderer, 4, coord_poulet,spriteTexture, orientationPoulet, spriteTexture);
                     break;
                 default:
                 offsetY=orientationPoulet;
@@ -473,6 +473,7 @@ Quit:
     removeTexture(texture_voiture2_ar);
     removeTexture(texture_voiture2_av);
     removeTexture(texture_wagon);
+    removeTexture(texture_piece);
 
     removeTexture(texture);
     removeTexture(cuisse);
