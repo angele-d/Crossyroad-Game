@@ -88,6 +88,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
     int coin = 0;
     int quitter = 0;
     int score = 0;
+    int enArrière = 0;
     if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0) {
         fprintf(stderr, "Erreur SDL_mixer : %s\n", Mix_GetError());
         exit(1);
@@ -431,6 +432,12 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                         i=i-23;
                         *coord_poulet -= 20*2;
                         *(coord_poulet+1) += 20;
+                        if(enArrière == 0){
+                            score ++;
+                        }
+                        else{
+                            enArrière --;
+                        }
                     }
                     orientationPoulet = 1;
                     break;
@@ -438,6 +445,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                     //printf("Flèche bas pressée\n");
                     if(move_down(poulet, laneY(map, numLanePoulet+1))){
                         numLanePoulet ++;
+                        enArrière ++ ;
                     }
                     orientationPoulet = 0;
                     //deplacement(renderer, 4, coord_poulet,spriteTexture, orientationPoulet, spriteTexture);
