@@ -466,8 +466,6 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
             //il faut arrêter le jeu et retourner au menu 
             leavePage=SDL_TRUE;
         }
-        printf("%d \n", orientationPoulet);
-        printf("delais : %d\n", delais);
     }
     // Une fois qu'on a appuyé sur Echap
 Quit:
