@@ -178,11 +178,12 @@ void lanesSdlRondins(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureD
             default:
                 break;
         }
-        if(pouletSurLane){
-            if(numTuilePoulet == k){
-                SDL_Rect cuisse_rect = genereRect(i, j, k);
-                afficherPoulet(renderer, k, offsetX, offsetY, orientationPoulet, delais, spriteTexture, cuisse_rect);
-            }
+    }
+    for(int k=0; k<VIEWLENGTH; k++){
+        if(pouletSurLane && numTuilePoulet==k){
+            SDL_Rect cuisse_rect = genereRect(i, j, k);
+            afficherPoulet(renderer, k, offsetX, offsetY, orientationPoulet, delais, spriteTexture, cuisse_rect);
+            break;
         }
     }
 }
