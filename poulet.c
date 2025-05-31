@@ -99,6 +99,9 @@ void check_if_is_dead(Poulet* poulet){ // A appeler après chaque mise à jour d
 // Met à jour la position du poulet au niveau de la tile et aussi de la coordonnée
 void update_pos_Poulet(Poulet* poulet, int time){ // A appeler après chaque mise à jour du jeu
     Lane * l = poulet->lane;
+    if(l->coin[poulet->tile]){
+        l->coin[poulet->tile] = false;
+    }
     // Le poulet se déplace sur le rondin
     if(l->type == 'b'){
         if(l->direction){
