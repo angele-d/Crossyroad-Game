@@ -210,7 +210,10 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
     SDL_Rect cuisse_rect = {-200,-200,360,540};
     SDL_Event event;
     SDL_bool leavePage = SDL_FALSE;
-    int i=300;
+    int i=300;//scrolling vertical, défilement standard
+    int r=0; // scrolling horizontal, défilement sur les rondins
+    bool pouletSurRondin = false;
+
     // Coordonnées du poulet initiales
     int coord_poulet[] = {350, 300, 0};
 
@@ -381,7 +384,16 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                     }
                     break;
                 case('b'):
-                    delais = lanesSdlRondins(renderer, i, j, spriteDecor, lane, pouletSurLane, numTilePoulet, offsetX, spriteTexture, delais, orientationPoulet, texture_rondin1, texture_rondin2, texture_rondin3);
+                    if(pouletSurLane){
+                        pouletSurRondin=true;
+                    }
+                    else{
+                        if(pouletSurRondin){
+                            pouletSurRondin=false;
+                            //r=0;
+                        }
+                    }
+                    delais = lanesSdlRondins(renderer, i, j, r, spriteDecor, lane, pouletSurLane, numTilePoulet, offsetX, spriteTexture, delais, orientationPoulet, texture_rondin1, texture_rondin2, texture_rondin3);
                     break;
                 default:
                     break;
@@ -458,13 +470,16 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
         // Temps d'apparition de l'image à l'écran
         SDL_Delay(40);
         i = i-1;
+        if(pouletSurRondin){
+            r ++;
+        }
         // Met à jour la fenêtre
         SDL_RenderPresent(renderer);
         update_pos_Poulet(poulet, time);
         check_if_is_dead(poulet);
         if(!(poulet->alive)){
             //il faut arrêter le jeu et retourner au menu 
-            leavePage=SDL_TRUE;
+            //leavePage=SDL_TRUE;
         }
     }
     // Une fois qu'on a appuyé sur Echap
