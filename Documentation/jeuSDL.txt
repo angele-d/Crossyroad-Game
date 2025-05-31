@@ -82,8 +82,6 @@ lanesSdlRondins{
         Lane* lane : lane qu'on ajoute
         bool pouletSurLane : si le poulet est sur la lane qu'on génère ou pas
         int numTuilePoulet : numéro de la tuile sur laquelle est le poulet
-        SDL_Texture* texture_piece : texture des pièces
-        bool* tabPiece : table des positions des pièces sur les lanes
         int offsetX : coordonnées pour les textures du poulet
         int offsetY : coordonnées pour les textures du poulet
         SDL_Texture* spriteTexture : sprite sheet pour le poulet
@@ -114,6 +112,7 @@ void lanesSdlRouteSimple{
         Lane* lane : lane qu'on ajoute
         bool pouletSurLane : si le poulet est sur la lane qu'on génère ou pas
         int numTuilePoulet : numéro de la tuile sur laquelle est le poulet
+        int coin : nombre de coin récoltés
     :param sortie:
         void
     :description:
@@ -137,6 +136,7 @@ laneSdlRiviereLylipad{
         Lane* lane : lane que l'on veut afficher
         bool pouletSurLane : si le poulet est sur la lane qu'on génère ou pas
         int numTuilePoulet : numéro de la tuile sur laquelle est le poulet
+        int coin : nombre de coin récoltés
     :param sortie:
         void
     :description:
@@ -168,6 +168,7 @@ laneSdlHerbe{
         int* tabVisu : tableau créer par la fonction laneVisuSdlHerbe pour la lane que l'on veut générer
         bool pouletSurLane : si le poulet est sur la lane qu'on génère ou pas
         int numTuilePoulet : numéro de la tuile sur laquelle est le poulet
+        int coin : nombre de coin récoltés
     :param sortie:
         void
     :description:
@@ -189,6 +190,7 @@ void laneSdlTrain(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_rai
         int orientationPoulet : l'orientation actuelle du poulet
         bool pouletSurLane : si le poulet est sur la lane qu'on génère ou pas
         int numTuilePoulet : numéro de la tuile sur laquelle est le poulet
+        int coin : nombre de coin récoltés
     :param sortie:
         void
     :description:
