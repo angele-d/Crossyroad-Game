@@ -177,11 +177,21 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
 
     SDL_FreeSurface(spriteSurfaceDecor);
 
-    // importation des autres texture (à mettre en sprite sheet après ?)
+    // importation des autres texture autre que les tuiles :
+    SDL_Texture* texture_rondin1;
+    SDL_Texture* texture_rondin2;
+    SDL_Texture* texture_rondin3;
+    if(biome == 'r'){
+        texture_rondin1 = IMG_LoadTexture(renderer, "sprites/biome rose/rondins.png");
+        texture_rondin2 = IMG_LoadTexture(renderer, "sprites/biome rose/rondins2.png");
+        texture_rondin3 = IMG_LoadTexture(renderer, "sprites/biome rose/rondins3.png");
+    }
+    else{
+        texture_rondin1 = IMG_LoadTexture(renderer, "sprites/biome prairie/rondins.png");
+        texture_rondin2 = IMG_LoadTexture(renderer, "sprites/biome prairie/rondins2.png");
+        texture_rondin3 = IMG_LoadTexture(renderer, "sprites/biome prairie/rondins3.png");
+    }
 
-    SDL_Texture* texture_rondin1 = IMG_LoadTexture(renderer, "sprites/rondins.png");
-    SDL_Texture* texture_rondin2 = IMG_LoadTexture(renderer, "sprites/rondins2.png");
-    SDL_Texture* texture_rondin3 = IMG_LoadTexture(renderer, "sprites/rondins3.png");
     SDL_Texture* texture_voiture1_av = IMG_LoadTexture(renderer, "sprites/voiture.png");
     SDL_Texture* texture_voiture2_av = IMG_LoadTexture(renderer, "sprites/voiture2.png");
     SDL_Texture* texture_voiture1_ar = IMG_LoadTexture(renderer, "sprites/voiturearriere.png");
