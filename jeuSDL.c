@@ -160,7 +160,7 @@ int randomNb(int mod){
     return num%mod;
 }
 
-void lanesSdlRondins(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDecor, Lane* lane, bool pouletSurLane, int numTuilePoulet, int offsetX, int offsetY, SDL_Texture* spriteTexture, int delais, int orientationPoulet, SDL_Texture* texture_rondin1, SDL_Texture* texture_rondin2, SDL_Texture* texture_rondin3){
+int lanesSdlRondins(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDecor, Lane* lane, bool pouletSurLane, int numTuilePoulet, int offsetX, SDL_Texture* spriteTexture, int delais, int orientationPoulet, SDL_Texture* texture_rondin1, SDL_Texture* texture_rondin2, SDL_Texture* texture_rondin3){
     for(int k=0; k<VIEWLENGTH; k++){
         SDL_Rect rect = genereRect(i, j, k);
         SDL_Rect spriteRect = {.x = 2*SPRITEWIDTH, .y = 1*SPRITEHEIGHT, .w = SPRITEWIDTH, .h = SPRITEHEIGHT};
@@ -182,13 +182,14 @@ void lanesSdlRondins(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureD
     for(int k=0; k<VIEWLENGTH; k++){
         if(pouletSurLane && numTuilePoulet==k){
             SDL_Rect cuisse_rect = genereRect(i, j, k);
-            afficherPoulet(renderer, k, offsetX, offsetY, orientationPoulet, delais, spriteTexture, cuisse_rect);
+            delais = afficherPoulet(renderer, k, offsetX, orientationPoulet, delais, spriteTexture, cuisse_rect);
             break;
         }
     }
+    return delais;
 }
 
-void lanesSdlRouteSimple(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDecor, int offsetXD, int offsetYD, Lane* lane, bool pouletSurLane, int numTuilePoulet, SDL_Texture* texture_piece, bool* tabPiece, int offsetX, int offsetY, SDL_Texture* spriteTexture, int delais, int orientationPoulet, int coin){
+int lanesSdlRouteSimple(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDecor, int offsetXD, int offsetYD, Lane* lane, bool pouletSurLane, int numTuilePoulet, SDL_Texture* texture_piece, bool* tabPiece, int offsetX, int offsetY, SDL_Texture* spriteTexture, int delais, int orientationPoulet, int coin){
     for(int k=0; k<VIEWLENGTH; k++){
         SDL_Rect rect = genereRect(i, j, k);
         SDL_Rect spriteRect = {.x = offsetXD*SPRITEWIDTH, .y = offsetYD*SPRITEHEIGHT, .w = SPRITEWIDTH, .h = SPRITEHEIGHT};
@@ -200,16 +201,17 @@ void lanesSdlRouteSimple(SDL_Renderer* renderer, int i, int j, SDL_Texture* text
                     *(tabPiece+k)=false;
                 }
                 SDL_Rect cuisse_rect = genereRect(i, j, k);
-                afficherPoulet(renderer, k, offsetX, offsetY, orientationPoulet, delais, spriteTexture, cuisse_rect);
+                delais = afficherPoulet(renderer, k, offsetX, orientationPoulet, delais, spriteTexture, cuisse_rect);
             }
         }
         if( *(tabPiece +k)){
             SDL_RenderCopy(renderer, texture_piece, NULL, &rect);
         }
     }
+    return delais;
 }
 
-void laneSdlRiviereLylipad(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDecor, Lane* lane, bool pouletSurLane, int numTuilePoulet, SDL_Texture* texture_piece, bool* tabPiece, int offsetX, int offsetY, SDL_Texture* spriteTexture, int delais, int orientationPoulet, int coin){
+int laneSdlRiviereLylipad(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDecor, Lane* lane, bool pouletSurLane, int numTuilePoulet, SDL_Texture* texture_piece, bool* tabPiece, int offsetX, int offsetY, SDL_Texture* spriteTexture, int delais, int orientationPoulet, int coin){
     bool* obstacles = lane->obstacle;
     int offsetXD;
     int offsetYD = 1;
@@ -230,13 +232,14 @@ void laneSdlRiviereLylipad(SDL_Renderer* renderer, int i, int j, SDL_Texture* te
                     *(tabPiece+k)=false;
                 }
                 SDL_Rect cuisse_rect = genereRect(i, j, k);
-                afficherPoulet(renderer, k, offsetX, offsetY, orientationPoulet, delais, spriteTexture, cuisse_rect);
+                delais = afficherPoulet(renderer, k, offsetX, orientationPoulet, delais, spriteTexture, cuisse_rect);
             }
         }
         if( *(tabPiece +k)){
             SDL_RenderCopy(renderer, texture_piece, NULL, &rect);
         }
     }
+    return delais;
 }
 
 int* laneVisuSdlHerbe(Lane* lane){
@@ -252,7 +255,7 @@ int* laneVisuSdlHerbe(Lane* lane){
     return res;
 }
 
-void laneSdlHerbe(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDecor, int* tabVisu, bool pouletSurLane, int numTuilePoulet, SDL_Texture* texture_piece, bool* tabPiece, int offsetX, int offsetY, SDL_Texture* spriteTexture, int delais, int orientationPoulet, int coin){
+int laneSdlHerbe(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDecor, int* tabVisu, bool pouletSurLane, int numTuilePoulet, SDL_Texture* texture_piece, bool* tabPiece, int offsetX, int offsetY, SDL_Texture* spriteTexture, int delais, int orientationPoulet, int coin){
     int offsetXD = 0;
     int offsetYD = 0;
     for (int k=0; k<VIEWLENGTH; k++){
@@ -290,16 +293,17 @@ void laneSdlHerbe(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDeco
                     *(tabPiece+k)=false;
                 }
                 SDL_Rect cuisse_rect = genereRect(i, j, k);
-                afficherPoulet(renderer, k, offsetX, offsetY, orientationPoulet, delais, spriteTexture, cuisse_rect);
+                delais = afficherPoulet(renderer, k, offsetX, orientationPoulet, delais, spriteTexture, cuisse_rect);
             }
         }
         if( *(tabPiece +k)){
             SDL_RenderCopy(renderer, texture_piece, NULL, &rect);
         }
     }
+    return delais;
 }
 
-void laneSdlTrain(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDecor, bool pouletSurLane, int numTuilePoulet, SDL_Texture* texture_piece, bool* tabPiece, int offsetX, int offsetY, SDL_Texture* spriteTexture, int delais, int orientationPoulet, int coin){
+int laneSdlTrain(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDecor, bool pouletSurLane, int numTuilePoulet, SDL_Texture* texture_piece, bool* tabPiece, int offsetX, int offsetY, SDL_Texture* spriteTexture, int delais, int orientationPoulet, int coin){
     for(int k=0; k<VIEWLENGTH; k++){
         SDL_Rect rect = genereRect(i, j, k);
         SDL_Rect spriteRect = {.x = 1*SPRITEWIDTH, .y = 1*SPRITEHEIGHT, .w = SPRITEWIDTH, .h = SPRITEHEIGHT};
@@ -311,13 +315,14 @@ void laneSdlTrain(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDeco
                     *(tabPiece+k)=false;
                 }
                 SDL_Rect cuisse_rect = genereRect(i, j, k);
-                afficherPoulet(renderer, k, offsetX, offsetY, orientationPoulet, delais, spriteTexture, cuisse_rect);
+                delais = afficherPoulet(renderer, k, offsetX, orientationPoulet, delais, spriteTexture, cuisse_rect);
             }
         }
         if( *(tabPiece +k)){
             SDL_RenderCopy(renderer, texture_piece, NULL, &rect);
         }
     }
+    return delais;
 }
 
 SDL_Rect genereRect(int i, int j, int k){
@@ -357,22 +362,22 @@ void removeTexture(SDL_Texture* texture){
     }
 }
 
-void afficherPoulet(SDL_Renderer * renderer, int k, int offsetX, int offsetY, int orientationPoulet, int delais, SDL_Texture* spriteTexture, SDL_Rect cuisse_rect){
-    if(delais==1){ 
+int afficherPoulet(SDL_Renderer * renderer, int k, int offsetX, int orientationPoulet, int delais, SDL_Texture* spriteTexture, SDL_Rect cuisse_rect){
+    if(delais==3){ 
         if(orientationPoulet==0 || orientationPoulet==3){
             offsetX ++;
             offsetX = offsetX % 4;
-            delais=0;
         }
         else{
             offsetX ++;
             offsetX = offsetX % 3;
-            delais =0;
         }
+        delais = 0;
     }
     else{
-        delais = 1;
+        delais ++;
     }
-    SDL_Rect spriteRect = {.x = offsetX*SPRITEWIDTH, .y = offsetY*SPRITEHEIGHT, .w = SPRITEWIDTH, .h = SPRITEHEIGHT};
+    SDL_Rect spriteRect = {.x = offsetX*SPRITEWIDTH, .y = orientationPoulet*SPRITEHEIGHT, .w = SPRITEWIDTH, .h = SPRITEHEIGHT};
     SDL_RenderCopy(renderer, spriteTexture, &spriteRect, &cuisse_rect);
+    return delais;
 }
