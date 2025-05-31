@@ -36,15 +36,15 @@ int randomNb(int mod);
 
 int lanesSdlRondins(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDecor, Lane* lane, bool pouletSurLane, int numTuilePoulet, int offsetX, SDL_Texture* spriteTexture, int delais, int orientationPoulet,SDL_Texture* texture_rondin1, SDL_Texture* texture_rondin2, SDL_Texture* texture_rondin3);
 
-int lanesSdlRouteSimple(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDecor, int offsetXD, int offsetYD, Lane* lane, bool pouletSurLane, int numTuilePoulet, SDL_Texture* texture_piece,bool* tabPiece, int offsetX, int offsetY, SDL_Texture* spriteTexture, int delais, int orientationPoulet, int coin);
+int lanesSdlRouteSimple(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDecor, int offsetXD, int offsetYD, bool pouletSurLane, int numTuilePoulet, SDL_Texture* texture_piece,bool* tabPiece, int offsetX, SDL_Texture* spriteTexture, int delais, int orientationPoulet, int coin);
 
-int laneSdlRiviereLylipad(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDecor, Lane* lane, bool pouletSurLane, int numTuilePoulet, SDL_Texture* texture_piece, bool* tabPiece, int offsetX, int offsetY, SDL_Texture* spriteTexture, int delais, int orientationPoulet, int coin);
+int laneSdlRiviereLylipad(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDecor, Lane* lane, bool pouletSurLane, int numTuilePoulet, SDL_Texture* texture_piece, bool* tabPiece, int offsetX, SDL_Texture* spriteTexture, int delais, int orientationPoulet, int coin);
 
 int* laneVisuSdlHerbe(Lane* lane);
 
-int laneSdlHerbe(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDecor, int* tabVisu, bool pouletSurLane, int numTuilePoulet, SDL_Texture* texture_piece, bool* tabPiece, int offsetX, int offsetY, SDL_Texture* spriteTexture, int delais, int orientationPoulet, int coin);
+int laneSdlHerbe(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDecor, int* tabVisu, bool pouletSurLane, int numTuilePoulet, SDL_Texture* texture_piece, bool* tabPiece, int offsetX, SDL_Texture* spriteTexture, int delais, int orientationPoulet, int coin);
 
-int laneSdlTrain(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDecor, bool pouletSurLane, int numTuilePoulet, SDL_Texture* texture_piece, bool* tabPiece,int offsetX, int offsetY, SDL_Texture* spriteTexture, int delais, int orientationPoulet, int coin);
+int laneSdlTrain(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDecor, bool pouletSurLane, int numTuilePoulet, SDL_Texture* texture_piece, bool* tabPiece,int offsetX, SDL_Texture* spriteTexture, int delais, int orientationPoulet, int coin);
 
 SDL_Rect genereRect(int i, int j, int k);
 
@@ -52,8 +52,8 @@ void genereSdlVoiture(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_v
 
 void genereSdlRondin(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_rondin, int i, int j);
 
-void genereSdlTrain(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_wagon, int i, int j, int coord);
+void genereSdlTrain(SDL_Renderer* renderer, SDL_Texture* texture_wagon, int i, int j, int coord);
 
 void removeTexture(SDL_Texture* texture);
 
-int afficherPoulet(SDL_Renderer * renderer, int k, int offsetX, int orientationPoulet, int delais, SDL_Texture* spriteTexture, SDL_Rect cuisse_rect);
+int afficherPoulet(SDL_Renderer * renderer, int offsetX, int orientationPoulet, int delais, SDL_Texture* spriteTexture, SDL_Rect cuisse_rect);

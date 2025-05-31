@@ -286,12 +286,12 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
             }
             switch(lane->type){
                 case('p'):
-                    delais = laneSdlHerbe(renderer, i, j, spriteDecor, tabVisuInt, pouletSurLane, numTilePoulet,texture_piece, lane->coin, offsetX, offsetY, spriteTexture, delais, orientationPoulet, coin);
+                    delais = laneSdlHerbe(renderer, i, j, spriteDecor, tabVisuInt, pouletSurLane, numTilePoulet,texture_piece, lane->coin, offsetX, spriteTexture, delais, orientationPoulet, coin);
                     break;
                 case('t'):
-                    delais = laneSdlTrain(renderer, i, j, spriteDecor, pouletSurLane, numTilePoulet, texture_piece, lane->coin, offsetX, offsetY, spriteTexture, delais, orientationPoulet, coin);
+                    delais = laneSdlTrain(renderer, i, j, spriteDecor, pouletSurLane, numTilePoulet, texture_piece, lane->coin, offsetX, spriteTexture, delais, orientationPoulet, coin);
                     if(trainEnCours){
-                        genereSdlTrain(renderer, lane, texture_wagon, i, j, coordTrain);
+                        genereSdlTrain(renderer, texture_wagon, i, j, coordTrain);
                         if(trainDirection == 0 ){
                             coordTrain --;
                         }
@@ -313,7 +313,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                             else{
                                 coordTrain = 0;
                             }
-                            genereSdlTrain(renderer, lane, texture_wagon, i, j, coordTrain);
+                            genereSdlTrain(renderer, texture_wagon, i, j, coordTrain);
                             trainEnCours = true;
                             if(trainDirection == 0 ){
                                 coordTrain --;
@@ -325,31 +325,31 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                     }
                     break;
                 case('l'):
-                    delais = laneSdlRiviereLylipad(renderer ,i , j, spriteDecor,lane, pouletSurLane, numTilePoulet, texture_piece, lane->coin, offsetX, offsetY, spriteTexture, delais, orientationPoulet, coin);
+                    delais = laneSdlRiviereLylipad(renderer ,i , j, spriteDecor,lane, pouletSurLane, numTilePoulet, texture_piece, lane->coin, offsetX, spriteTexture, delais, orientationPoulet, coin);
                     break;
                 case('r'): 
                     laneSuivante = laneY(map, j-1);
                     if(laneSuivante->type != 'r'){
                         if(routeEnCours==0){
                             // Aucune route n'est encore commencé, donc on est sur une route unique
-                            delais = lanesSdlRouteSimple(renderer, i, j, spriteDecor, 2, 3, lane, pouletSurLane, numTilePoulet, texture_piece, lane->coin, offsetX, offsetY, spriteTexture, delais, orientationPoulet, coin);
+                            delais = lanesSdlRouteSimple(renderer, i, j, spriteDecor, 2, 3, pouletSurLane, numTilePoulet, texture_piece, lane->coin, offsetX, spriteTexture, delais, orientationPoulet, coin);
                             routeEnCours=0;
                         }
                         else{
                             // fin de route
-                            delais = lanesSdlRouteSimple(renderer, i, j, spriteDecor, 3, 3, lane, pouletSurLane, numTilePoulet, texture_piece, lane->coin, offsetX, offsetY, spriteTexture, delais, orientationPoulet, coin);
+                            delais = lanesSdlRouteSimple(renderer, i, j, spriteDecor, 3, 3, pouletSurLane, numTilePoulet, texture_piece, lane->coin, offsetX, spriteTexture, delais, orientationPoulet, coin);
                             routeEnCours=0; // on indique qu'on arrête la route
                         }
                     }
                     else{
                         if(routeEnCours==0){
                             // début de route
-                            delais = lanesSdlRouteSimple(renderer, i, j, spriteDecor, 1, 2, lane, pouletSurLane, numTilePoulet, texture_piece, lane->coin, offsetX, offsetY, spriteTexture, delais, orientationPoulet, coin);
+                            delais = lanesSdlRouteSimple(renderer, i, j, spriteDecor, 1, 2, pouletSurLane, numTilePoulet, texture_piece, lane->coin, offsetX, spriteTexture, delais, orientationPoulet, coin);
                             routeEnCours=1;
                         }
                         else{
                             // milieu de route
-                            delais = lanesSdlRouteSimple(renderer, i, j, spriteDecor,3, 2, lane, pouletSurLane, numTilePoulet, texture_piece,lane->coin,offsetX, offsetY, spriteTexture, delais, orientationPoulet, coin);
+                            delais = lanesSdlRouteSimple(renderer, i, j, spriteDecor,3, 2, pouletSurLane, numTilePoulet, texture_piece,lane->coin,offsetX, spriteTexture, delais, orientationPoulet, coin);
                             routeEnCours=1 ;
                         }
                     }
