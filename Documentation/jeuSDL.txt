@@ -80,6 +80,8 @@ lanesSdlRondins{
         int j : position de la lane par rapport à la première
         SDL_Texture* texture_eau : texture de l'eau
         Lane* lane : lane qu'on ajoute
+        bool pouletSurLane : si le poulet est sur la lane qu'on génère ou pas
+        int numTuilePoulet : numéro de la tuile sur laquelle est le poulet
     :param sortie:
         void
     :description:
@@ -93,6 +95,8 @@ void lanesSdlRouteSimple{
         int j : position de la lane par rapport à la première
         SDL_Texture* texture_route : texture de la route
         Lane* lane : lane qu'on ajoute
+        bool pouletSurLane : si le poulet est sur la lane qu'on génère ou pas
+        int numTuilePoulet : numéro de la tuile sur laquelle est le poulet
     :param sortie:
         void
     :description:
@@ -108,6 +112,8 @@ laneSdlRiviereLylipad{
         SDL_Texture* texture_nenuphar : texture des nénuphars
         SDL_Texture* texture_eau : texture de l'eau
         Lane* lane : lane que l'on veut afficher
+        bool pouletSurLane : si le poulet est sur la lane qu'on génère ou pas
+        int numTuilePoulet : numéro de la tuile sur laquelle est le poulet
     :param sortie:
         void
     :description:
@@ -133,6 +139,8 @@ laneSdlHerbe{
         SDL_Texture* texture_caillou : texture de caillou
         SDL_Texture* texture_arbre : texture d'arbre
         int* tabVisu : tableau créer par la fonction laneVisuSdlHerbe pour la lane que l'on veut générer
+        bool pouletSurLane : si le poulet est sur la lane qu'on génère ou pas
+        int numTuilePoulet : numéro de la tuile sur laquelle est le poulet
     :param sortie:
         void
     :description:
@@ -145,7 +153,8 @@ void laneSdlTrain(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_rai
         int i : le défilement de l'image (la vitesse de scrolling)
         int j : le numéro (position de la lane par rapport à la première)
         SDL_Texture* texture_rail : texture des rails
-        + à ajouter pour wagons
+        bool pouletSurLane : si le poulet est sur la lane qu'on génère ou pas
+        int numTuilePoulet : numéro de la tuile sur laquelle est le poulet
     :param sortie:
         void
     :description:
