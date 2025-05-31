@@ -227,10 +227,10 @@ int* menuSDL(SDL_Window* window, SDL_Renderer* renderer, int coin){
         fprintf(stderr, "Erreur IMG_LoadTexture : %s", SDL_GetError());
         goto Quit;
     }
-    SDL_Rect rectPlay = {(rendererWidth-500)/2,-50,500,500};
+    SDL_Rect rectPlay = {(rendererWidth-500)/2,0,500,300};
     addRect(rectPlay,rectPlay,buttonPlay);
 
-    SDL_Rect rectOption = {(rendererWidth-400)/2,900,600,150};
+    SDL_Rect rectOption = {(rendererWidth-500)/2,(rendererHeight-250),500,150};
     addRect(rectOption,rectOption,buttonOption);
 
     //Achat de pouletos
