@@ -85,7 +85,7 @@ void makeIATextures(SDL_Renderer* renderer, int rendererWidth, int rendererHeigh
     char path[100];
     for(int i = 0; i < 8; i++){ //8 poulets IA differents
         SDL_Rect spriteRect = {.x = offsetX*spriteWidth, .y = offsetY*spriteHeight, .w = spriteWidth, .h = spriteHeight};
-        SDL_Rect rectIA = {(rendererWidth)/7+180*i,(rendererHeight)/3-30,120,180};
+        SDL_Rect rectIA = {(rendererWidth)/9+180*i,(rendererHeight)/3-30,120,180};
         if(nbRects<10){
             addRect(rectIA,spriteRect,IA_tab[i]);
         }
@@ -98,8 +98,29 @@ void makeIATextures(SDL_Renderer* renderer, int rendererWidth, int rendererHeigh
 void makeIADestroyTextures(SDL_Renderer* renderer, int rendererWidth, int rendererHeight){
     SDL_Texture* IADestroyer = IMG_LoadTexture(renderer,"templatesMenu/IADestroyerTEMP.png");;
     for(int i = 0; i < 8; i++){ //8 destroyers de poulet IA differents
-        SDL_Rect rectIA = {(rendererWidth)/7+180*i+10,(rendererHeight)/3+160,100,60};
+        SDL_Rect rectIA = {(rendererWidth)/9+180*i+10,(rendererHeight)/3+150,100,60};
         addRect(rectIA,rectIA,IADestroyer);
+    }
+}
+
+void prix_poulet(SDL_Renderer* renderer, int rendererWidth, int rendererHeight, SDL_Texture* num[]){
+    SDL_Texture* coin_png = NULL;
+    char path[100];
+    int reste = 0;
+    int coin = 0;
+    int j;
+    SDL_Rect rect = {(rendererWidth)/9+10,(rendererHeight)/3+200,100,60};
+    addRect(rect,rect,num[5]);
+    for(int i = 1; i < 8; i++){
+        coin = (i+1)*5;
+        j = 0;
+        while(coin > 0){
+            reste = coin % 10;
+            coin = coin / 10;
+            SDL_Rect rect = {(rendererWidth)/9+180*i+40-j*50,(rendererHeight)/3+200,100,60};
+            addRect(rect,rect,num[reste]);
+            j++;
+        }
     }
 }
 
@@ -117,27 +138,6 @@ void affiche_coin(int coin,SDL_Renderer* renderer,SDL_Texture* num[],int rendere
         coin_tab[4-passage].texture = num[reste];
         i++;
         passage--;
-    }
-}
-
-void prix_poulet(SDL_Renderer* renderer, int rendererWidth, int rendererHeight, SDL_Texture* num[]){
-    SDL_Texture* coin_png = NULL;
-    char path[100];
-    int reste = 0;
-    int coin = 0;
-    int j;
-    SDL_Rect rect = {(rendererWidth)/7+10,(rendererHeight)/3+200,100,60};
-    addRect(rect,rect,num[5]);
-    for(int i = 1; i < 8; i++){
-        coin = (i+1)*5;
-        j = 0;
-        while(coin > 0){
-            reste = coin % 10;
-            coin = coin / 10;
-            SDL_Rect rect = {(rendererWidth)/7+180*i+40-j*50,(rendererHeight)/3+200,100,60};
-            addRect(rect,rect,num[reste]);
-            j++;
-        }
     }
 }
 
@@ -227,10 +227,18 @@ int* menuSDL(SDL_Window* window, SDL_Renderer* renderer, int coin){
         fprintf(stderr, "Erreur IMG_LoadTexture : %s", SDL_GetError());
         goto Quit;
     }
-    SDL_Rect rectPlay = {(rendererWidth-500)/2,0,500,300};
+    //Titre
+    SDL_Rect rectTitre = {rendererWidth/4,0,rendererWidth/2,150};
+    SDL_Texture* textureTitre = IMG_LoadTexture(renderer, "sprites/train.png");
+    if(NULL == textureTitre){
+        fprintf(stderr, "Erreur IMG_LoadTexture : %s", SDL_GetError());
+        goto Quit;
+    }
+    //Bouton Play
+    SDL_Rect rectPlay = {(rendererWidth)/3+100,rendererHeight*1/4,450,120};
     addRect(rectPlay,rectPlay,buttonPlay);
-
-    SDL_Rect rectOption = {(rendererWidth-500)/2,(rendererHeight-250),500,150};
+    //Bouton Option
+    SDL_Rect rectOption = {rendererWidth/3+100,rendererHeight*7/8,450,120};
     addRect(rectOption,rectOption,buttonOption);
 
     //Achat de pouletos
@@ -255,6 +263,7 @@ int* menuSDL(SDL_Window* window, SDL_Renderer* renderer, int coin){
         SDL_RenderClear(renderer);
         SDL_SetRenderDrawColor(renderer, 211, 211, 211, 255);
         SDL_RenderCopy(renderer,fondMenu,NULL,NULL);
+        SDL_RenderCopy(renderer, textureTitre, NULL, &rectTitre);
         drawRects(renderer, allRects, nbRects);
         drawRects(renderer, coin_tab, 4);
         drawPurshasedIA(renderer,rendererHeight);
