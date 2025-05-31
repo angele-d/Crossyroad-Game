@@ -38,7 +38,7 @@ int* option(SDL_Renderer* renderer, SDL_Texture* fondMenu,SDL_Event event, int b
 
     for(int i = 0 ; i < 7 ; i++){
         if(i<3){
-            *(rect_list + i) = (SDL_Rect){400 + i*300,2*rendererHeight/5,100,100};
+            *(rect_list + i) = (SDL_Rect){400 + i*300,2*rendererHeight/8,100,100};
             if(i == 0){
                 SDL_RenderCopy(renderer,im_map1, NULL, &rect_list[i]);
             }
@@ -50,7 +50,7 @@ int* option(SDL_Renderer* renderer, SDL_Texture* fondMenu,SDL_Event event, int b
             }
         }
         else{
-            *(rect_list + i) = (SDL_Rect){400 + (i-3)*300,3*rendererHeight/5-50,100,100};
+            *(rect_list + i) = (SDL_Rect){400 + (i-3)*300,4*rendererHeight/8,100,100};
             if(i == 3){
                 SDL_RenderCopy(renderer,im_poulet1, NULL, &rect_list[i]);
             }
@@ -65,8 +65,19 @@ int* option(SDL_Renderer* renderer, SDL_Texture* fondMenu,SDL_Event event, int b
             }
         }
     }
-    *(rect_list + 7) = (SDL_Rect){rendererWidth/2-100,4*rendererHeight/5,200,200}; //Ca c'est le truc de retour à la page d'accueil
+    *(rect_list + 7) = (SDL_Rect){rendererWidth/2-100,4*rendererHeight/5,200,200}; //Retour à la page d'accueil
     SDL_RenderCopy(renderer,text, NULL, &rect_list[7]);
+
+    //Ajout des textes pour décrire les options
+    SDL_Rect rect_biome = {rendererWidth/2-150,rendererHeight/8,300,100};
+    SDL_Texture* texture_biome = IMG_LoadTexture(renderer,"templatesMenu/ecritureBiomes.png");
+    if(texture_biome == NULL){fprintf(stderr,"Problème image du texture_biome\n"); return NULL;}
+    SDL_RenderCopy(renderer, texture_biome, NULL, &rect_biome);
+    SDL_Rect rect_SonsPoulets = {rendererWidth/2-200,rendererHeight*3/8,400,100};
+    SDL_Texture* texture_SonsPoulets = IMG_LoadTexture(renderer,"templatesMenu/ecritureSonsPoulet.png");
+    if(texture_SonsPoulets == NULL){fprintf(stderr,"Problème image du texture_SonsPoulets\n"); return NULL;}
+    SDL_RenderCopy(renderer, texture_SonsPoulets, NULL, &rect_SonsPoulets);
+
     int leave = 0;
     int canals = -1;
     int* optionChoice = malloc(sizeof(int)*2);
@@ -134,5 +145,7 @@ int* option(SDL_Renderer* renderer, SDL_Texture* fondMenu,SDL_Event event, int b
     SDL_DestroyTexture(im_poulet2);
     SDL_DestroyTexture(im_poulet3);
     SDL_DestroyTexture(im_poulet4);
+    SDL_DestroyTexture(texture_biome);
+    SDL_DestroyTexture(texture_SonsPoulets);
     return optionChoice;
 }
