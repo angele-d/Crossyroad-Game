@@ -71,7 +71,7 @@ test_jeuSDL.o: Test/test_jeuSDL.c
 	$(CC) -c $(CFLAGS)  Test/test_jeuSDL.c
 
 test_poulet: poulet.o test_poulet.o lanes.o structures.o
-	$(CC) $(FL) test_poulet.o lanes.o poulet.o structures.o -lm -o test_IA
+	$(CC) $(FL) test_poulet.o lanes.o poulet.o structures.o -lm -o test_poulet
 test_poulet.o: Test/test_poulet.c
 	$(CC) -c $(CFLAGS) Test/test_poulet.c
 poulet.o : poulet.h
@@ -100,6 +100,7 @@ run_test_jeuSDL: test_jeuSDL
 run_test_menuSDL: test_menuSDL
 	./test_menuSDL
 run_test_poulet: test_poulet
+	./test_poulet
 
 clean:
 	rm -f structures test_IA affichage jeu menuSDL test_menuSDL terminal test_structures test_lanes IA jeuSDL *.o *.h.pch *.h.gch test_jeuSDL
