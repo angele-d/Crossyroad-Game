@@ -78,10 +78,20 @@ lanesSdlRondins{
         SDL_Renderer* renderer : pour dessiner
         int i : défilement de l'image
         int j : position de la lane par rapport à la première
-        SDL_Texture* texture_eau : texture de l'eau
+        SDL_Texture* textureDecors : spritesheet des décors
         Lane* lane : lane qu'on ajoute
         bool pouletSurLane : si le poulet est sur la lane qu'on génère ou pas
         int numTuilePoulet : numéro de la tuile sur laquelle est le poulet
+        SDL_Texture* texture_piece : texture des pièces
+        bool* tabPiece : table des positions des pièces sur les lanes
+        int offsetX : coordonnées pour les textures du poulet
+        int offsetY : coordonnées pour les textures du poulet
+        SDL_Texture* spriteTexture : sprite sheet pour le poulet
+        int delais : délais de l'animation du poulet actuel
+        int orientationPoulet : l'orientation actuelle du poulet
+        SDL_Texture* texture_rondin1 : texture des rondins de 1 de long
+        SDL_Texture* texture_rondin2 : texture des rondins de 2 de long
+        SDL_Texture* texture_rondin3 : texture des rondins de 3 de long
     :param sortie:
         void
     :description:
@@ -93,7 +103,14 @@ void lanesSdlRouteSimple{
         SDL_Renderer* renderer : pour dessiner
         int i : défilement de l'image
         int j : position de la lane par rapport à la première
-        SDL_Texture* texture_route : texture de la route
+        SDL_Texture* textureDecors : spritesheet des décors
+        SDL_Texture* texture_piece : texture des pièces
+        bool* tabPiece : table des positions des pièces sur les lanes
+        int offsetX : coordonnées pour les textures du poulet
+        int offsetY : coordonnées pour les textures du poulet
+        SDL_Texture* spriteTexture : sprite sheet pour le poulet
+        int delais : délais de l'animation du poulet actuel
+        int orientationPoulet : l'orientation actuelle du poulet
         Lane* lane : lane qu'on ajoute
         bool pouletSurLane : si le poulet est sur la lane qu'on génère ou pas
         int numTuilePoulet : numéro de la tuile sur laquelle est le poulet
@@ -109,8 +126,14 @@ laneSdlRiviereLylipad{
         SDL_Renderer* renderer : pour dessiner 
         int i : le défilement de l'image (la vitesse de scrolling)
         int j : le numéro (position de la lane par rapport à la première)
-        SDL_Texture* texture_nenuphar : texture des nénuphars
-        SDL_Texture* texture_eau : texture de l'eau
+        SDL_Texture* textureDecors : spritesheet des décors
+        SDL_Texture* texture_piece : texture des pièces
+        bool* tabPiece : table des positions des pièces sur les lanes
+        int offsetX : coordonnées pour les textures du poulet
+        int offsetY : coordonnées pour les textures du poulet
+        SDL_Texture* spriteTexture : sprite sheet pour le poulet
+        int delais : délais de l'animation du poulet actuel
+        int orientationPoulet : l'orientation actuelle du poulet
         Lane* lane : lane que l'on veut afficher
         bool pouletSurLane : si le poulet est sur la lane qu'on génère ou pas
         int numTuilePoulet : numéro de la tuile sur laquelle est le poulet
@@ -134,10 +157,14 @@ laneSdlHerbe{
         SDL_Renderer* renderer : pour dessiner 
         int i : le défilement de l'image (la vitesse de scrolling)
         int j : le numéro (position de la lane par rapport à la première)
-        SDL_Texture* texture_herbe_fleurie : texture de l'herbe fleurie
-        SDL_Texture* texture_herbe : texture de l'herbe standard
-        SDL_Texture* texture_caillou : texture de caillou
-        SDL_Texture* texture_arbre : texture d'arbre
+        SDL_Texture* textureDecors : spritesheet des décors
+        SDL_Texture* texture_piece : texture des pièces
+        bool* tabPiece : table des positions des pièces sur les lanes
+        int offsetX : coordonnées pour les textures du poulet
+        int offsetY : coordonnées pour les textures du poulet
+        SDL_Texture* spriteTexture : sprite sheet pour le poulet
+        int delais : délais de l'animation du poulet actuel
+        int orientationPoulet : l'orientation actuelle du poulet
         int* tabVisu : tableau créer par la fonction laneVisuSdlHerbe pour la lane que l'on veut générer
         bool pouletSurLane : si le poulet est sur la lane qu'on génère ou pas
         int numTuilePoulet : numéro de la tuile sur laquelle est le poulet
@@ -152,7 +179,14 @@ void laneSdlTrain(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_rai
         SDL_Renderer* renderer : pour dessiner 
         int i : le défilement de l'image (la vitesse de scrolling)
         int j : le numéro (position de la lane par rapport à la première)
-        SDL_Texture* texture_rail : texture des rails
+        SDL_Texture* textureDecors : spritesheet des décors
+        SDL_Texture* texture_piece : texture des pièces
+        bool* tabPiece : table des positions des pièces sur les lanes
+        int offsetX : coordonnées pour les textures du poulet
+        int offsetY : coordonnées pour les textures du poulet
+        SDL_Texture* spriteTexture : sprite sheet pour le poulet
+        int delais : délais de l'animation du poulet actuel
+        int orientationPoulet : l'orientation actuelle du poulet
         bool pouletSurLane : si le poulet est sur la lane qu'on génère ou pas
         int numTuilePoulet : numéro de la tuile sur laquelle est le poulet
     :param sortie:
