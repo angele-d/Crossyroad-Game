@@ -34,7 +34,7 @@ void check_if_is_dead(Poulet* poulet){ // A appeler après chaque mise à jour d
     }
     // Vérifie que le poulet n'est pas en dessous d'une voiture
     if(lane->type == 'r'){
-        bool* tab = lane->coords;
+        float* tab = lane->coords;
         int len = lane->lenObstacle;
         for(int i = 0; i< 15; i++){
             if(tab[i] != -1.){
@@ -42,20 +42,20 @@ void check_if_is_dead(Poulet* poulet){ // A appeler après chaque mise à jour d
                 if(lane->direction){
                     // Vérifie s'il y a une collision poulet/voiture
                     if(poulet->pos < tab[i] && poulet->pos > (tab[i] -10*len)){
-                    kill_Poulet(poulet);
-                }
+                        kill_Poulet(poulet);
+                    }
                 }
                 else{
                     if(poulet->pos > tab[i] && poulet->pos < (tab[i] -10*len)){
                     kill_Poulet(poulet);
+                    }                
                 }
-                
             }
         }
     }
     // Vérifie que le poulet ne saute pas dans l'eau en ratant un rondin
     else if(lane->type== 'b'){
-        bool* tab = lane->coords;
+        float* tab = lane->coords;
         int len = lane->lenObstacle;
         int mort = 0;
         for(int i = 0; i< 15; i++){
@@ -94,6 +94,7 @@ void check_if_is_dead(Poulet* poulet){ // A appeler après chaque mise à jour d
         }
     }
 }
+
 
 // Met à jour la position du poulet au niveau de la tile et aussi de la coordonnée
 void update_pos_Poulet(Poulet* poulet, int time){ // A appeler après chaque mise à jour du jeu

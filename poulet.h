@@ -1,3 +1,13 @@
+#ifndef POULET_H
+#define POULET_H
+#include <endian.h>
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include "structures.h"
+#include "lanes.h"
+#include "poulet.h"
 typedef struct poulet{
     Lane * lane; // Désigne la lane où se situe le poulet
     int tile; // Tile du poulet comprise entre 3 et 11
@@ -15,3 +25,4 @@ void move_left(Poulet* poulet);
 void move_right(Poulet* poulet);
 void move_up(Poulet* poulet, Lane * lane_up); // Also Move time_went_back to 0
 void move_down(Poulet* poulet, Lane * lane_down); // Also time_went_back ++
+#endif
