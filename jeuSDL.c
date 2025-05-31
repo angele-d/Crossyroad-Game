@@ -185,9 +185,6 @@ void lanesSdlRondins(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureD
                 afficherPoulet(renderer, k, offsetX, offsetY, orientationPoulet, delais, spriteTexture, cuisse_rect);
             }
         }
-        if( *(tabPiece +k)){
-            SDL_RenderCopy(renderer, texture_piece, NULL, &rect);
-        }
     }
 }
 

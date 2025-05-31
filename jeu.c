@@ -7,7 +7,6 @@
 #include <string.h>
 #include "lanes.h"
 #include "jeu.h"
-#include "poulet.h"
 
 void fond(SDL_Renderer *renderer,int i, int j ,SDL_Texture *texture){
     // Créer un rectangle pour mettre l'image du fond dedans
@@ -240,6 +239,8 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
     int offsetY =0;
     int delais = 0;
     int orientationPoulet = 0; // 0 = vers l'arrière, 1 = vers l'avant, 2 = vers la gauche, 3 = vers la droite (en fonction de la spritesheet)
+
+    Poulet* poulet = createPoulet(laneY(map, 10));
     
     while(!leavePage){
         // Nettoie la page avant de faire apparaître le reste
@@ -408,28 +409,36 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
             switch (event.key.keysym.scancode){
                 case SDL_SCANCODE_RIGHT:
                     // printf("Flèche droite pressée\n");
-                    numTilePoulet ++;
+                    if(move_right(poulet)){
+                        numTilePoulet ++;
+                    }
                     orientationPoulet = 3;
                     //deplacement(renderer, 1, coord_poulet,spriteTexture, orientationPoulet, spriteTexture);
                     break;
                 case SDL_SCANCODE_LEFT:
                     //printf("Flèche gauche pressée\n");
-                    numTilePoulet --;
+                    if(move_left(poulet)){
+                        numTilePoulet --;
+                    }
                     orientationPoulet = 2;
                     //deplacement(renderer, 2, coord_poulet,spriteTexture, orientationPoulet, spriteTexture);
                     break;
                 case SDL_SCANCODE_UP: //ici à modifier pour aussi faire bouger le fond
                     //printf("Flèche haut pressée\n");
-                    numLanePoulet --;
+                    if(move_up(poulet, laneY(map, numLanePoulet-1))){
+                        numLanePoulet --;
+                        //deplacement(renderer, 3, coord_poulet,spriteTexture, orientationPoulet, spriteTexture);
+                        i=i-23;
+                        *coord_poulet -= 20*2;
+                        *(coord_poulet+1) += 20;
+                    }
                     orientationPoulet = 1;
-                    //deplacement(renderer, 3, coord_poulet,spriteTexture, orientationPoulet, spriteTexture);
-                    i=i-23;
-                    *coord_poulet -= 20*2;
-                    *(coord_poulet+1) += 20;
                     break;
                 case SDL_SCANCODE_DOWN:
                     //printf("Flèche bas pressée\n");
-                    numLanePoulet ++;
+                    if(move_down(poulet, laneY(map, numLanePoulet+1))){
+                        numLanePoulet ++;
+                    }
                     orientationPoulet = 0;
                     //deplacement(renderer, 4, coord_poulet,spriteTexture, orientationPoulet, spriteTexture);
                     break;
@@ -453,9 +462,6 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                     break;
                 }
         
-        //SDL_Rect spriteRect = {.x = offsetX*SPRITEWIDTH, .y = offsetY*SPRITEHEIGHT, .w = SPRITEWIDTH, .h = SPRITEHEIGHT};
-        //SDL_Rect cuisse_rect = {*coord_poulet,*(coord_poulet+1),360,540};
-        //SDL_RenderCopy(renderer, spriteTexture, &spriteRect, &cuisse_rect);
         // Temps d'apparition de l'image à l'écran
         SDL_Delay(40);
         i = i-1;

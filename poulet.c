@@ -125,41 +125,59 @@ void kill_Poulet(Poulet* poulet){
 }
 
 // Vérifie si le poulet peut aller à gauche
-void move_left(Poulet* poulet){
+bool move_left(Poulet* poulet){
     if(poulet->tile > 3){
         if(!((poulet->lane)->type == 'p' && ((poulet->lane)->obstacle)[(poulet->tile)-1])){
             poulet->tile= poulet->tile -1;
             poulet->pos = poulet->pos -10;
+            return true;
         }
+        return false;
+    }
+    else{
+        return false;
     }
 }
 
 // Vérifie si le poulet peut aller à droite
-void move_right(Poulet* poulet){
+bool move_right(Poulet* poulet){
     if(poulet->tile < 11){
         if(!((poulet->lane)->type == 'p' && ((poulet->lane)->obstacle)[(poulet->tile)+1])){
             poulet->tile= poulet->tile +1;
             poulet->pos = poulet->pos +10;
+            return true;
         }
+        return false;
+    }
+    else{
+        return false;
     }
 }
 
 // Vérifie si le poulet peut aller en haut
-void move_up(Poulet* poulet, Lane * lane_up){
+bool move_up(Poulet* poulet, Lane * lane_up){
     if(!(lane_up->obstacle[poulet->tile] && lane_up->type == 'p')){
         poulet->lane = lane_up;
         if(poulet->time_went_back >0){
             poulet->time_went_back = poulet->time_went_back -1; 
         }
+        return true;
+    }
+    else{
+        return false;
     }
 }
 
 // Vérifie si le poulet peut aller en bas
-void move_down(Poulet* poulet, Lane * lane_down){
+bool move_down(Poulet* poulet, Lane * lane_down){
     if(!(lane_down->obstacle[poulet->tile] && lane_down->type == 'p')){
         poulet->lane = lane_down;
         if(poulet->time_went_back < NbLanesPerMap-1){
             poulet->time_went_back = poulet->time_went_back + 1;
         }
+        return true;
+    }
+    else{
+        return false;
     }
 }
