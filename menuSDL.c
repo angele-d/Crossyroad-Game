@@ -353,7 +353,6 @@ int main(void){
     SDL_Renderer *renderer = NULL;
     int statut = EXIT_FAILURE;
     int coin = 50;
-    char* biome = "prairie";
 
     if(0 < SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO))
     {
@@ -395,7 +394,7 @@ int main(void){
 
 
     //Lancement du jeu !
-    result = mainGame(window, renderer,choix,result,biome);
+    result = mainGame(window, renderer,choix,result);
     coin += *result;
     score = *(result+1);
     }
