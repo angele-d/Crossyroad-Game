@@ -56,12 +56,14 @@ jeuSDL : jeuSDL.o lanes.o structures.o
 jeuSDL.o : jeuSDL.c jeuSDL.h
 	$(CC) -c $(CFLAGS) jeuSDL.c jeuSDL.h
 
-test_IA: IA.o test_IA.o lanes.o structures.o
-	$(CC) $(FL) test_IA.o lanes.o IA.o structures.o -lm -o test_IA
+test_IA: IA.o test_IA.o lanes.o structures.o dijkstra.o
+	$(CC) $(FL) test_IA.o lanes.o IA.o structures.o dijkstra.o -lm -o test_IA
 test_IA.o: Test/test_IA.c
 	$(CC) -c $(CFLAGS) Test/test_IA.c
-IA.o: IA.c IA.h
+IA.o: IA.c IA.h dijkstra.h
 	$(CC) -c $(CFLAGS) IA.c IA.h
+dijkstra.o: dijkstra.h
+	$(CC) -c $(CFLAGS) dijkstra.c dijkstra.h
 
 test_jeuSDL: jeuSDL.o test_jeuSDL.o lanes.o structures.o
 	$(CC) $(FL) $(IMA) $(CFLAGS) $(SDLFLAGS) test_jeuSDL.o lanes.o jeuSDL.o structures.o -lm -o test_jeuSDL

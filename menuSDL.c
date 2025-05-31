@@ -5,10 +5,14 @@
 #include <SDL2/SDL_mixer.h>
 #include "menuSDL.h"
 #include "option.h"
+#include "jeu.h"
 
 int nbRects = 0;
 int purchasedIA[8] = {0,0,0,0,0,0,0,0};
 RectInfo allRects[LENALLRECTS];
+RectInfo coin_tab[4];
+SDL_Texture* num[10];
+SDL_Texture* IA_text[8];
 
 int checkRectAtPos(SDL_Point click){
     /* Verifie quel "bouton" du menu a été pressé par la souris
@@ -25,20 +29,41 @@ int checkRectAtPos(SDL_Point click){
    return -1;
 }
 
-void addRect(SDL_Rect rect, SDL_Texture* texture){
+void libereNum(SDL_Texture* num[]){
+    for(int i=0;i<10;i++){
+        if(num[i]!=NULL){
+            SDL_DestroyTexture(num[i]);
+        }
+    }
+}
+
+void addRect(SDL_Rect rect, SDL_Rect sprite, SDL_Texture* texture){
     if(nbRects >= LENALLRECTS) return;
     allRects[nbRects].rect = rect;
+    allRects[nbRects].sprite = sprite;
     allRects[nbRects].texture = texture;
     nbRects++;
 }
 
-void drawRects(SDL_Renderer* renderer){
+void remplaceRect(SDL_Rect rect, SDL_Rect sprite, SDL_Texture* texture, int nbRects){
+    if(nbRects >= LENALLRECTS) return;
+    allRects[nbRects].rect = rect;
+    allRects[nbRects].sprite = sprite;
+    allRects[nbRects].texture = texture;
+}
+
+void drawRects(SDL_Renderer* renderer, RectInfo* allRects, int nbRects){
     for(int i = 0; i < nbRects; i++){
-        SDL_RenderCopy(renderer, allRects[i].texture, NULL, &allRects[i].rect);
+        if(i<2 || i>9 || nbRects<=4){
+            SDL_RenderCopy(renderer, allRects[i].texture, NULL, &allRects[i].rect);
+        }
+        else{
+            SDL_RenderCopy(renderer, allRects[i].texture, &allRects[i].sprite, &allRects[i].rect);
+        }
     }
 }
 
-void libereAllRects(void){
+void libereAllRects(RectInfo* allRects, int nbRects){
     for(int i = 0 ; i < nbRects; i++){
         if(NULL != allRects[i].texture)
         SDL_DestroyTexture(allRects[i].texture);
@@ -49,44 +74,124 @@ void drawPurshasedIA(SDL_Renderer* renderer, int rendererHeight){
     int nbPurshasedIA = 0;
     for(int i = 0; i < 8; i++){
         for(int j = 1 ; j <= purchasedIA[i] ; j++){
-            SDL_Rect rect = {20+110*(nbPurshasedIA%17),2*rendererHeight/3+110*(nbPurshasedIA/17),100,100};
-            SDL_RenderCopy(renderer,allRects[i+2].texture, NULL, &rect);
+            SDL_Rect rect = {110*(nbPurshasedIA%17),2*rendererHeight/3+110*(nbPurshasedIA/17)-60,120,180};
+            SDL_RenderCopy(renderer, allRects[i+2].texture, &allRects[i+2].sprite,&rect);
             nbPurshasedIA += 1;
         }
     }
 }
 
-void makeIATextures(SDL_Renderer* renderer, int rendererWidth, int rendererHeight){
-    SDL_Texture* IA = NULL;
+void makeIATextures(SDL_Renderer* renderer, int rendererWidth, int rendererHeight, int offsetX, int spriteWidth,int offsetY,int spriteHeight, SDL_Texture* IA_tab[]){
+    char path[100];
     for(int i = 0; i < 8; i++){ //8 poulets IA differents
-        IA = IMG_LoadTexture(renderer,"templatesMenu/pouletIATEMP.png");
-        if(NULL == IA){fprintf(stderr, "Erreur IMG_LoadTexture : %s", SDL_GetError());}
+        SDL_Rect spriteRect = {.x = offsetX*spriteWidth, .y = offsetY*spriteHeight, .w = spriteWidth, .h = spriteHeight};
+        SDL_Rect rectIA = {(rendererWidth)/7+180*i,(rendererHeight)/3-30,120,180};
+        if(nbRects<10){
+            addRect(rectIA,spriteRect,IA_tab[i]);
+        }
         else{
-            SDL_Rect rectIA = {(rendererWidth)/7+180*i,(rendererHeight)/3,120,120};
-            addRect(rectIA,IA);
+            remplaceRect(rectIA,spriteRect,IA_tab[i], i+2);
         }
     }
 }
 
 void makeIADestroyTextures(SDL_Renderer* renderer, int rendererWidth, int rendererHeight){
-    SDL_Texture* IADestroyer = NULL;
+    SDL_Texture* IADestroyer = IMG_LoadTexture(renderer,"templatesMenu/IADestroyerTEMP.png");;
     for(int i = 0; i < 8; i++){ //8 destroyers de poulet IA differents
-        IADestroyer = IMG_LoadTexture(renderer,"templatesMenu/IADestroyerTEMP.png");
-        if(NULL == IADestroyer){fprintf(stderr, "Erreur IMG_LoadTexture : %s", SDL_GetError());}
-        else{
-            SDL_Rect rectIA = {(rendererWidth)/7+180*i+10,(rendererHeight)/3+130,100,60};
-            addRect(rectIA,IADestroyer);
+        SDL_Rect rectIA = {(rendererWidth)/7+180*i+10,(rendererHeight)/3+160,100,60};
+        addRect(rectIA,rectIA,IADestroyer);
+    }
+}
+
+void affiche_coin(int coin,SDL_Renderer* renderer,SDL_Texture* num[]){
+    int reste = 0;
+    int i = 0;
+    int passage = 4;
+    char path[100];
+    while(passage > 0){
+        reste = coin % 10;
+        coin = coin / 10;
+        SDL_Rect rect = {1700-i*80,30,140,180};
+        coin_tab[4-passage].rect = rect;
+        coin_tab[4-passage].sprite = rect;
+        coin_tab[4-passage].texture = num[reste];
+        i++;
+        passage--;
+    }
+}
+
+void prix_poulet(SDL_Renderer* renderer, int rendererWidth, int rendererHeight, SDL_Texture* num[]){
+    SDL_Texture* coin_png = NULL;
+    char path[100];
+    int reste = 0;
+    int coin = 0;
+    int j;
+    SDL_Rect rect = {(rendererWidth)/7+10,(rendererHeight)/3+200,100,60};
+    addRect(rect,rect,num[5]);
+    for(int i = 1; i < 8; i++){
+        coin = (i+1)*5;
+        j = 0;
+        while(coin > 0){
+            reste = coin % 10;
+            coin = coin / 10;
+            SDL_Rect rect = {(rendererWidth)/7+180*i+40-j*50,(rendererHeight)/3+200,100,60};
+            addRect(rect,rect,num[reste]);
+            j++;
         }
     }
 }
 
-int* menuSDL(SDL_Window* window, SDL_Renderer* renderer){
+int gestion_coin(int coin, int action, int prix){
+    switch(action){
+        //1 = achat poulet
+        case 1:
+            if(prix > coin){
+                return coin;
+            }
+            return coin-prix;
+        //2 = remboursement poulet
+        case 2:
+            return coin+prix;
+    }
+}
+
+int* menuSDL(SDL_Window* window, SDL_Renderer* renderer, int coin){
     //Initialisation
     
+    //Au cas où il y a des "Goto Quit" (pour pas faire bug)
+    int* choix = malloc(sizeof(int)*2);
+    *choix = -1;
+    *(choix+1) = -1;
+
+    num[0] = IMG_LoadTexture(renderer,"sprites/Numéro/0.png");
+    num[1] = IMG_LoadTexture(renderer,"sprites/Numéro/1.png");
+    num[2] = IMG_LoadTexture(renderer,"sprites/Numéro/2.png");
+    num[3] = IMG_LoadTexture(renderer,"sprites/Numéro/3.png");
+    num[4] = IMG_LoadTexture(renderer,"sprites/Numéro/4.png");
+    num[5] = IMG_LoadTexture(renderer,"sprites/Numéro/5.png");
+    num[6] = IMG_LoadTexture(renderer,"sprites/Numéro/6.png");
+    num[7] = IMG_LoadTexture(renderer,"sprites/Numéro/7.png");
+    num[8] = IMG_LoadTexture(renderer,"sprites/Numéro/8.png");
+    num[9] = IMG_LoadTexture(renderer,"sprites/Numéro/9.png");
+
+    IA_text[0] = IMG_LoadTexture(renderer,"sprites/poulet/poulet_spritesheet_IA1.png");
+    IA_text[1] = IMG_LoadTexture(renderer,"sprites/poulet/poulet_spritesheet_IA2.png");
+    IA_text[2] = IMG_LoadTexture(renderer,"sprites/poulet/poulet_spritesheet_IA3.png");
+    IA_text[3] = IMG_LoadTexture(renderer,"sprites/poulet/poulet_spritesheet_IA4.png");
+    IA_text[4] = IMG_LoadTexture(renderer,"sprites/poulet/poulet_spritesheet_IA5.png");
+    IA_text[5] = IMG_LoadTexture(renderer,"sprites/poulet/poulet_spritesheet_IA6.png");
+    IA_text[6] = IMG_LoadTexture(renderer,"sprites/poulet/poulet_spritesheet_IA7.png");
+    IA_text[7] = IMG_LoadTexture(renderer,"sprites/poulet/poulet_spritesheet_IA8.png");
+
+
     SDL_Texture* fondMenu = NULL;
     SDL_Texture* buttonPlay = NULL;
     SDL_Texture* buttonOption = NULL;
-    
+    int spriteWidth = 30;
+    int spriteHeight = 45;
+    int offsetX = 0;
+    int offsetY = 0;
+    int time_frame = 0;
 
     
     Mix_Chunk *musique = Mix_LoadWAV("Musique/Detente.wav");
@@ -124,14 +229,21 @@ int* menuSDL(SDL_Window* window, SDL_Renderer* renderer){
         goto Quit;
     }
     SDL_Rect rectPlay = {(rendererWidth-500)/2,-50,500,500};
-    addRect(rectPlay,buttonPlay);
+    addRect(rectPlay,rectPlay,buttonPlay);
 
-    SDL_Rect rectOption = {(rendererWidth-400)/2,600,400,100};
-    addRect(rectOption,buttonOption);
+    SDL_Rect rectOption = {(rendererWidth-400)/2,900,600,150};
+    addRect(rectOption,rectOption,buttonOption);
 
     //Achat de pouletos
-    makeIATextures(renderer,rendererWidth,rendererHeight);
+    makeIATextures(renderer,rendererWidth,rendererHeight, offsetX, spriteWidth, offsetY, spriteHeight,IA_text);
     makeIADestroyTextures(renderer,rendererWidth,rendererHeight);
+    prix_poulet(renderer, rendererWidth, rendererHeight,num);
+
+    SDL_Texture* coin_piece = IMG_LoadTexture(renderer,"sprites/piece.png");
+    SDL_Rect rect_coin = {1780,-800,800,1000};
+    addRect(rect_coin,rect_coin,coin_piece);
+
+    affiche_coin(coin,renderer,num);
 
     //Events
 
@@ -141,11 +253,11 @@ int* menuSDL(SDL_Window* window, SDL_Renderer* renderer){
     int bruit_map = 1;
 
     while(!leavePage){
-
         SDL_RenderClear(renderer);
         SDL_SetRenderDrawColor(renderer, 211, 211, 211, 255);
         SDL_RenderCopy(renderer,fondMenu,NULL,NULL);
-        drawRects(renderer);
+        drawRects(renderer, allRects, nbRects);
+        drawRects(renderer, coin_tab, 4);
         drawPurshasedIA(renderer,rendererHeight);
 
         SDL_FlushEvent(SDL_MOUSEMOTION);
@@ -174,44 +286,130 @@ int* menuSDL(SDL_Window* window, SDL_Renderer* renderer){
                         SDL_RenderClear(renderer);
                         SDL_SetRenderDrawColor(renderer, 211, 211, 211, 255);
                         SDL_RenderCopy(renderer,fondMenu,NULL,NULL);
-                        drawRects(renderer);
+                        drawRects(renderer, allRects, nbRects);
+                        drawRects(renderer, coin_tab, 4);
                         drawPurshasedIA(renderer,rendererHeight);
                         
                         break;
                     default:
                         if(2 <= buttonPressed && buttonPressed <= 9){ //Add poulet
                             Mix_PlayChannel(-1, bip, 0);
+                            int n = gestion_coin(coin,1,5*(buttonPressed-1));
+                            if(n != coin){
+                                purchasedIA[buttonPressed-2] += 1;
+                                coin = n;
+                                affiche_coin(coin, renderer, num);
+                                drawRects(renderer, coin_tab, 4);
+                            }
                             printf("Add poulet de niveau %d\n",buttonPressed);
-                            purchasedIA[buttonPressed-2] += 1;
                         }
                         if(10 <= buttonPressed && buttonPressed <= 17){ //Remove poulet
                             Mix_PlayChannel(-1, bip, 0);
                             printf("Remove poulet de niveau %d\n",buttonPressed);
-                            if(purchasedIA[buttonPressed-8-2]>0) 
+                            if(purchasedIA[buttonPressed-8-2]>0){
+                                coin = gestion_coin(coin,2,5*(buttonPressed-9));
                                 purchasedIA[buttonPressed-8-2] -= 1;
+                                affiche_coin(coin, renderer, num);
+                                drawRects(renderer, coin_tab, 4);
+                            }
                         }
                         break;
                 }
             }
         }
-        // Met à jour la fenêtre
+        if(offsetX==3){
+            offsetX = 0;
+        }
+        else{
+            offsetX += 1;
+        }
+        makeIATextures( renderer, rendererWidth, rendererHeight, offsetX, spriteWidth,offsetY,spriteHeight, IA_text);
+        SDL_Delay(60);
         SDL_RenderPresent(renderer);
     }
 
-Quit:
-    int* choix = malloc(sizeof(int)*2);
+    
     *choix = bruit_map;
     *(choix+1) = bruit_poulet;
+
+Quit:
     Mix_HaltChannel(-1);
     Mix_FreeChunk(musique);
     Mix_FreeChunk(bip);
     Mix_FreeChunk(play);
     Mix_CloseAudio();
-    libereAllRects();
+    libereAllRects(allRects, nbRects);
+    libereAllRects(coin_tab, 4);
     if (buttonOption) SDL_DestroyTexture(buttonOption);
     if (buttonPlay) SDL_DestroyTexture(buttonPlay);
     if(NULL != fondMenu)
         SDL_DestroyTexture(fondMenu);
-    Mix_Quit();
+    IMG_Quit();
     return choix;
 }
+
+
+int main(void){
+    // Initialise la fenêtre
+    SDL_Renderer *renderer = NULL;
+    int statut = EXIT_FAILURE;
+    int coin = 50;
+
+    if(0 < SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO))
+    {
+        fprintf(stderr, "Erreur SDL_Init : %s", SDL_GetError());
+        goto Quit;
+    }
+    SDL_Window* window = SDL_CreateWindow("Jeu de le poulet", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 800, 600, SDL_WINDOW_FULLSCREEN_DESKTOP | SDL_WINDOW_SHOWN);
+    if(NULL == window)
+    {
+        fprintf(stderr, "Erreur SDL_CreateWindow : %s", SDL_GetError());
+        goto Quit;
+    }
+    renderer = SDL_CreateRenderer(window, -1,SDL_RENDERER_PRESENTVSYNC);
+    if(NULL == renderer)
+    {
+        fprintf(stderr, "Erreur SDL_CreateRenderer : %s", SDL_GetError());
+        statut = EXIT_FAILURE;
+        goto Quit;
+    }
+    if (Mix_Init(MIX_INIT_MP3 | MIX_INIT_OGG) == 0) {
+        printf("Erreur Mix_Init : %s\n", Mix_GetError());
+        SDL_Quit();
+        return EXIT_FAILURE;
+    }
+    if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0) {
+        fprintf(stderr, "Erreur SDL_mixer : %s\n", Mix_GetError());
+        exit(1);
+    }
+     
+    statut = EXIT_SUCCESS;
+    int* result = malloc(sizeof(int)*3);
+    *(result+2) = 0;
+    int score = 0;
+    while(*(result+2) == 0){
+    //Lancement du menu
+    int* choix = menuSDL(window, renderer,coin);
+    
+    printf("Menu closed \n");
+
+
+    //Lancement du jeu !
+    result = mainGame(window, renderer,choix,result);
+    coin += *result;
+    score = *(result+1);
+    }
+
+Quit:
+    if(NULL != renderer)
+        SDL_DestroyRenderer(renderer);
+    if(NULL != window)
+        SDL_DestroyWindow(window);
+    libereNum(num);
+    free(result);
+    IMG_Quit();
+    SDL_Quit();
+    Mix_Quit();
+    return statut;
+}
+
