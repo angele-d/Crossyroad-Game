@@ -11,6 +11,7 @@ int nbRects = 0;
 int purchasedIA[8] = {0,0,0,0,0,0,0,0};
 RectInfo allRects[LENALLRECTS];
 RectInfo coin_tab[4];
+RectInfo highestScore_tab[4];
 SDL_Texture* num[10];
 SDL_Texture* IA_text[8];
 
@@ -155,7 +156,40 @@ int gestion_coin(int coin, int action, int prix){
     }
 }
 
-int* menuSDL(SDL_Window* window, SDL_Renderer* renderer, int coin){
+void affiche_HighestScore(int highestScore, SDL_Renderer* renderer,SDL_Texture* num[],int rendererWidth,int rendererHeight){
+    int reste = 0;
+    int i = 1;
+    int passage = 4;
+    char path[100];
+    while(passage > 0){
+        reste = highestScore % 10;
+        highestScore = highestScore / 10;
+        SDL_Rect rect = {10+i*60,20,100,100};
+        highestScore_tab[4-passage].rect = rect;
+        highestScore_tab[4-passage].sprite = rect;
+        highestScore_tab[4-passage].texture = num[reste];
+        i++;
+        passage--;
+    }
+}
+
+void modifFichierScores(int score, int coin){
+    FILE* fichier = fopen("scoresAllTime.txt","r");
+    if(fichier == NULL){
+        fprintf(stderr,"Erreur ouverture du fichier\n");
+        return;
+    }
+    int oldScore; int oldNbCoin;
+    fscanf(fichier, "Highest score: %d\nCoins: %d",&oldScore, &oldNbCoin);
+    fclose(fichier);
+    fichier = fopen("scoresAllTime.txt","w");
+    int highestScore = oldScore;
+    if(oldScore < score){highestScore = score;} 
+    fprintf(fichier, "Highest score: %d\nCoins: %d",highestScore, coin);
+    fclose(fichier);
+}
+
+int* menuSDL(SDL_Window* window, SDL_Renderer* renderer){
     //Initialisation
     
     //Au cas où il y a des "Goto Quit" (pour pas faire bug)
@@ -245,12 +279,24 @@ int* menuSDL(SDL_Window* window, SDL_Renderer* renderer, int coin){
     makeIATextures(renderer,rendererWidth,rendererHeight, offsetX, spriteWidth, offsetY, spriteHeight,IA_text);
     makeIADestroyTextures(renderer,rendererWidth,rendererHeight);
     prix_poulet(renderer, rendererWidth, rendererHeight,num);
-
+    //Icone nb Coin
     SDL_Texture* coin_piece = IMG_LoadTexture(renderer,"sprites/piece.png");
     SDL_Rect rect_coin = {rendererWidth-190,-300,280,450};
     addRect(rect_coin,rect_coin,coin_piece);
+    //Trophee Highest Score
+    SDL_Texture* trophee = IMG_LoadTexture(renderer,"templatesMenu/tropheeTEMP.png");
+    if(trophee == NULL){fprintf(stderr,"Problème image du trophee\n"); return NULL;}
+    SDL_Rect rect_trophee = {0,20,100,100};
+    addRect(rect_trophee,rect_trophee,trophee);
 
+    //Recup les données de scoresAllTime.txt
+    FILE* scoresAllTime = fopen("scoresAllTime.txt","r");
+    if(scoresAllTime == NULL){fprintf(stderr,"Pb fichier scores\n"); return NULL;}
+    int coin; int highestScore;
+    fscanf(scoresAllTime, "Highest score: %d\nCoins: %d",&highestScore, &coin);
+    fclose(scoresAllTime);
     affiche_coin(coin,renderer,num,rendererWidth,rendererHeight);
+    affiche_HighestScore(highestScore, renderer, num, rendererWidth, rendererHeight);
 
     //Events
 
@@ -266,6 +312,7 @@ int* menuSDL(SDL_Window* window, SDL_Renderer* renderer, int coin){
         SDL_RenderCopy(renderer, textureTitre, NULL, &rectTitre);
         drawRects(renderer, allRects, nbRects);
         drawRects(renderer, coin_tab, 4);
+        drawRects(renderer, highestScore_tab, 4);
         drawPurshasedIA(renderer,rendererHeight);
 
         SDL_FlushEvent(SDL_MOUSEMOTION);
@@ -352,6 +399,8 @@ Quit:
     if (buttonPlay) SDL_DestroyTexture(buttonPlay);
     if(NULL != fondMenu)
         SDL_DestroyTexture(fondMenu);
+    if(NULL != textureTitre)
+        SDL_DestroyTexture(textureTitre);
     IMG_Quit();
     return choix;
 }
@@ -395,17 +444,19 @@ int main(void){
     int* result = malloc(sizeof(int)*3);
     *(result+2) = 0;
     int score = 0;
-    while(*(result+2) == 0){
-    //Lancement du menu
-    int* choix = menuSDL(window, renderer,coin);
-    
-    printf("Menu closed \n");
+    while(*(result+2) == 0){ //Pas d'arrêt du jeu --> Juste le joueur perd
+        //Lancement du menu
+        int* choix = menuSDL(window, renderer);
+        
+        printf("Menu closed \n");
 
+        //Lancement du jeu !
+        result = mainGame(window, renderer,choix,result);
+        coin += *result;
+        score = *(result+1);
 
-    //Lancement du jeu !
-    result = mainGame(window, renderer,choix,result);
-    coin += *result;
-    score = *(result+1);
+        //Ecris le highestScore et nbCoin dans le fichier texte
+        modifFichierScores(score,coin);
     }
 
 Quit:
