@@ -476,7 +476,14 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
         i = i-1;
         // Met à jour la fenêtre
         SDL_RenderPresent(renderer);
+        update_pos_Poulet(poulet, time);
         check_if_is_dead(poulet);
+        if(!(poulet->alive)){
+            //il faut arrêter le jeu et retourner au menu ?
+            printf("mort! \n");
+            leavePage=SDL_TRUE;
+            quitter = 1;
+        }
     }
     // Une fois qu'on a appuyé sur Echap
 Quit:
