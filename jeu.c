@@ -398,10 +398,11 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
 
         SDL_PollEvent(&event);
         // Pour pouvoir quitter avec Echap
-        if(event.type == SDL_QUIT || event.key.keysym.sym == SDLK_ESCAPE)
+        if(event.type == SDL_QUIT || event.key.keysym.sym == SDLK_ESCAPE){
             leavePage = SDL_TRUE;
             quitter = 1;
-        if(event.type == SDL_KEYDOWN)//Touche pressée
+        }
+        if(event.type == SDL_KEYDOWN){//Touche pressée
             Mix_PlayChannel(-1, poulet_son, 0);
             Mix_VolumeChunk(poulet_son, 20);
             if(*(coord_poulet+2) == 0){
@@ -469,12 +470,13 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                     }
                     break;
                 }
-
+        }
         // Temps d'apparition de l'image à l'écran
         SDL_Delay(40);
         i = i-1;
         // Met à jour la fenêtre
         SDL_RenderPresent(renderer);
+        check_if_is_dead(poulet);
     }
     // Une fois qu'on a appuyé sur Echap
 Quit:
