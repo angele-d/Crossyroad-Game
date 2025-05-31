@@ -175,7 +175,9 @@ void lanesSdlRondins(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureD
             case(3):
                 genereSdlRondin(renderer, lane, texture_rondin3, i, j);
                 break;
-        }   
+            default:
+                break;
+        }
         if(pouletSurLane){
             if(numTuilePoulet == k){
                 *(tabPiece+k)=false;

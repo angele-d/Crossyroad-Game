@@ -7,6 +7,7 @@
 #include <string.h>
 #include "lanes.h"
 #include "jeu.h"
+#include "poulet.h"
 
 void fond(SDL_Renderer *renderer,int i, int j ,SDL_Texture *texture){
     // Créer un rectangle pour mettre l'image du fond dedans
@@ -128,9 +129,6 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
     Mix_Volume(-1, MIX_MAX_VOLUME);
     Mix_PlayChannel(-1, map_son, -1);
 
-    SDL_Texture* texture = IMG_LoadTexture(renderer, "tiles.png");
-    SDL_Texture* cuisse = IMG_LoadTexture(renderer, "sprites/cuisse.png");
-
     // Importation des textures 
     // SDL_Texture* texture_herbe = IMG_LoadTexture(renderer, "sprites/"+biome+"/herbe.png");
 
@@ -187,7 +185,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
         texture_rondin3 = IMG_LoadTexture(renderer, "sprites/biome rose/rondins3.png");
     }
     else{
-        if(biome = 'p'){
+        if(biome == 'p'){
             texture_rondin1 = IMG_LoadTexture(renderer, "sprites/biome prairie/rondins.png");
             texture_rondin2 = IMG_LoadTexture(renderer, "sprites/biome prairie/rondins2.png");
             texture_rondin3 = IMG_LoadTexture(renderer, "sprites/biome prairie/rondins3.png");
@@ -215,13 +213,12 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
     int i=300;
     // Coordonnées du poulet initiales
     int coord_poulet[] = {350, 300, 0};
-    SDL_RenderCopy(renderer, cuisse, NULL, &cuisse_rect);
 
     Map* map = startMap(17);
     TabVisu* tab = createVisu();
     tab = genereTabVisuMap(map, tab);
     int routeEnCours = 0;
-    //Map* mapIntermediaire = mapCopy(map); 
+
     Lane* lane;
     Lane* laneSuivante;
     int* tabVisuInt;
@@ -488,10 +485,9 @@ Quit:
     removeTexture(texture_voiture2_av);
     removeTexture(texture_wagon);
     removeTexture(texture_piece);
+    removeTexture(spriteDecor);
+    removeTexture(spriteTexture);
 
-    removeTexture(texture);
-    removeTexture(cuisse);
-    
     if(NULL != renderer)
         SDL_DestroyRenderer(renderer);
     if(NULL != window)
