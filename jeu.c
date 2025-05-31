@@ -6,37 +6,7 @@
 #include <time.h>
 #include "lanes.h"
 #include "jeuSDL.h"
-
-void test(SDL_Renderer *renderer,int i, int j ,SDL_Texture *texture_herbe, SDL_Texture* texture_herbe_fleurie, SDL_Texture* texture_souche ,SDL_Texture* texture_arbre, SDL_Texture* texture_caillou){
-    // Créer un rectangle pour mettre l'image du fond dedans
-    for(int k=0; k<VIEWLENGTH; k++){
-        SDL_Rect rect = {4000+i-j*270-k*120,-800+500-i+k*50,300,450};
-        int m = randomNb(2);
-        if(m==0){
-            m=randomNb(2);
-            if(m==0){
-                SDL_RenderCopy(renderer, texture_herbe, NULL, &rect);
-            }
-            else{
-                SDL_RenderCopy(renderer, texture_herbe_fleurie, NULL, &rect);
-            }
-        }
-        else{
-            m=randomNb(3);
-            if(m==0){
-                SDL_RenderCopy(renderer, texture_arbre, NULL, &rect);
-            }
-            else{
-                if (m==1){
-                    SDL_RenderCopy(renderer, texture_souche, NULL, &rect);
-                }
-                else{
-                    SDL_RenderCopy(renderer, texture_caillou, NULL, &rect);
-                }
-            }
-        }
-    }
-}
+#include "jeu.h"
 
 void fond(SDL_Renderer *renderer,int i, int j ,SDL_Texture *texture){
     // Créer un rectangle pour mettre l'image du fond dedans
@@ -72,27 +42,44 @@ int* sens_dep(int sens,int bond, int* coord){
     return coord;
 }
 
-int* deplacement(SDL_Renderer *renderer, int sens, int* coord,SDL_Texture *cuisse){
+int* deplacement(SDL_Renderer *renderer, int sens, int* coord,SDL_Texture *cuisse, int orientationPoulet, SDL_Texture* spriteTexture){
     //longueur du saut du poulet
     int bond = 36;
     coord = sens_dep(sens,bond, coord);
+    int offsetY = orientationPoulet + 4;
+    int offsetX;
     SDL_Rect cuisse_rect = {*coord,*(coord+1),360,540};
     switch(*(coord+2)){
         //case en fonction du stade du saut où on est ?
         case 1:
+            offsetX = 0;
+            *(coord+2) = 2;
+            break;
         case 2:
+            offsetX = 1;
+            *(coord+2) = 3;     
+            break; 
         case 3:
+            offsetX = 2;
+            *(coord+2) = 4;
+            break;
         case 4:
-            SDL_RenderCopy(renderer, cuisse, NULL, &cuisse_rect);
-            *(coord+2) += 1;
+            offsetX = 3;
+            *(coord+2) = 5;
             break;
         case 5:
-            SDL_RenderCopy(renderer, cuisse, NULL, &cuisse_rect);
-            *(coord+2) = 0;
+            offsetX = 4;
+            *(coord+2) = 6;
+            break;
+        case 6:
+            offsetX = 5;
+            *(coord+2) = 1;
             break;
         default:
             break;
     }
+    SDL_Rect spriteRect = {.x = offsetX*SPRITEWIDTH, .y = offsetY*SPRITEHEIGHT, .w = SPRITEWIDTH, .h = SPRITEHEIGHT};
+    SDL_RenderCopy(renderer, spriteTexture, &spriteRect, &cuisse_rect);
     return coord;
 }
 
@@ -214,12 +201,11 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
     bool pouletSurLane = false;
 
     //pour gestion sprite sheet
-    int spriteWidth = 30;
-    int spriteHeight = 45;
     int offsetX = 0;
     int time = 100; // ???? à trouver par tatonnement
     int offsetY =0;
     int delais = 0;
+    int orientationPoulet = 0; // 0 = vers l'arrière, 1 = vers l'avant, 2 = vers la gauche, 3 = vers la droite (en fonction de la spritesheet)
     
     while(!leavePage){
         // Nettoie la page avant de faire apparaître le reste
@@ -399,17 +385,20 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                 case SDL_SCANCODE_RIGHT:
                     // printf("Flèche droite pressée\n");
                     numTilePoulet ++;
-                    deplacement(renderer, 1, coord_poulet,spriteTexture);
+                    orientationPoulet = 3;
+                    deplacement(renderer, 1, coord_poulet,spriteTexture, orientationPoulet, spriteTexture);
                     break;
                 case SDL_SCANCODE_LEFT:
                     //printf("Flèche gauche pressée\n");
                     numTilePoulet --;
-                    deplacement(renderer, 2, coord_poulet,spriteTexture);
+                    orientationPoulet = 2;
+                    deplacement(renderer, 2, coord_poulet,spriteTexture, orientationPoulet, spriteTexture);
                     break;
                 case SDL_SCANCODE_UP: //ici à modifier pour aussi faire bouger le fond
                     //printf("Flèche haut pressée\n");
                     numLanePoulet ++;
-                    deplacement(renderer, 3, coord_poulet,spriteTexture);
+                    orientationPoulet = 1;
+                    deplacement(renderer, 3, coord_poulet,spriteTexture, orientationPoulet, spriteTexture);
                     i=i-23;
                     *coord_poulet -= 20*2;
                     *(coord_poulet+1) += 20;
@@ -417,13 +406,22 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                 case SDL_SCANCODE_DOWN:
                     //printf("Flèche bas pressée\n");
                     numLanePoulet --;
-                    deplacement(renderer, 4, coord_poulet,spriteTexture);
+                    orientationPoulet = 0;
+                    deplacement(renderer, 4, coord_poulet,spriteTexture, orientationPoulet, spriteTexture);
                     break;
                 default:
+                offsetY=orientationPoulet;
                     if(delais==1){ 
-                        offsetX ++;
-                        offsetX = offsetX % 4;
-                        delais=0;
+                        if(orientationPoulet==0 || orientationPoulet==3){
+                            offsetX ++;
+                            offsetX = offsetX % 4;
+                            delais=0;
+                        }
+                        else{
+                            offsetX ++;
+                            offsetX = offsetX % 3;
+                            delais =0;
+                        }
                     }
                     else{
                         delais =1;
@@ -431,7 +429,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                     break;
                 }
         
-        SDL_Rect spriteRect = {.x = offsetX*spriteWidth, .y = offsetY*spriteHeight, .w = spriteWidth, .h = spriteHeight};
+        SDL_Rect spriteRect = {.x = offsetX*SPRITEWIDTH, .y = offsetY*SPRITEHEIGHT, .w = SPRITEWIDTH, .h = SPRITEHEIGHT};
         SDL_Rect cuisse_rect = {*coord_poulet,*(coord_poulet+1),360,540};
         SDL_RenderCopy(renderer, spriteTexture, &spriteRect, &cuisse_rect);
         // Temps d'apparition de l'image à l'écran
