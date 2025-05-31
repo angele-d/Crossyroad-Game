@@ -17,7 +17,6 @@
 
 Lane* generePrairie(Map* map,int score);
 Lane* genereTrain(void);
-void passageTrain(Lane* lane);
 Lane* genereRivièreLylipad(Map* map,int score);
 
 int speedProba(char laneType, int score);
