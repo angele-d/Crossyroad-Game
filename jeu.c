@@ -84,7 +84,7 @@ int* deplacement(SDL_Renderer *renderer, int sens, int* coord,SDL_Texture *cuiss
 }
 
 int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* result){
-    char* biome = "prairie";
+    char biome = 'p'; //par défaut on est en biome prairie
     int coin = 0;
     int quitter = 0;
     int score = 0;
@@ -98,15 +98,15 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
     switch(*choix){
         case 1:
             map_son = Mix_LoadWAV("Musique/map1.wav");
-            biome = "prairie";
+            biome = 'p'; //biome prairie
             break;
         case 2:
             map_son = Mix_LoadWAV("Musique/map2.wav");
-            biome = "rose";
+            biome = 'd'; //biome desert
             break;
         case 3:
             map_son = Mix_LoadWAV("Musique/map3.wav");
-            biome = "desert";
+            biome = 'r'; //biome rose
             break;
         default:
             break;
@@ -136,34 +136,49 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
 
     //Recupération de la sprite sheet du poulet
 
-    SDL_Surface *spriteSurface = IMG_Load("sprites/poulet/poulet_spritesheet.png");
-    if (!spriteSurface) {
+    SDL_Surface *spriteSurfacePoulet = IMG_Load("sprites/poulet/poulet_spritesheet.png");
+    if (!spriteSurfacePoulet) {
         SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Error in sprite surface init: %s", IMG_GetError());
         exit(-1);
     }
 
-    SDL_Texture *spriteTexture = SDL_CreateTextureFromSurface(renderer, spriteSurface);
+    SDL_Texture *spriteTexture = SDL_CreateTextureFromSurface(renderer, spriteSurfacePoulet);
     if (!spriteTexture) {
         SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Error in sprite texture init: %s", SDL_GetError());
         exit(-1);
     }
 
-    SDL_FreeSurface(spriteSurface);
+    SDL_FreeSurface(spriteSurfacePoulet);
+
+    //recupération de la spritesheet du fond
+    SDL_Surface *spriteSurfaceDecor;
+    if(biome == 'p'){
+        spriteSurfaceDecor = IMG_Load("sprites/biome prairie/spritesheet_prairie.png");
+    }
+    else{
+        if(biome == 'r'){
+            spriteSurfaceDecor = IMG_Load("sprites/biome rose/spritesheet_rose.png");
+        }
+        else{
+            spriteSurfaceDecor = IMG_Load("sprites/biome desert/spritesheet_desert.png");
+        }
+    }
+    
+    if (!spriteSurfaceDecor) {
+        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Error in sprite surface init: %s", IMG_GetError());
+        exit(-1);
+    }
+
+    SDL_Texture *spriteDecor = SDL_CreateTextureFromSurface(renderer, spriteSurfaceDecor);
+    if (!spriteTexture) {
+        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Error in sprite texture init: %s", SDL_GetError());
+        exit(-1);
+    }
+
+    SDL_FreeSurface(spriteSurfaceDecor);
 
     // importation des autres texture (à mettre en sprite sheet après ?)
 
-    SDL_Texture* texture_herbe = IMG_LoadTexture(renderer, "sprites/biome prairie/herbe.png");
-    SDL_Texture* texture_herbe_fleurie = IMG_LoadTexture(renderer, "sprites/biome prairie/herbe_fleurs.png");
-    SDL_Texture* texture_arbre = IMG_LoadTexture(renderer, "sprites/biome prairie/arbre.png");
-    SDL_Texture* texture_caillou = IMG_LoadTexture(renderer, "sprites/caillou.png");
-    SDL_Texture* texture_souche = IMG_LoadTexture(renderer, "sprites/souche_arbre.png");
-    SDL_Texture* texture_eau = IMG_LoadTexture(renderer, "sprites/biome prairie/eau.png");
-    SDL_Texture* texture_nenuphar = IMG_LoadTexture(renderer, "sprites/biome prairie/nenuphar.png");
-    SDL_Texture* texture_route_deb1 = IMG_LoadTexture(renderer, "sprites/route_debut_1.png");
-    SDL_Texture* texture_route_unique = IMG_LoadTexture(renderer, "sprites/route_unique.png");
-    SDL_Texture* texture_route_milieu1 = IMG_LoadTexture(renderer, "sprites/route_milieu_1.png");
-    SDL_Texture* texture_route_fin = IMG_LoadTexture(renderer, "sprites/route_fin.png");
-    SDL_Texture* texture_rail = IMG_LoadTexture(renderer, "sprites/rail.png");
     SDL_Texture* texture_rondin1 = IMG_LoadTexture(renderer, "sprites/rondins.png");
     SDL_Texture* texture_rondin2 = IMG_LoadTexture(renderer, "sprites/rondins2.png");
     SDL_Texture* texture_rondin3 = IMG_LoadTexture(renderer, "sprites/rondins3.png");
@@ -255,10 +270,10 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
             }
             switch(lane->type){
                 case('p'):
-                    laneSdlHerbe(renderer, i, j, texture_herbe_fleurie, texture_herbe, texture_caillou, texture_arbre, texture_souche, tabVisuInt, pouletSurLane, numTilePoulet,texture_piece, lane->coin, offsetX, offsetY, spriteTexture, delais, orientationPoulet);
+                    laneSdlHerbe(renderer, i, j, spriteDecor, tabVisuInt, pouletSurLane, numTilePoulet,texture_piece, lane->coin, offsetX, offsetY, spriteTexture, delais, orientationPoulet);
                     break;
                 case('t'):
-                    laneSdlTrain(renderer, i, j, texture_rail, pouletSurLane, numTilePoulet, texture_piece, lane->coin, offsetX, offsetY, spriteTexture, delais, orientationPoulet);
+                    laneSdlTrain(renderer, i, j, spriteDecor, pouletSurLane, numTilePoulet, texture_piece, lane->coin, offsetX, offsetY, spriteTexture, delais, orientationPoulet);
                     if(trainEnCours){
                         genereSdlTrain(renderer, lane, texture_wagon, i, j, coordTrain);
                         if(trainDirection == 0 ){
@@ -294,31 +309,31 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                     }
                     break;
                 case('l'):
-                    laneSdlRiviereLylipad(renderer ,i , j, texture_eau, texture_nenuphar,lane, pouletSurLane, numTilePoulet, texture_piece, lane->coin, offsetX, offsetY, spriteTexture, delais, orientationPoulet);
+                    laneSdlRiviereLylipad(renderer ,i , j, spriteDecor,lane, pouletSurLane, numTilePoulet, texture_piece, lane->coin, offsetX, offsetY, spriteTexture, delais, orientationPoulet);
                     break;
                 case('r'): 
                     laneSuivante = laneY(map, j-1);
                     if(laneSuivante->type != 'r'){
                         if(routeEnCours==0){
                             // Aucune route n'est encore commencé, donc on est sur une route unique
-                            lanesSdlRouteSimple(renderer, i, j, texture_route_unique, lane, pouletSurLane, numTilePoulet, texture_piece, lane->coin, offsetX, offsetY, spriteTexture, delais, orientationPoulet);
+                            lanesSdlRouteSimple(renderer, i, j, spriteDecor, 2, 3, lane, pouletSurLane, numTilePoulet, texture_piece, lane->coin, offsetX, offsetY, spriteTexture, delais, orientationPoulet);
                             routeEnCours=0;
                         }
                         else{
                             // fin de route
-                            lanesSdlRouteSimple(renderer, i, j, texture_route_fin, lane, pouletSurLane, numTilePoulet, texture_piece, lane->coin, offsetX, offsetY, spriteTexture, delais, orientationPoulet);
+                            lanesSdlRouteSimple(renderer, i, j, spriteDecor, 3, 3, lane, pouletSurLane, numTilePoulet, texture_piece, lane->coin, offsetX, offsetY, spriteTexture, delais, orientationPoulet);
                             routeEnCours=0; // on indique qu'on arrête la route
                         }
                     }
                     else{
                         if(routeEnCours==0){
                             // début de route
-                            lanesSdlRouteSimple(renderer, i, j, texture_route_deb1, lane, pouletSurLane, numTilePoulet, texture_piece, lane->coin, offsetX, offsetY, spriteTexture, delais, orientationPoulet);
+                            lanesSdlRouteSimple(renderer, i, j, spriteDecor, 1, 2, lane, pouletSurLane, numTilePoulet, texture_piece, lane->coin, offsetX, offsetY, spriteTexture, delais, orientationPoulet);
                             routeEnCours=1;
                         }
                         else{
                             // milieu de route
-                            lanesSdlRouteSimple(renderer, i, j, texture_route_milieu1, lane, pouletSurLane, numTilePoulet, texture_piece,lane->coin,offsetX, offsetY, spriteTexture, delais, orientationPoulet);
+                            lanesSdlRouteSimple(renderer, i, j, spriteDecor,3, 2, lane, pouletSurLane, numTilePoulet, texture_piece,lane->coin,offsetX, offsetY, spriteTexture, delais, orientationPoulet);
                             routeEnCours=1 ;
                         }
                     }
@@ -350,18 +365,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                     }
                     break;
                 case('b'):
-                    lanesSdlRondins(renderer, i, j, texture_eau, lane, pouletSurLane, numTilePoulet, texture_piece, lane->coin, offsetX, offsetY, spriteTexture, delais, orientationPoulet);
-                    switch(lane->lenObstacle){
-                        case(1):
-                            genereSdlRondin(renderer, lane, texture_rondin1, i, j);
-                            break;
-                        case(2):
-                            genereSdlRondin(renderer, lane, texture_rondin2, i, j);
-                            break;
-                        case(3):
-                            genereSdlRondin(renderer, lane, texture_rondin3, i, j);
-                            break;
-                    }                    
+                    lanesSdlRondins(renderer, i, j, spriteDecor, lane, pouletSurLane, numTilePoulet, texture_piece, lane->coin, offsetX, offsetY, spriteTexture, delais, orientationPoulet, texture_rondin1, texture_rondin2, texture_rondin3);                 
                     break;
                 default:
                     break;
@@ -456,23 +460,11 @@ Quit:
     }
     free(choix);
     // destruction des textures
-    removeTexture(texture_arbre);
-    removeTexture(texture_caillou);
     removeTexture(texture_camion_ar);
     removeTexture(texture_camion_av);
-    removeTexture(texture_eau);
-    removeTexture(texture_herbe);
-    removeTexture(texture_herbe_fleurie);
-    removeTexture(texture_nenuphar);
-    removeTexture(texture_rail);
     removeTexture(texture_rondin1);
     removeTexture(texture_rondin2);
     removeTexture(texture_rondin3);
-    removeTexture(texture_route_deb1);
-    removeTexture(texture_route_fin);
-    removeTexture(texture_route_milieu1);
-    removeTexture(texture_route_unique);
-    removeTexture(texture_souche);
     removeTexture(texture_voiture1_ar);
     removeTexture(texture_voiture1_av);
     removeTexture(texture_voiture2_ar);
