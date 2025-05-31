@@ -187,9 +187,16 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
         texture_rondin3 = IMG_LoadTexture(renderer, "sprites/biome rose/rondins3.png");
     }
     else{
-        texture_rondin1 = IMG_LoadTexture(renderer, "sprites/biome prairie/rondins.png");
-        texture_rondin2 = IMG_LoadTexture(renderer, "sprites/biome prairie/rondins2.png");
-        texture_rondin3 = IMG_LoadTexture(renderer, "sprites/biome prairie/rondins3.png");
+        if(biome = 'p'){
+            texture_rondin1 = IMG_LoadTexture(renderer, "sprites/biome prairie/rondins.png");
+            texture_rondin2 = IMG_LoadTexture(renderer, "sprites/biome prairie/rondins2.png");
+            texture_rondin3 = IMG_LoadTexture(renderer, "sprites/biome prairie/rondins3.png");
+        }
+        else{
+            texture_rondin1 = IMG_LoadTexture(renderer, "sprites/biome desert/rondins.png");
+            texture_rondin2 = IMG_LoadTexture(renderer, "sprites/biome desert/rondins2.png");
+            texture_rondin3 = IMG_LoadTexture(renderer, "sprites/biome desert/rondins3.png");
+        }
     }
 
     SDL_Texture* texture_voiture1_av = IMG_LoadTexture(renderer, "sprites/voiture.png");
