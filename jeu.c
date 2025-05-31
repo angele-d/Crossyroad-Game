@@ -82,7 +82,8 @@ int* deplacement(SDL_Renderer *renderer, int sens, int* coord,SDL_Texture *cuiss
     return coord;
 }
 
-int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* result, char* biome){
+int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* result){
+    char* biome = "prairie";
     int coin = 0;
     int quitter = 0;
     int score = 0;
@@ -96,12 +97,15 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
     switch(*choix){
         case 1:
             map_son = Mix_LoadWAV("Musique/map1.wav");
+            biome = "prairie";
             break;
         case 2:
             map_son = Mix_LoadWAV("Musique/map2.wav");
+            biome = "rose";
             break;
         case 3:
             map_son = Mix_LoadWAV("Musique/map3.wav");
+            biome = "desert";
             break;
         default:
             break;
