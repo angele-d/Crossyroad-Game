@@ -103,7 +103,7 @@ void makeIADestroyTextures(SDL_Renderer* renderer, int rendererWidth, int render
     }
 }
 
-void affiche_coin(int coin,SDL_Renderer* renderer,SDL_Texture* num[]){
+void affiche_coin(int coin,SDL_Renderer* renderer,SDL_Texture* num[],int rendererWidth,int rendererHeight){
     int reste = 0;
     int i = 0;
     int passage = 4;
@@ -111,7 +111,7 @@ void affiche_coin(int coin,SDL_Renderer* renderer,SDL_Texture* num[]){
     while(passage > 0){
         reste = coin % 10;
         coin = coin / 10;
-        SDL_Rect rect = {1700-i*80,30,140,180};
+        SDL_Rect rect = {(rendererWidth-200)-i*60,20,100,100};
         coin_tab[4-passage].rect = rect;
         coin_tab[4-passage].sprite = rect;
         coin_tab[4-passage].texture = num[reste];
@@ -239,10 +239,10 @@ int* menuSDL(SDL_Window* window, SDL_Renderer* renderer, int coin){
     prix_poulet(renderer, rendererWidth, rendererHeight,num);
 
     SDL_Texture* coin_piece = IMG_LoadTexture(renderer,"sprites/piece.png");
-    SDL_Rect rect_coin = {1780,-800,800,1000};
+    SDL_Rect rect_coin = {rendererWidth-190,-300,280,450};
     addRect(rect_coin,rect_coin,coin_piece);
 
-    affiche_coin(coin,renderer,num);
+    affiche_coin(coin,renderer,num,rendererWidth,rendererHeight);
 
     //Events
 
@@ -297,7 +297,7 @@ int* menuSDL(SDL_Window* window, SDL_Renderer* renderer, int coin){
                             if(n != coin){
                                 purchasedIA[buttonPressed-2] += 1;
                                 coin = n;
-                                affiche_coin(coin, renderer, num);
+                                affiche_coin(coin, renderer, num, rendererWidth,rendererHeight);
                                 drawRects(renderer, coin_tab, 4);
                             }
                             printf("Add poulet de niveau %d\n",buttonPressed);
@@ -308,7 +308,7 @@ int* menuSDL(SDL_Window* window, SDL_Renderer* renderer, int coin){
                             if(purchasedIA[buttonPressed-8-2]>0){
                                 coin = gestion_coin(coin,2,5*(buttonPressed-9));
                                 purchasedIA[buttonPressed-8-2] -= 1;
-                                affiche_coin(coin, renderer, num);
+                                affiche_coin(coin, renderer, num, rendererWidth,rendererHeight);
                                 drawRects(renderer, coin_tab, 4);
                             }
                         }
