@@ -1,0 +1,80 @@
+createPoulet{
+    :param entrée: 
+        Lane* lane
+    :param sortie: 
+        poulet
+    :description:
+    Créer un poulet, est initialise sa position,tile, et son état (mort ou vivant)
+}
+
+destroyPoulet{
+    :param entrée:
+        Poulet* p
+    :param sortie:
+        void
+    :description:
+    Libére le poulet.
+}
+
+check_if_is_dead{
+    :param entrée:
+        Poulet* poulet
+    :param sortie:
+        void
+    :description:
+    Vérifie si le poulet est actuellement mort.
+}
+
+update_pos_Poulet{
+    :param entrée:
+        Poulet* poulet, int time
+    :param sortie:
+        void
+    :description:
+    Met à jour la position du poulet de time, ie, il glisse si il est sur des rondins
+}
+
+kill_Poulet{
+    :param entrée:
+        Poulet* poulet
+    :param sortie:
+        void
+    :description:
+    Tue le poulet
+}
+
+move_left{
+    :param entrée:
+        Poulet* poulet
+    :param sortie:
+        bool
+    :description:
+    Bouge le poulet à gauche si possible et renvoie vrai si oui
+}
+
+move_right{
+    :param entrée:
+        Poulet* poulet
+    :param sortie:
+        bool
+    :description:
+    Bouge le poulet à droite si possible et renvoie vrai si oui
+}
+
+move_up{
+    :param entrée:
+        Poulet* poulet, Lane* lane_up
+    :param sortie:
+        bool
+    :description:
+    Bouge le poulet vers le haut si possible
+}
+
+move_down{
+    :param entrée:
+        Poulet* poulet, Lane* lane_down
+    :param sortie:
+        bool
+    :description:
+    Bouge le poulet vers le bas si possible
+}
