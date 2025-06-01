@@ -451,5 +451,4 @@ void update_IA(Poulet** liste_poulet, int* liste_IA, int len, Map* map){
             move_up(p,laneY(map,y-1));
         }
     }
-    return out;
 }
