@@ -10,7 +10,7 @@ Pour lancer notre jeu, vous allez avoir besoin de certaines librairies. Pour les
 
 ### Lancement
 
-Vous pouvez jouer en ligne de commande. Pour cela, il vous suffit de tapez la commande **./terminal** dans votre terminal.
+Vous pouvez jouer en ligne de commande. Pour cela, il vous suffit de tapez la commande **./jeu_terminal** dans votre terminal.
 
 N'hésitez pas à étendre l'interface de votre terminal !
 
