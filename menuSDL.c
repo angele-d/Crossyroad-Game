@@ -185,7 +185,7 @@ void modifFichierScores(int score, int coin){
     fclose(fichier);
 }
 
-int* menuSDL(SDL_Window* window, SDL_Renderer* renderer){
+int* menuSDL(SDL_Window* window, SDL_Renderer* renderer,Mix_Chunk* play){
     nbRects = 0;
     RectInfo* allRects = malloc(sizeof(RectInfo)*LENALLRECTS);
     RectInfo* coin_tab = malloc(sizeof(RectInfo)*4);
@@ -229,7 +229,7 @@ int* menuSDL(SDL_Window* window, SDL_Renderer* renderer){
 
     Mix_Chunk *musique = Mix_LoadWAV("Musique/Detente.wav");
     Mix_Chunk *bip = Mix_LoadWAV("Musique/bip.wav");
-    Mix_Chunk *play = Mix_LoadWAV("Musique/play.wav");
+    
     if (!musique || !bip || !play) {
         printf("Erreur chargement son : %s\n", Mix_GetError());
         goto Quit;
@@ -392,7 +392,7 @@ Quit:
     libereNum(num);
     Mix_FreeChunk(musique);
     Mix_FreeChunk(bip);
-    Mix_FreeChunk(play);
+    
     Mix_CloseAudio();
     libereAllRects(allRects, nbRects);
     libereAllRects(coin_tab, 4);
@@ -447,9 +447,10 @@ int main(void){
     int* result = malloc(sizeof(int)*3);
     *(result+2) = 0;
     int score = 0;
+    Mix_Chunk *play = Mix_LoadWAV("Musique/play.wav");
     while(*(result+2) == 0){ //Pas d'arrêt du jeu --> Juste le joueur perd
         //Lancement du menu
-        int* choix = menuSDL(window, renderer);
+        int* choix = menuSDL(window, renderer,play);
         
         printf("Menu closed \n");
 
@@ -463,6 +464,7 @@ int main(void){
     }
 
 Quit:
+    Mix_FreeChunk(play);
     if(NULL != renderer)
         SDL_DestroyRenderer(renderer);
     if(NULL != window)
