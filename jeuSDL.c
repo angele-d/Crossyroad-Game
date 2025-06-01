@@ -142,7 +142,7 @@ TabVisu* tabVisuCopy(TabVisu* tab){
     current = copiedTab;
 
     while(!emptyTabVisu(current)){
-        res = addTabToTabVisu(res, current->tab);
+        res = addTabToTabVisu(current->tab, res);
         current = current->next;
     }
 
