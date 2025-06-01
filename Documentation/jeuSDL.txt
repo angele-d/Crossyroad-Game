@@ -1,4 +1,4 @@
-void removeTabVisu(TabVisu* tab){
+removeTabVisu{
     :param entrée:
         TabVisu* tab 
     :param sortie:
@@ -7,7 +7,16 @@ void removeTabVisu(TabVisu* tab){
         Free la tab mise en paramètre
 }
 
-int* TabVisuY(TabVisu* tab, int y){
+createVisu{
+    :param entrée:
+        void
+    :param sortie:
+        TabVisu* tab 
+    :description:
+        Créer une nouvelle TabVisu
+}
+
+TabVisuY{
     :param entrée:
         TabVisu* tab
         int y
@@ -19,14 +28,14 @@ int* TabVisuY(TabVisu* tab, int y){
 
 genereTabVisuMap{
     :param entrée:
-        Map* map : map dont on veut obtenir la table de visualisation des textures aléatoires
+        Map* map : map dont on veut obtenir la table de visualisation des textures aléatoires, TabVisu* : genereTabVisu à partir de map
     :param sortie :
         TabVisu* : table générée
     :description:
         Renvoit la table des textures aléatoire de la map donnée en paramètre (NULL pour les lanes qui ne sont pas de prairies)
 }
 
-int* genereTabVisuLane(Lane* lane){
+genereTabVisuLane{
     :param entrée:
         Lane* lane : lane dont on veut la table des textures aléatoires
     :param sortie:
@@ -45,7 +54,7 @@ majTabVisu{
         Met à jour la table des textures : enlève la plus ancienne et y ajoute une nouvelle (lane en paramètre)
 }
 
-bool emptyTabVisu(TabVisu* tab){
+emptyTabVisu{
     :param entrée:
         TabVisu* tab
     :param sortie:
@@ -54,7 +63,7 @@ bool emptyTabVisu(TabVisu* tab){
         Renvoie si la tab de visualisation est vide ou non
 }
 
-TabVisu* addTabToTabVisu(int* tab, TabVisu* tabVisu){
+addTabToTabVisu{
     :param entrée:
         int* tab
         TabVisu* tabVisu
@@ -62,6 +71,15 @@ TabVisu* addTabToTabVisu(int* tab, TabVisu* tabVisu){
         TabVisu*
     :description:
         Renvoie une tab visu à laquelle on a ajouté la tab mise en argument.
+}
+
+tabVisuCopy{
+    :param entrée:
+        TabVisu* tab
+    :param sortie:
+        TabVisu*
+    :description:
+        Créer une copie de tab
 }
 
 randomNb{
@@ -91,12 +109,12 @@ lanesSdlRondins{
         SDL_Texture* texture_rondin2 : texture des rondins de 2 de long
         SDL_Texture* texture_rondin3 : texture des rondins de 3 de long
     :param sortie:
-        void
+        int pour connaître la situation du poulet (animation)
     :description:
         Affiche l'image de la lane mise en paramètre (pour rivière avec rondins)
 }
 
-void lanesSdlRouteSimple{
+lanesSdlRouteSimple{
     :param entrée:
         SDL_Renderer* renderer : pour dessiner
         int i : défilement de l'image
@@ -114,7 +132,7 @@ void lanesSdlRouteSimple{
         int numTuilePoulet : numéro de la tuile sur laquelle est le poulet
         int coin : nombre de coin récoltés
     :param sortie:
-        void
+        int pour connaître la situation du poulet (animation)
     :description:
         Affiche l'image de la lane mise en paramètre (pour routes qui se décomposent en un seul morceaux (fin de route multiple et route unique))
 }
@@ -138,12 +156,12 @@ laneSdlRiviereLylipad{
         int numTuilePoulet : numéro de la tuile sur laquelle est le poulet
         int coin : nombre de coin récoltés
     :param sortie:
-        void
+        int pour connaître la situation du poulet (animation)
     :description:
         Affiche l'image de la lane donnée en argument (pour lane lylipad)
 }
 
-int* laneVisuSdlHerbe(Lane* lane){
+laneVisuSdlHerbe{
     :param entrée:
         Lane* lane : lane de prairie
     :param sortie:
@@ -170,12 +188,12 @@ laneSdlHerbe{
         int numTuilePoulet : numéro de la tuile sur laquelle est le poulet
         int coin : nombre de coin récoltés
     :param sortie:
-        void
+        int pour connaître la situation du poulet (animation)
     :description:
         Affiche l'image de la lane donnée en argument (pour lane prairie)
 }
 
-void laneSdlTrain(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_rail){
+laneSdlTrain{
     :param entrée:
         SDL_Renderer* renderer : pour dessiner 
         int i : le défilement de l'image (la vitesse de scrolling)
@@ -192,12 +210,12 @@ void laneSdlTrain(SDL_Renderer* renderer, int i, int j, SDL_Texture* texture_rai
         int numTuilePoulet : numéro de la tuile sur laquelle est le poulet
         int coin : nombre de coin récoltés
     :param sortie:
-        void
+        int pour connaître la situation du poulet (animation)
     :description:
         Affiche l'image de la lane donnée en argument (pour les lanes de rail de train)
 }
 
-SDL_Rect genereRect(int i, int j, int k){
+genereRect{
     :param entrée:
         int i;
         int j;
@@ -205,7 +223,7 @@ SDL_Rect genereRect(int i, int j, int k){
     :param sortie:
         SDL_Rect
     :description:
-        renvoie un SDL_Rect pour les coordonnées de la tile données en arguments.
+        Renvoie un SDL_Rect pour les coordonnées de la tile données en arguments.
 }
 
 genereSdlVoiture{
@@ -218,7 +236,7 @@ genereSdlVoiture{
     :param sortie:
         void
     :description:
-        permet d'afficher les voitures sur une lane
+        Permet d'afficher les voitures sur une lane
 }
 
 genereSdlRondin{
@@ -232,7 +250,7 @@ genereSdlRondin{
     :param sortie:
         void
     :description:
-        permet d'afficher les rondins sur une lane
+        Permet d'afficher les rondins sur une lane
 }
 
 genereSdlTrain{
@@ -247,14 +265,28 @@ genereSdlTrain{
     :param sortie:
         void
     :description:
-        permet d'afficher les trains
+        Permet d'afficher les trains
 }
 
-void removeTexture(SDL_Texture* texture){
+removeTexture{
     :param entrée:
         SDL_Texture* texture : texture à détruire
     :param sortie:
         void
     :description:
-        destruit la texture sdl donnée en argument
+        Destruit la texture SDL donnée en argument
+}
+
+affichePoulet{
+    :param entrée:
+        SDL_Renderer* : pour dessiner
+        int : case X sur la sprite
+        int : vers où va le poulet
+        int delais
+        SDL_Texture* : spritesheet du poulet
+        SDL_Rect : pour placer la texture
+    :param sortie:
+        int pour connaître la situation du poulet (animation)
+    :description:
+        Affiche le pouleet conformément à sa situation
 }

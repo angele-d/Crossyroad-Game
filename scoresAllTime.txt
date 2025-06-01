@@ -1,2 +1,2 @@
-Highest score: 0
+Highest score: 52
 Coins: 50
