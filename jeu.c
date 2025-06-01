@@ -404,9 +404,6 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
             pouletSurLane = false;
         }
 
-        // Met à jour les coordonnées des textures mouvantes des rondins, voitures
-        updateMap(map, time);
-
         // Fait bouger le poulet avec le fond
         *coord_poulet -= 2;
         *(coord_poulet+1) += 1;
@@ -488,6 +485,8 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
         }
         // Met à jour la fenêtre
         SDL_RenderPresent(renderer);
+        // Met à jour les coordonnées des textures mouvantes des rondins, voitures
+        updateMap(map, time);
         update_pos_Poulet(poulet, time);
         check_if_is_dead(poulet);
         if(!(poulet->alive)){

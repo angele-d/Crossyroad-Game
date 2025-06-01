@@ -333,19 +333,30 @@ SDL_Rect genereRect(int i, int j, int r, int k){
     return rect;
 }
 
+//{-153*(lane->lenObstacle-1)+2250+i*2-j*260-(15-j)*116+*(lane->coords+k)*144, 350-i-(15-j)*72+*(lane->coords+k)*72, 306+153*(lane->lenObstacle-1), 459}
+
+//  avant de faire avec lane->obstacle :    SDL_Rect rect = {400-38+2250-153*(lane->lenObstacle-1)+i*2-j*260-(15-j)*116+*(lane->coords+l)*18,200+19+350-i-(15-j)*72+*(lane->coords+l)*9,306+153*(lane->lenObstacle-1),459};
+
+//  premier test avec obstacle qui marche pas : SDL_Rect rect = {-400+2500-153*(lane->lenObstacle-1)+i*2-j*260-(15-j)*116+k*144,200-i-(15-j)*72+k*72,306+153*(lane->lenObstacle-1),459};
+
+
 void genereSdlVoiture(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_voiture, int i, int j){
-    for(int l=0; l < 15; l++){ // on regarde à chaque fois si il y a un obstacle mouvant et on récupère ses coordonnées
-        SDL_Rect rect = {-38+2250-153*(lane->lenObstacle-1)+i*2-j*260-(15-j)*116+*(lane->coords+l)*18,19+350-i-(15-j)*72+*(lane->coords+l)*9,306+153*(lane->lenObstacle-1),459};
-        SDL_RenderCopy(renderer, texture_voiture, NULL, &rect); 
+    for(int k=0; k<15; k++){ // là a l'inverse on commence à gauche pour avoir l'avant des voitures aussi
+        SDL_Rect rect = {-153*(lane->lenObstacle-1)+2250+i*2-j*260-(15-j)*116+*(lane->coords+k)*144, 350-i-(15-j)*72+*(lane->coords+k)*72, 306+153*(lane->lenObstacle-1), 459};
+        SDL_RenderCopy(renderer, texture_voiture, NULL, &rect);         
     }
 }
 
+//for(int l=0; l < 15; l++){ // on regarde à chaque fois si il y a un obstacle mouvant et on récupère ses coordonnées
+  //      SDL_Rect rect = {-180+2250-180*(lane->lenObstacle-1)+i*2-j*260-(15-j)*116+*(lane->coords+l)*16,-90+350-i-(15-j)*72+*(lane->coords+l)*8,360+180*(lane->lenObstacle-1),540};
+    //    SDL_RenderCopy(renderer, texture_rondin, NULL, &rect); 
+    //}
+
 void genereSdlRondin(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_rondin, int i, int j){
-    for(int l=0; l < 15; l++){ // on regarde à chaque fois si il y a un obstacle mouvant et on récupère ses coordonnées
-        SDL_Rect rect = {-180+2250-180*(lane->lenObstacle-1)+i*2-j*260-(15-j)*116+*(lane->coords+l)*16,-90+350-i-(15-j)*72+*(lane->coords+l)*8,360+180*(lane->lenObstacle-1),540};
+    for(int k=0; k<VIEWLENGTH; k++){ //les voitures vont de gauche à droite, donc on commence à droite pour avoir les devants des voitures
+        SDL_Rect rect = {-153*(lane->lenObstacle-1)+2250+i*2-j*260-(15-j)*116+*(lane->coords+k)*144, 350-i-(15-j)*72+*(lane->coords+k)*72, 306+153*(lane->lenObstacle-1), 459};
         SDL_RenderCopy(renderer, texture_rondin, NULL, &rect); 
     }
-
 }
 
 void genereSdlTrain(SDL_Renderer* renderer, SDL_Texture* texture_wagon, int i, int j, int coord){
