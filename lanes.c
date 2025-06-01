@@ -433,6 +433,18 @@ void updateMap(Map* map,int time){
     }
 }
 
+void reverseObstacle(bool* tabBool){
+    for(int i=0; i<VIEWLENGTH; i++){
+        if(*(tabBool+i)){
+            *(tabBool+i)=false;
+        }
+        else{
+            *(tabBool+i)=true;
+        }
+    }
+    return tabBool;
+}
+
 // Traduit les coordonnées des obstacles sur la lane à laquelle ils appartiennent
 void coordsToObstacle(Lane* lane){
     int len = lane->lenObstacle;

@@ -34,6 +34,7 @@ int getPlusGrand(float* tab);
 void updateLane(Lane* l ,int time);
 void updateMap(Map* map,int time);
 
+bool* reverseObstacle(bool* tabBool);
 void coordsToObstacle(Lane* lane);
 Lane* laneY(Map* map,int y);
 Map* mapY(Map* map,int y);
