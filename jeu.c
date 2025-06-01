@@ -360,7 +360,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
 
     Poulet* poulet = createPoulet(laneY(map, 10));
 
-    Poulet** list_IA = malloc(sizeof(Poulet)*nb_IA);
+    Poulet** list_IA = malloc(sizeof(Poulet*)*nb_IA);
     int* num_IA = malloc(sizeof(int)*nb_IA);
     int k = 0;
     for(int i=0;i<8;i++){
@@ -371,6 +371,8 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
         }
     }
     
+    //list_IA est la liste des poulet IA, type POULET*
+
     int constanteTime= 10; // à trouver par tatonnement parcequ'on tatonne pas assez ici visiblement
     int time = 10;
     float timeA;
@@ -424,7 +426,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                     delais = laneSdlHerbe(renderer, i, j, spriteDecor, tabVisuInt, pouletSurLane, poulet->tile ,texture_piece, lane->coin, offsetX, spriteTexture, delais, orientationPoulet, coin);
                     break;
                 case('t'):
-                    delais = laneSdlTrain(renderer, i, j, spriteDecor, pouletSurLane, poulet->tile, texture_piece, lane->coin, offsetX, spriteTexture, delais, orientationPoulet, coin);
+                    delais = laneSdlTrain(renderer, i, j, spriteDecor, pouletSurLane, poulet->tile, texture_piece, lane->coin, offsetX, spriteTexture, delais, orientationPoulet, coin, list_IA, nb_IA, num_IA);
                     if(trainEnCours){
                         genereSdlTrain(renderer, texture_wagon, i, j, coordTrain);
                         if(trainDirection == 0 ){

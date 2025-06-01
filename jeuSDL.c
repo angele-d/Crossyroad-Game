@@ -306,7 +306,7 @@ int laneSdlHerbe(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDecor
     return delais;
 }
 
-int laneSdlTrain(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDecor, bool pouletSurLane, int numTuilePoulet, SDL_Texture* texture_piece, bool* tabPiece, int offsetX, SDL_Texture* spriteTexture, int delais, int orientationPoulet, int coin){
+int laneSdlTrain(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDecor, bool pouletSurLane, int numTuilePoulet, SDL_Texture* texture_piece, bool* tabPiece, int offsetX, SDL_Texture* spriteTexture, int delais, int orientationPoulet, int coin, Poulet** list_IA, int nb_IA, int* num_IA){
     for(int k=0; k<VIEWLENGTH; k++){
         SDL_Rect rect = genereRect(i, j, 0, k);
         SDL_Rect spriteRect = {.x = 1*SPRITEWIDTH, .y = 1*SPRITEHEIGHT, .w = SPRITEWIDTH, .h = SPRITEHEIGHT};
@@ -320,6 +320,11 @@ int laneSdlTrain(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDecor
                 SDL_Rect cuisse_rect = genereRect(i, j, 0, k);
                 delais = afficherPoulet(renderer, offsetX, orientationPoulet, delais, spriteTexture, cuisse_rect);
             }
+        }
+        Poulet* pouletATraiter;
+        for(int l=0; l<nb_IA; l++){
+            pouletATraiter = *(list_IA+l);
+            
         }
         if( *(tabPiece +k)){
             SDL_RenderCopy(renderer, texture_piece, NULL, &rect);
@@ -342,8 +347,10 @@ SDL_Rect genereRect(int i, int j, int r, int k){
 
 void genereSdlVoiture(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_voiture, int i, int j){
     for(int k=0; k<15; k++){ // là a l'inverse on commence à gauche pour avoir l'avant des voitures aussi
-        SDL_Rect rect = {-153*(lane->lenObstacle-1)+2250+i*2-j*260-(15-j)*116+*(lane->coords+k)*144, 350-i-(15-j)*72+*(lane->coords+k)*72, 306+153*(lane->lenObstacle-1), 459};
-        SDL_RenderCopy(renderer, texture_voiture, NULL, &rect);         
+        if(*(lane->coords+k)!= -1){
+            SDL_Rect rect = {-153*(lane->lenObstacle-1)+2250+i*2-j*260-(15-j)*116+*(lane->coords+k)*144, 350-i-(15-j)*72+*(lane->coords+k)*72, 306+153*(lane->lenObstacle-1), 459};
+            SDL_RenderCopy(renderer, texture_voiture, NULL, &rect);         
+        }
     }
 }
 
