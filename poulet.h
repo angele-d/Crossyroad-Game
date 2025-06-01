@@ -10,6 +10,9 @@
 
 typedef struct poulet{
     Lane * lane; // Désigne la lane où se situe le poulet
+    int y;
+    int offset;
+    int orientation;
     int tile; // Tile du poulet comprise entre 3 et 11
     float pos;// Coordonnée x du poulet comprise entre 30 et 110
     int time_went_back; // Compte le nombre de fois où le poulet est allé en arrière pour le tuer s'il va trop loin
