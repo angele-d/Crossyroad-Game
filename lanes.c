@@ -152,7 +152,6 @@ Lane* genereRivièreLylipad(Map* map,int score){
         for(int i = 0; i<VIEWLENGTH;i++){
             if((Prev->obstacle)[i] && !pass && IndiceInLane(i)){
                 obstacle[i] = false;
-                coin[i] = ((rand()%6) == 1);
                 
             }
             else{
