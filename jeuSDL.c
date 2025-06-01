@@ -353,14 +353,14 @@ void genereSdlVoiture(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_v
     //}
 
 void genereSdlRondin(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_rondin, int i, int j){
-    for(int k=0; k<VIEWLENGTH; k++){ //les voitures vont de gauche à droite, donc on commence à droite pour avoir les devants des voitures
+    for(int k=0; k<VIEWLENGTH; k++){
         SDL_Rect rect = {-153*(lane->lenObstacle-1)+2250+i*2-j*260-(15-j)*116+*(lane->coords+k)*144, 350-i-(15-j)*72+*(lane->coords+k)*72, 306+153*(lane->lenObstacle-1), 459};
         SDL_RenderCopy(renderer, texture_rondin, NULL, &rect); 
     }
 }
 
 void genereSdlTrain(SDL_Renderer* renderer, SDL_Texture* texture_wagon, int i, int j, int coord){
-    for(int l=0; l<8; l++){ // 7 = longueur du train, on peut la changer
+    for(int l=0; l<8; l++){ // 8 = longueur du train, on peut la changer
         SDL_Rect rect = {1190+i*2-j*260-(15-j)*116+l*146+coord*40,-105-i-(15-j)*74+l*72+coord*20, 288, 432};
         SDL_RenderCopy(renderer, texture_wagon, NULL, &rect);
     }

@@ -395,7 +395,6 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                             //r=0;
                         }
                     }
-                    coordsToObstacle(lane);
                     delais = lanesSdlRondins(renderer, i, j, r, spriteDecor, lane, pouletSurLane, numTilePoulet, offsetX, spriteTexture, delais, orientationPoulet, texture_rondin1, texture_rondin2, texture_rondin3);
                     break;
                 default:
@@ -485,9 +484,12 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
         }
         // Met à jour la fenêtre
         SDL_RenderPresent(renderer);
+        
         // Met à jour les coordonnées des textures mouvantes des rondins, voitures
         updateMap(map, time);
+
         update_pos_Poulet(poulet, time);
+        
         check_if_is_dead(poulet);
         if(!(poulet->alive)){
             //il faut arrêter le jeu et retourner au menu 
