@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include "lanes.h"
 #include "structures.h"
+#include "poulet.h"
 
 #define SPRITEWIDTH 30
 #define SPRITEHEIGHT 45
@@ -44,7 +45,7 @@ int* laneVisuSdlHerbe(Lane* lane);
 
 int laneSdlHerbe(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDecor, int* tabVisu, bool pouletSurLane, int numTuilePoulet, SDL_Texture* texture_piece, bool* tabPiece, int offsetX, SDL_Texture* spriteTexture, int delais, int orientationPoulet, int coin);
 
-int laneSdlTrain(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDecor, bool pouletSurLane, int numTuilePoulet, SDL_Texture* texture_piece, bool* tabPiece,int offsetX, SDL_Texture* spriteTexture, int delais, int orientationPoulet, int coin);
+int laneSdlTrain(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDecor, bool pouletSurLane, int numTuilePoulet, SDL_Texture* texture_piece, bool* tabPiece,int offsetX, SDL_Texture* spriteTexture, int delais, int orientationPoulet, int coin, Poulet** list_IA, int nb_IA, int* num_IA);
 
 SDL_Rect genereRect(int i, int j, int r,int k);
 
