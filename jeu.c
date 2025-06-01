@@ -83,7 +83,7 @@ int* deplacement(SDL_Renderer *renderer, int sens, int* coord,SDL_Texture *cuiss
     return coord;
 }
 
-int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* result){
+int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* result,int purchasedIA[]){// c'est un tableau qui te donne le nombre d'IA par type (il y a 8 cases)
     char biome = 'p'; //par défaut on est en biome prairie
     int coin = 0;
     int quitter = 0;

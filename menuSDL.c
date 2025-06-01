@@ -454,7 +454,7 @@ int main(void){
         printf("Menu closed \n");
 
         //Lancement du jeu !
-        result = mainGame(window, renderer,choix,result);
+        result = mainGame(window, renderer,choix,result,purchasedIA);
         coin += *result;
         score = *(result+1);
 
