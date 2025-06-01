@@ -86,7 +86,7 @@ void makeIATextures(int rendererWidth, int rendererHeight, int offsetX, int spri
             allRects = addRect(rectIA,spriteRect,IA_tab[i], allRects);
         }
         else{
-            remplaceRect(rectIA,spriteRect,IA_tab[i+2], nbRects, allRects);
+            remplaceRect(rectIA,spriteRect,IA_tab[i], i+2, allRects);
         }
     }
 }
