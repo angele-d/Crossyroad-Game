@@ -2,8 +2,19 @@
 
 ## Sommaire
 - [droit](#droit)
-- [multiply](#multiply)
-- [factorial](#factorial)
+- [max](#max)
+- [val](#val)
+- [phase3](#phase3)
+- [IA_1](#ia_1)
+- [IA_2](#ia_2)
+- [IA_3](#ia_3)
+- [IA_4](#ia_4)
+- [IA_5](#ia_5)
+- [IA_6](#ia_6)
+- [IA_7](#ia_7)
+- [IA_8](#ia_8)
+- [update_IA](#update_ia)
+
 
 ---
 
