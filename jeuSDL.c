@@ -403,7 +403,10 @@ int afficherPoulet(SDL_Renderer * renderer, int offsetX, int orientationPoulet, 
 int afficherPouletIA(SDL_Renderer* renderer, int i, int j, int k, bool* tabPiece, int delais, int coin, Poulet** list_IA, int nb_IA, int* num_IA, SDL_Texture* spriteTextureIA1, SDL_Texture* spriteTextureIA2, SDL_Texture* spriteTextureIA3, SDL_Texture* spriteTextureIA4, SDL_Texture* spriteTextureIA5, SDL_Texture* spriteTextureIA6, SDL_Texture* spriteTextureIA7, SDL_Texture* spriteTextureIA8){
     if(list_IA != NULL){
         Poulet* pouletATraiter;
-        SDL_Texture* textureIA = spriteTextureIA1;
+        SDL_Texture* textureIA;
+        if(spriteTextureIA1 != NULL){
+            textureIA = spriteTextureIA1;
+        }
         for(int l=0; l<nb_IA; l++){
             pouletATraiter = *(list_IA+l);
             if(pouletATraiter != NULL){
@@ -415,28 +418,52 @@ int afficherPouletIA(SDL_Renderer* renderer, int i, int j, int k, bool* tabPiece
                     switch (num_IA[l])
                     {
                     case 0:
-                        textureIA = spriteTextureIA1;
+                        if(spriteTextureIA1 != NULL){
+                            printf("initialisation des textures 1 ok\n");
+                            textureIA = spriteTextureIA1;
+                        }
                         break;
                     case 1:
-                        textureIA = spriteTextureIA2;   
+                        if(spriteTextureIA2 != NULL){
+                            printf("initialisation des textures 2 ok\n");
+                            textureIA = spriteTextureIA2;
+                        }
                         break;
                     case 2:
-                        textureIA = spriteTextureIA3;
+                        if(spriteTextureIA3 != NULL){
+                            printf("initialisation des textures 3 ok\n");
+                            textureIA = spriteTextureIA3;
+                        }
                         break;
                     case 3:
-                        textureIA = spriteTextureIA4;
+                        if(spriteTextureIA4 != NULL){
+                            printf("initialisation des textures 4 ok\n");
+                            textureIA = spriteTextureIA4;
+                        }
                         break;
                     case 4:
-                        textureIA = spriteTextureIA5;
+                        if(spriteTextureIA5 != NULL){
+                            printf("initialisation des textures 5 ok\n");
+                            textureIA = spriteTextureIA5;
+                        }
                         break;
                     case 5:
-                        textureIA = spriteTextureIA6;
+                        if(spriteTextureIA6 != NULL){
+                            printf("initialisation des textures 6 ok\n");
+                            textureIA = spriteTextureIA6;
+                        }
                         break;
                     case 6:
-                        textureIA = spriteTextureIA7;
+                        if(spriteTextureIA7 != NULL){
+                            printf("initialisation des textures 7 ok\n");
+                            textureIA = spriteTextureIA7;
+                        }
                         break;
                     case 7:
-                        textureIA = spriteTextureIA8;
+                        if(spriteTextureIA8 != NULL){
+                            printf("initialisation des textures 8 ok\n");
+                            textureIA = spriteTextureIA8;
+                        }
                         break;
                     default:
                         break;
