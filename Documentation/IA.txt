@@ -86,3 +86,15 @@ IA_8{
     :description:
     Poulet avance avec l'algorithme de Dijkstra
 }
+
+update_IA{
+    :param entree:
+    Poulet** liste_poulet
+        int* liste_IA
+        int len
+        Map* map
+    :param sortie:
+        void
+    :description:
+    Met à jour chacun des poulet de la liste, en utilisant l'IA de liste_IA, correspondant (de longueur len), et la Map map
+}
