@@ -48,38 +48,47 @@ void check_if_is_dead(Poulet* poulet){ // A appeler après chaque mise à jour d
                 }
             }
         }
+<<<<<<< HEAD
 
+=======
+>>>>>>> ce87e0a10a6d324aa8cf6259f0861e91bf77fa83
     // Vérifie que le poulet ne saute pas dans l'eau en ratant un rondin
-    else if(lane->type== 'b'){
-        float* tab = lane->coords;
-        int len = lane->lenObstacle;
-        int mort = 0;
-        for(int i = 0; i< 15; i++){
-            if(tab[i] != -1.){
-                // Si représentation change en fonction du sens du rondin
-                // Regarde si il existe un rondin où le poulet est dessus
-                    if(poulet->pos < tab[i] && poulet->pos > (tab[i] -10*len)){
-                        mort=1;
-                    }
-                
+    else{
+        if(lane->type== 'b'){
+            float* tab = lane->coords;
+            int len = lane->lenObstacle;
+            int mort = 0;
+            for(int i = 0; i< 15; i++){
+                if(tab[i] != -1.){
+                    // Si représentation change en fonction du sens du rondin
+                    // Regarde si il existe un rondin où le poulet est dessus
+                        if(poulet->pos < tab[i] && poulet->pos > (tab[i] -10*len)){
+                            mort=1;
+                        }
+                    
+                }
+            }
+            // S'il n'y a pas de rondins
+            if(mort==0){
+                kill_Poulet(poulet);
             }
         }
-        // S'il n'y a pas de rondins
-        if(mort==0){
-            kill_Poulet(poulet);
-        }
-    }
     // Vérifie que le poulet va sur un lilypad et pas dans l'eau
-    else if(lane->type == 'l'){
-        bool* obstacle = lane->obstacle;
-        if(!obstacle[poulet->tile]){
-            kill_Poulet(poulet);
-        }
-    }
-    // Vérifie que le poulet ne se prend pas un train
-    else if(lane->type == 't'){
-        if(lane->coords[0] >= 0.){
-            kill_Poulet(poulet);
+        else {
+            if(lane->type == 'l'){
+                bool* obstacle = lane->obstacle;
+                if(!obstacle[poulet->tile]){
+                    kill_Poulet(poulet);
+                }
+            }
+            // Vérifie que le poulet ne se prend pas un train
+            else{
+                if(lane->type == 't'){
+                    if(lane->coords[0] >= 0.){
+                        kill_Poulet(poulet);
+                    }
+                }
+            }
         }
     }
 }
