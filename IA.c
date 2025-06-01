@@ -57,11 +57,11 @@ int* IA_1(Map* map,int xPoulet, int yPoulet){
     /*Va toujours tout droit peu importe s'il y a un obstacle (arbre etc..) devant*/
     int* coordsReturn = malloc(sizeof(int)*2);
     coordsReturn[0] = xPoulet;
-    Lane* laneSuiv = laneY(map,yPoulet+1);
+    Lane* laneSuiv = laneY(map,yPoulet-1);
     if((laneSuiv->type == 'p') && (laneSuiv->obstacle[xPoulet])){ //Si arbre devant
         coordsReturn[1] = yPoulet;
     }
-    else{coordsReturn[1] = yPoulet+1;}
+    else{coordsReturn[1] = yPoulet-1;}
     return coordsReturn;
 }
 
@@ -71,7 +71,7 @@ int* IA_2(Map* map,int xPoulet, int yPoulet){
     - Si 3 arbres alignés en 6,7,8 --> le poulet se bloque (on garde ou pas ????)
     */
     int* coordsReturn = malloc(sizeof(int)*2);
-    Lane* laneSuiv = laneY(map,yPoulet+1);
+    Lane* laneSuiv = laneY(map,yPoulet-1);
     if((laneSuiv->type == 'p') && (laneSuiv->obstacle[xPoulet])){ //Arbre devant
         if(xPoulet == 7){ //On est au milieu
             if(rand()%2 == 0){coordsReturn[0] = xPoulet-1;} //va à gauche
@@ -87,7 +87,7 @@ int* IA_2(Map* map,int xPoulet, int yPoulet){
         return coordsReturn;
     }
     else{
-        coordsReturn[0] = xPoulet; coordsReturn[1] = yPoulet+1;
+        coordsReturn[0] = xPoulet; coordsReturn[1] = yPoulet-1;
         return coordsReturn;
     }
 }
@@ -96,7 +96,7 @@ int* IA_2(Map* map,int xPoulet, int yPoulet){
 int* IA_3(Map* map,int xPoulet, int yPoulet){
     int* coordsReturn = malloc(sizeof(int)*2);
     coordsReturn[0] = xPoulet;
-    Lane* laneSuiv = laneY(map,yPoulet+1);
+    Lane* laneSuiv = laneY(map,yPoulet-1);
     if((laneSuiv->type == 'p') && (laneSuiv->obstacle[xPoulet])){ //Si arbre devant
         coordsReturn[1] = yPoulet;
     }
@@ -110,7 +110,7 @@ int* IA_3(Map* map,int xPoulet, int yPoulet){
         coordsReturn[1] = yPoulet;
     }
     else{
-        coordsReturn[1] = yPoulet+1;
+        coordsReturn[1] = yPoulet-1;
     }
     return coordsReturn;
 }
@@ -120,7 +120,7 @@ int* IA_4(Map* map,int xPoulet, int yPoulet){
     int* coordsReturn = malloc(sizeof(int)*2);
     coordsReturn[0] = xPoulet;
     Lane* lane = laneY(map,yPoulet);
-    Lane* laneSuiv = laneY(map,yPoulet+1);
+    Lane* laneSuiv = laneY(map,yPoulet-1);
     if((laneSuiv->type == 'p') && (laneSuiv->obstacle[xPoulet])){ //Si arbre devant
         if((lane->obstacle[xPoulet-1] && !(lane->type == 'b')) || yPoulet<5){
             coordsReturn[0] = xPoulet+1;
@@ -147,7 +147,7 @@ int* IA_4(Map* map,int xPoulet, int yPoulet){
         coordsReturn[1] = yPoulet;
     }
     else{
-        coordsReturn[1] = yPoulet+1;
+        coordsReturn[1] = yPoulet-1;
     }
     return coordsReturn;}
 
@@ -156,9 +156,9 @@ int* IA_5(Map* map,int xPoulet, int yPoulet){
     int* coordsReturn = malloc(sizeof(int)*2);
     coordsReturn[0] = xPoulet;
     Lane* lane = laneY(map,yPoulet);
-    Lane* laneSuiv = laneY(map,yPoulet+1);
-    Lane* laneSuivSu = laneY(map,yPoulet+2);
-    Lane* laneSuivSuSu = laneY(map,yPoulet+3);
+    Lane* laneSuiv = laneY(map,yPoulet-1);
+    Lane* laneSuivSu = laneY(map,yPoulet-2);
+    Lane* laneSuivSuSu = laneY(map,yPoulet-3);
     if((laneSuiv->type == 'p') && (laneSuiv->obstacle[xPoulet])){ //Si arbre devant
         if((lane->obstacle[xPoulet-1] && !(lane->type == 'b')) || yPoulet<5){
             coordsReturn[0] = xPoulet+1;
@@ -201,7 +201,7 @@ int* IA_5(Map* map,int xPoulet, int yPoulet){
         }
     }
     else{
-        coordsReturn[1] = yPoulet+1;
+        coordsReturn[1] = yPoulet-1;
     }
     return coordsReturn;
     }
@@ -220,9 +220,9 @@ int* IA_6(Map* map_o,int xPoulet, int yPoulet){
     // Poulet peut aller à gauche ?
     int b = droit(map,xPoulet-1, yPoulet);
     // Poulet peut aller en haut ?
-    int c = droit(map,xPoulet, yPoulet+1);
+    int c = droit(map,xPoulet, yPoulet-1);
     // Poulet peut aller en bas ?
-    int d = droit(map,xPoulet, yPoulet-1);
+    int d = droit(map,xPoulet, yPoulet+1);
     avancement(map);
     Map* map2 = mapCopy(map_o);
     avancement(map2);
@@ -238,14 +238,14 @@ int* IA_6(Map* map_o,int xPoulet, int yPoulet){
             b1 = phase3(map2, xPoulet , yPoulet, b1);
         }
         // Poulet peut aller en haut ?
-        c1 = droit(map,xPoulet+1, yPoulet+1);
+        c1 = droit(map,xPoulet+1, yPoulet-1);
         if(c1 > 0){
-            c1 = phase3(map2, xPoulet+1 , yPoulet+1, c1);
+            c1 = phase3(map2, xPoulet+1 , yPoulet-1, c1);
         }
         // Poulet peut aller en bas ?
-        d1 = droit(map,xPoulet+1, yPoulet-1);
+        d1 = droit(map,xPoulet+1, yPoulet+1);
         if(d1 > 0){
-            d1 = phase3(map2, xPoulet+1 , yPoulet-1, d1);
+            d1 = phase3(map2, xPoulet+1 , yPoulet+1, d1);
         }
         a = val(a, a1, b1, c1, d1);
     }
@@ -261,9 +261,9 @@ int* IA_6(Map* map_o,int xPoulet, int yPoulet){
             b1 = phase3(map2, xPoulet-2 , yPoulet, b1);
         }
         // Poulet peut aller en haut ?
-        c1 = droit(map,xPoulet-1, yPoulet+1);
+        c1 = droit(map,xPoulet-1, yPoulet-1);
         if(c1 > 0){
-            c1 = phase3(map2, xPoulet-1 , yPoulet+1, c1);
+            c1 = phase3(map2, xPoulet-1 , yPoulet-1, c1);
         }
         // Poulet peut aller en bas ?
         d1 = droit(map,xPoulet-1, yPoulet-1);
@@ -275,19 +275,19 @@ int* IA_6(Map* map_o,int xPoulet, int yPoulet){
     if(c > 0){
         c += 1;
         // Poulet peut aller à droite ?
-        a1 = droit(map,xPoulet+1, yPoulet+1);
+        a1 = droit(map,xPoulet+1, yPoulet-1);
         if(a1 > 0){
-            a1 = phase3(map2, xPoulet+1 , yPoulet+1, a1);
+            a1 = phase3(map2, xPoulet+1 , yPoulet-1, a1);
         }
         // Poulet peut aller à gauche ?
-        b1 = droit(map,xPoulet-1, yPoulet+1);
+        b1 = droit(map,xPoulet-1, yPoulet-1);
         if(b1 > 0){
-            b1 = phase3(map2, xPoulet+1 , yPoulet+1, b1);
+            b1 = phase3(map2, xPoulet+1 , yPoulet-1, b1);
         }
         // Poulet peut aller en haut ?
-        c1 = droit(map,xPoulet, yPoulet+2);
+        c1 = droit(map,xPoulet, yPoulet-2);
         if(c1 > 0){
-            c1 = phase3(map2, xPoulet , yPoulet+2, c1);
+            c1 = phase3(map2, xPoulet , yPoulet-2, c1);
         }
         // Poulet peut aller en bas ?
         d1 = droit(map,xPoulet, yPoulet);
@@ -299,14 +299,14 @@ int* IA_6(Map* map_o,int xPoulet, int yPoulet){
     if(d > 0){
         d -= 1;
         // Poulet peut aller à droite ?
-        a1 = droit(map,xPoulet+1, yPoulet-1);
+        a1 = droit(map,xPoulet+1, yPoulet+1);
         if(a1 > 0){
-            a1 = phase3(map2, xPoulet+1 , yPoulet-1, a1);
+            a1 = phase3(map2, xPoulet+1 , yPoulet+1, a1);
         }
         // Poulet peut aller à gauche ?
-        b1 = droit(map,xPoulet-1, yPoulet-1);
+        b1 = droit(map,xPoulet-1, yPoulet+1);
         if(b1 > 0){
-            b1 = phase3(map2, xPoulet-1 , yPoulet-1, b1);
+            b1 = phase3(map2, xPoulet-1 , yPoulet+1, b1);
         }
         // Poulet peut aller en haut ?
         c1 = droit(map,xPoulet, yPoulet);
@@ -314,9 +314,9 @@ int* IA_6(Map* map_o,int xPoulet, int yPoulet){
             c1 = phase3(map2, xPoulet , yPoulet, c1);
         }
         // Poulet peut aller en bas ?
-        d1 = droit(map,xPoulet, yPoulet-2);
+        d1 = droit(map,xPoulet, yPoulet+2);
         if(d1 > 0){
-            d1 = phase3(map2, xPoulet , yPoulet-2, d1);
+            d1 = phase3(map2, xPoulet , yPoulet+2, d1);
         }
         d = val(d, a1, b1, c1, d1);
     }
@@ -333,11 +333,11 @@ int* IA_6(Map* map_o,int xPoulet, int yPoulet){
     }
     else if(c == z){
         coordsReturn[0]= xPoulet;
-        coordsReturn[1]= yPoulet+1;
+        coordsReturn[1]= yPoulet-1;
     }
     else{
         coordsReturn[0]= xPoulet;
-        coordsReturn[1]= yPoulet-1;
+        coordsReturn[1]= yPoulet+1;
     }
     removeMap(map);
     removeMap(map2);
@@ -353,7 +353,7 @@ int* IA_7(Map* map,int xPoulet, int yPoulet){
     else{
         int* sortie = malloc(sizeof(int)*2);
         sortie[0] = xPoulet;
-        sortie[1] = yPoulet +1;
+        sortie[1] = yPoulet -1;
         mapfront = mapCopy(mapfront);
         int iter = 0;
         int x =0;
@@ -441,11 +441,11 @@ void update_IA(Poulet** liste_poulet, int* liste_IA, int len, Map* map){
         if(sortie[0] == x-1){
             move_left(p);
         }
-        if(sortie[1] == y+1){
-            move_up(p,laneY(map,y+1));
-        }
         if(sortie[1] == y-1){
             move_up(p,laneY(map,y-1));
+        }
+        if(sortie[1] == y+1){
+            move_up(p,laneY(map,y+1));
         }
     }
 }
