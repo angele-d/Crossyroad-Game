@@ -189,7 +189,7 @@ int lanesSdlRondins(SDL_Renderer* renderer, int i, int j, int r, SDL_Texture* te
             delais = afficherPoulet(renderer, offsetX, orientationPoulet, delais, spriteTexture, cuisse_rect);
             break;
         }
-        //afficherPouletIA(renderer, i, j, k, NULL, delais, 0, list_IA, nb_IA, num_IA, spriteTextureIA1, spriteTextureIA2, spriteTextureIA3, spriteTextureIA4, spriteTextureIA5, spriteTextureIA6, spriteTextureIA7, spriteTextureIA8);
+        afficherPouletIA(renderer, i, j, k, NULL, delais, 0, list_IA, nb_IA, num_IA, spriteTextureIA1, spriteTextureIA2, spriteTextureIA3, spriteTextureIA4, spriteTextureIA5, spriteTextureIA6, spriteTextureIA7, spriteTextureIA8);
     }
     return delais;
 }
@@ -344,13 +344,28 @@ SDL_Rect genereRect(int i, int j, int r, int k){
 //  avant de faire avec lane->obstacle :    SDL_Rect rect = {400-38+2250-153*(lane->lenObstacle-1)+i*2-j*260-(15-j)*116+*(lane->coords+l)*18,200+19+350-i-(15-j)*72+*(lane->coords+l)*9,306+153*(lane->lenObstacle-1),459};
 
 //  premier test avec obstacle qui marche pas : SDL_Rect rect = {-400+2500-153*(lane->lenObstacle-1)+i*2-j*260-(15-j)*116+k*144,200-i-(15-j)*72+k*72,306+153*(lane->lenObstacle-1),459};
-
-
-void genereSdlVoiture(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_voiture, int i, int j){
-    for(int k=0; k<15; k++){ // là a l'inverse on commence à gauche pour avoir l'avant des voitures aussi
-        if(*(lane->coords+k)!= -1){
-            SDL_Rect rect = {-153*(lane->lenObstacle-1)+2250+i*2-j*260-(15-j)*116+*(lane->coords+k)*144, 350-i-(15-j)*72+*(lane->coords+k)*72, 306+153*(lane->lenObstacle-1), 459};
+/*
+for(int k=0; k<15; k++){
+        if(*(lane->coords+k)!= -1){ //si il y a un obstacle (ie on a ses coordonnées)
+            SDL_Rect rect = {-153*(lane->lenObstacle-1)+2250+i*2-j*260-(15-j)*116+k*144, 350-i-(15-j)*72+k*72, 306+153*(lane->lenObstacle-1), 459};
             SDL_RenderCopy(renderer, texture_voiture, NULL, &rect);         
+        }
+    }
+*/
+void genereSdlVoiture(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_voiture, int i, int j){
+    int limite = 0;
+    int positionDebut = 0;
+    int numObstacle = 0;
+    while(*(lane->coords+positionDebut)== -1 && positionDebut>=0 && positionDebut<15){
+        positionDebut ++;
+    }
+    if(positionDebut != 15){
+        limite=positionDebut;
+        while(limite<15){
+            SDL_Rect rect = {-153*(lane->lenObstacle-1)+2250+i*2-j*260-(15-j)*116+numObstacle*(lane->lenObstacle + lane->spacing)*144 + 144* *(lane->coords+positionDebut), 350-i-(15-j)*72+numObstacle*(lane->lenObstacle + lane->spacing)*72+72*(*(lane->coords+positionDebut)), 306+153*(lane->lenObstacle-1), 459};
+            SDL_RenderCopy(renderer, texture_voiture, NULL, &rect);
+            numObstacle++;
+            limite = limite + lane->lenObstacle + lane->spacing;
         }
     }
 }
@@ -361,9 +376,24 @@ void genereSdlVoiture(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_v
     //}
 
 void genereSdlRondin(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_rondin, int i, int j){
-    for(int k=0; k<VIEWLENGTH; k++){
+    /*for(int k=0; k<VIEWLENGTH; k++){
         SDL_Rect rect = {-153*(lane->lenObstacle-1)+2250+i*2-j*260-(15-j)*116+*(lane->coords+k)*144, 350-i-(15-j)*72+*(lane->coords+k)*72, 306+153*(lane->lenObstacle-1), 459};
         SDL_RenderCopy(renderer, texture_rondin, NULL, &rect); 
+    }*/
+   int limite = 0;
+    int positionDebut = 0;
+    int numObstacle = 0;
+    while(*(lane->coords+positionDebut)== -1 && positionDebut>=0 && positionDebut<15){
+        positionDebut ++;
+    }
+    if(positionDebut != 15){
+        limite=positionDebut;
+        while(limite<15){
+            SDL_Rect rect = {-153*(lane->lenObstacle-1)+2250+i*2-j*260-(15-j)*116+*(lane->coords+positionDebut)*144+numObstacle*(lane->lenObstacle + lane->spacing)*144, 350-i-(15-j)*72+numObstacle*(lane->lenObstacle + lane->spacing)*72+72*(*(lane->coords+positionDebut)), 306+153*(lane->lenObstacle-1), 459};
+            SDL_RenderCopy(renderer, texture_rondin, NULL, &rect);
+            numObstacle++;
+            limite = limite + lane->lenObstacle + lane->spacing;
+        }
     }
 }
 
@@ -412,9 +442,11 @@ int afficherPouletIA(SDL_Renderer* renderer, int i, int j, int k, bool* tabPiece
             if(pouletATraiter != NULL){
                 if(pouletATraiter->y == j){
                     if(pouletATraiter->tile == k){
-                        if(*(tabPiece+k)){
-                            coin ++;
-                            *(tabPiece+k)=false;
+                        if(tabPiece!=NULL){
+                            if(*(tabPiece+k)){
+                                coin ++;
+                                *(tabPiece+k)=false;
+                            }
                         }
                         switch (num_IA[l])
                         {
