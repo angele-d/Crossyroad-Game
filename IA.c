@@ -400,6 +400,7 @@ int* IA_8(Map* map,int xPoulet, int yPoulet){
 void update_IA(Poulet** liste_poulet, int* liste_IA, int len, Map* map){
     for(int i = 0; i<len;i++){
         Poulet* p = liste_poulet[i];
+        if(p->alive){
         int num = liste_IA[i];
         int x = p->tile;
         Map* parcours = map;
@@ -451,5 +452,6 @@ void update_IA(Poulet** liste_poulet, int* liste_IA, int len, Map* map){
             move_down(p,laneY(map,y-1));
         }
         check_if_is_dead(p);
+    }
     }
 }
