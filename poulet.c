@@ -133,7 +133,7 @@ bool move_left(Poulet* poulet){
         if(!((poulet->lane)->type == 'p' && ((poulet->lane)->obstacle)[(poulet->tile)-1])){
             poulet->tile= poulet->tile -1;
             poulet->pos = poulet->pos -10;
-            poulet->orientation = 2
+            poulet->orientation = 2;
             return true;
         }
         return false;
@@ -149,7 +149,7 @@ bool move_right(Poulet* poulet){
         if(!((poulet->lane)->type == 'p' && ((poulet->lane)->obstacle)[(poulet->tile)+1])){
             poulet->tile= poulet->tile +1;
             poulet->pos = poulet->pos +10;
-            poulet->orientation = 3
+            poulet->orientation = 3;
             return true;
         }
         return false;
@@ -163,8 +163,8 @@ bool move_right(Poulet* poulet){
 bool move_up(Poulet* poulet, Lane * lane_up){
     if(!(lane_up->obstacle[poulet->tile] && lane_up->type == 'p')){
         poulet->lane = lane_up;
-        poulet->y = poulet->y +1
-        poulet->orientation = 1
+        poulet->y = poulet->y +1;
+        poulet->orientation = 1;
         if(poulet->time_went_back >0){
             poulet->time_went_back = poulet->time_went_back -1; 
         }
