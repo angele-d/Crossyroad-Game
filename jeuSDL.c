@@ -22,6 +22,7 @@ void removeTabVisu(TabVisu* tab){
         free(tab);
     }
 }
+
 TabVisu* createVisu(void){
     TabVisu* tab = malloc(sizeof(TabVisu));
     tab->tab = NULL;
@@ -372,7 +373,6 @@ void genereSdlTrain(SDL_Renderer* renderer, SDL_Texture* texture_wagon, int i, i
         SDL_RenderCopy(renderer, texture_wagon, NULL, &rect);
     }
 }
-
 
 void removeTexture(SDL_Texture* texture){
     if(texture != NULL){
