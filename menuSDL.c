@@ -92,7 +92,7 @@ void makeIATextures(int rendererWidth, int rendererHeight, int offsetX, int spri
 }
 
 void makeIADestroyTextures(SDL_Renderer* renderer, int rendererWidth, int rendererHeight,RectInfo allRects[]){
-    SDL_Texture* IADestroyer = IMG_LoadTexture(renderer,"templatesMenu/IADestroyerTEMP.png");;
+    SDL_Texture* IADestroyer = IMG_LoadTexture(renderer,"templatesMenu/moins.png");;
     for(int i = 0; i < 8; i++){ //8 destroyers de poulet IA differents
         SDL_Rect rectIA = {(rendererWidth)/9+180*i+10,(rendererHeight)/3+150,100,60};
         allRects = addRect(rectIA,rectIA,IADestroyer, allRects);
@@ -342,6 +342,7 @@ int* menuSDL(SDL_Renderer* renderer,Mix_Chunk* play){
                         SDL_RenderCopy(renderer,fondMenu,NULL,NULL);
                         drawRects(renderer, allRects, nbRects);
                         drawRects(renderer, coin_tab, 4);
+                        drawRects(renderer, highestScore_tab, 4);
                         drawPurshasedIA(renderer,rendererHeight,allRects);
                         
                         break;
@@ -376,8 +377,8 @@ int* menuSDL(SDL_Renderer* renderer,Mix_Chunk* play){
             offsetX += 1;
         }
         makeIATextures(rendererWidth, rendererHeight, offsetX, spriteWidth,offsetY,spriteHeight, IA_text,allRects, nbRects);
-        SDL_Delay(60);
         SDL_RenderPresent(renderer);
+        SDL_Delay(60);
     }
 
     
@@ -409,7 +410,7 @@ int main(void){
     SDL_Window* window = NULL;
     SDL_Renderer *renderer = NULL;
     int statut = EXIT_FAILURE;
-    int coin = 50;
+    int coin = 0;
     Mix_Chunk* play = NULL;
     int* result = malloc(sizeof(int)*3);
 
