@@ -179,7 +179,6 @@ void modifFichierScores(int score, int coin){
     fichier = fopen("scoresAllTime.txt","w");
     int highestScore = oldScore;
     if(oldScore < score){highestScore = score;} 
-    fprintf(fichier, "Highest score: %d\nCoins: %d",highestScore, coin);
     fclose(fichier);
 }
 
@@ -194,6 +193,7 @@ int* menuSDL(SDL_Renderer* renderer,Mix_Chunk* play){
     int* choix = malloc(sizeof(int)*2);
     *choix = -1;
     *(choix+1) = -1;
+    *(choix+2) = 0;
 
     num[0] = IMG_LoadTexture(renderer,"sprites/Numéro/0.png");
     num[1] = IMG_LoadTexture(renderer,"sprites/Numéro/1.png");
@@ -318,6 +318,7 @@ int* menuSDL(SDL_Renderer* renderer,Mix_Chunk* play){
         // Pour pouvoir quitter avec Echap
         if(event.type == SDL_QUIT || event.key.keysym.sym == SDLK_ESCAPE)
             leavePage = SDL_TRUE;
+            *(choix+2) = 1;
         if(event.type == SDL_MOUSEBUTTONDOWN){//Bouton de la souris pressee
             if(event.button.button == SDL_BUTTON_LEFT && event.button.state == SDL_PRESSED){
                 SDL_Point click = {event.button.x,event.button.y};
@@ -325,7 +326,6 @@ int* menuSDL(SDL_Renderer* renderer,Mix_Chunk* play){
                 switch (buttonPressed){
                     case 0: //Play
                         Mix_PlayChannel(-1, play, 0);
-                        printf("Lancement de partie\n");
                         leavePage = SDL_TRUE;
                         break;
                     case 1: //Option
@@ -354,11 +354,9 @@ int* menuSDL(SDL_Renderer* renderer,Mix_Chunk* play){
                                 affiche_coin(coin, num, rendererWidth, coin_tab);
                                 drawRects(renderer, coin_tab, 4);
                             }
-                            printf("Add poulet de niveau %d\n",buttonPressed);
                         }
                         if(10 <= buttonPressed && buttonPressed <= 17){ //Remove poulet
                             Mix_PlayChannel(-1, bip, 0);
-                            printf("Remove poulet de niveau %d\n",buttonPressed);
                             if(purchasedIA[buttonPressed-8-2]>0){
                                 coin = gestion_coin(coin,2,5*(buttonPressed-9));
                                 purchasedIA[buttonPressed-8-2] -= 1;
@@ -452,15 +450,19 @@ int main(void){
         //Lancement du menu
         int* choix = menuSDL(renderer,play);
         
-        printf("Menu closed \n");
+        if(*(choix+1) == 1){
+            *(result+2) = 1;
+        }
+        else{
+            //Lancement du jeu !
+            result = mainGame(window, renderer,choix,result,purchasedIA);
+            coin += *result;
+            score = *(result+1);
 
-        //Lancement du jeu !
-        result = mainGame(window, renderer,choix,result,purchasedIA);
-        coin += *result;
-        score = *(result+1);
-
-        //Ecris le highestScore et nbCoin dans le fichier texte
-        modifFichierScores(score,coin);
+            //Ecris le highestScore et nbCoin dans le fichier texte
+            modifFichierScores(score,coin);
+        }
+        
     }
 
 Quit:
