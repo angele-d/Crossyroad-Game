@@ -433,7 +433,7 @@ void updateMap(Map* map,int time){
     }
 }
 
-void reverseObstacle(bool* tabBool){
+bool* reverseObstacle(bool* tabBool){
     for(int i=0; i<VIEWLENGTH; i++){
         if(*(tabBool+i)){
             *(tabBool+i)=false;

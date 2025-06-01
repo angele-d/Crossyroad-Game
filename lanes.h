@@ -49,4 +49,3 @@ Map* startMap(int nbLanesPerMap);
 Map* fond_defil(Map* map, int score);
 
 #endif
-
