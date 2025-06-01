@@ -3,6 +3,7 @@
 #include "lanes.h"
 #include "IA.h"
 #include "dijkstra.h"
+#include "poulet.h"
 
 int droit(Map* map, int x, int y){
     Lane* lane = laneY(map,y);
@@ -396,3 +397,58 @@ int* IA_8(Map* map,int xPoulet, int yPoulet){
     return dijkstra(map, xPoulet, yPoulet);
 }
 
+void update_IA(Poulet** liste_poulet, int* liste_IA, int len, Map* map){
+    for(int i = 0; i<len;i++){
+        Poulet* p = liste_poulet[i];
+        int num = liste_IA[i];
+        int x = p->tile;
+        Map* parcours = map;
+        int y = 0;
+        while(parcours != NULL){
+            if(parcours->lane == p->lane){
+                break;
+            }
+            parcours = parcours->next;
+            y++;
+        }
+        int * sortie;
+        switch (num){
+            case 1:
+                sortie = IA_1(map,x,y);
+                break;
+            case 2:
+                sortie = IA_2(map,x,y);
+                break;
+            case 3:
+                sortie = IA_3(map,x,y);
+                break;
+            case 4:
+                sortie = IA_4(map,x,y);
+                break;
+            case 5:
+                sortie = IA_5(map,x,y);
+                break;
+            case 6:
+                sortie = IA_6(map,x,y);
+                break;
+            case 7:
+                sortie = IA_7(map,x,y);
+                break;
+            case 8:
+                sortie = IA_8(map,x,y);
+                break;
+        }
+        if(sortie[0] == x+1){
+            move_right(p);
+        }
+        if(sortie[0] == x-1){
+            move_left(p);
+        }
+        if(sortie[1] == y+1){
+            move_up(p,laneY(map,y+1));
+        }
+        if(sortie[1] == y-1){
+            move_up(p,laneY(map,y-1));
+        }
+    }
+}

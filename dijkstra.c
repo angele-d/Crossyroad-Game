@@ -233,7 +233,7 @@ int* dijkstra (Map* map, int Xpoulet, int Ypoulet){
     cell_dijkstra* parcours = cell_prio(tab, index);
     while(parcours->y != yObjectif){ //Les étapes de la boulce principale de l'algorithme
         empilage(tab,index,parcours,mapparcour);
-        cell_dijkstra* parcours = cell_prio(tab, index);
+        parcours = cell_prio(tab, index);
     }
     
     // On parcours maintenant le parcours en arrière pour trouver le premier coup de ce chemin optimal
