@@ -217,12 +217,12 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
     // Coordonnées du poulet initiales
     int coord_poulet[] = {350, 300, 0};
 
+    Lane* lane;
     Map* map = startMap(17);
     TabVisu* tab = createVisu();
     tab = genereTabVisuMap(map, tab);
     int routeEnCours = 0;
 
-    Lane* lane;
     Lane* laneSuivante;
     int* tabVisuInt;
     char nextLaneType;
@@ -267,6 +267,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                     break;
                 case 'b':
                     map = addLaneToMap(map,genereRondins(map,0));
+                    coordsToObstacle(laneY(map, 1));
                     break;
                 case 't':
                     map = addLaneToMap(map,genereTrain());
@@ -331,6 +332,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                     delais = laneSdlRiviereLylipad(renderer ,i , j, spriteDecor,lane, pouletSurLane, numTilePoulet, texture_piece, lane->coin, offsetX, spriteTexture, delais, orientationPoulet, coin);
                     break;
                 case('r'): 
+                    coordsToObstacle(lane);
                     laneSuivante = laneY(map, j-1);
                     if(laneSuivante->type != 'r'){
                         if(routeEnCours==0){
@@ -393,6 +395,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                             //r=0;
                         }
                     }
+                    coordsToObstacle(lane);
                     delais = lanesSdlRondins(renderer, i, j, r, spriteDecor, lane, pouletSurLane, numTilePoulet, offsetX, spriteTexture, delais, orientationPoulet, texture_rondin1, texture_rondin2, texture_rondin3);
                     break;
                 default:
@@ -442,7 +445,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                     if(move_up(poulet, laneY(map, numLanePoulet-1))){
                         numLanePoulet --;
                         //deplacement(renderer, 3, coord_poulet,spriteTexture, orientationPoulet, spriteTexture);
-                        i=i-23;
+                        i=i-50;
                         *coord_poulet -= 20*2;
                         *(coord_poulet+1) += 20;
                         if(enArrière == 0){
@@ -472,6 +475,16 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
         i = i-1;
         if(pouletSurRondin){
             r ++;
+            if(r>=(34*poulet->lane->speed)){
+                //on passe à la tile suivante
+                r=0;
+                if(poulet->lane->direction){
+                    numTilePoulet ++;
+                }
+                else{
+                    numTilePoulet --;
+                }
+            }
         }
         // Met à jour la fenêtre
         SDL_RenderPresent(renderer);
@@ -479,7 +492,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
         check_if_is_dead(poulet);
         if(!(poulet->alive)){
             //il faut arrêter le jeu et retourner au menu 
-            //leavePage=SDL_TRUE;
+            leavePage=SDL_TRUE;
         }
     }
     // Une fois qu'on a appuyé sur Echap
