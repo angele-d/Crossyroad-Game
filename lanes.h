@@ -17,15 +17,15 @@
 
 Lane* generePrairie(Map* map,int score);
 Lane* genereTrain(void);
-Lane* genereRivièreLylipad(Map* map,int score);
+Lane* genereRivièreLylipad(Map* map);
 
-int speedProba(char laneType, int score);
-int spacingProba(char laneType, int score);
-int lenObstacleProba(int score);
-char laneProba(Map* map, int score);
+int speedProba(char laneType);
+int spacingProba(char laneType);
+int lenObstacleProba();
+char laneProba(Map* map);
 
-Lane* genereRoute(Map* map, int score);
-Lane* genereRondins(Map* map, int score);
+Lane* genereRoute(Map* map);
+Lane* genereRondins(Map* map);
 
 int getFirstVide(float* tab);
 int getPlusPetit(float* tab);

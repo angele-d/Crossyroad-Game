@@ -106,7 +106,7 @@ Lane* genereTrain(void){
 }
 
 // Génère une lane lilypad en fonction de la map
-Lane* genereRivièreLylipad(Map* map,int score){
+Lane* genereRivièreLylipad(Map* map){
     Lane* Prev = map->lane;
     bool* coin = calloc(VIEWLENGTH,sizeof(bool));
     bool* obstacle = malloc(sizeof(bool)*VIEWLENGTH);
@@ -185,7 +185,7 @@ Lane* genereRivièreLylipad(Map* map,int score){
 }
 
 // Donne une vitesse aléatoire en fonction du type de la lane
-int speedProba(char laneType, int score){
+int speedProba(char laneType){
     int random;
     switch(laneType){
         case 'r': //route
@@ -211,7 +211,7 @@ int speedProba(char laneType, int score){
 }
 
 // Donne un espace aléatoire entre deux obstacles en fonction du type de la lane
-int spacingProba(char laneType, int score){
+int spacingProba(char laneType){
     int random;
     switch(laneType){
         case 'r': //route
@@ -234,7 +234,7 @@ int spacingProba(char laneType, int score){
 }
 
 // Donne une longueur d'obstacle aléatoire
-int lenObstacleProba(int score){
+int lenObstacleProba(){
     int random = rand()%100+1;
     // Entre 1 et 25 -> Taille 1 = 25%
     // Entre 26 et 75 -> Taille 2 = 50%
@@ -245,7 +245,7 @@ int lenObstacleProba(int score){
 }
 
 // Génère le type de la prochaine lane de façon aléatoire
-char laneProba(Map* map, int score){
+char laneProba(Map* map){
     int random = rand()%100+1;
     if((map->next->lane->type == 'l' && map->lane->type=='l' && map->next->next->lane->type == 'l') || (map->next->lane->type == 'l' && map->lane->type=='p' )){
         while(random > 60 && random < 81){
@@ -266,7 +266,7 @@ char laneProba(Map* map, int score){
 
 
 // Génère une lane route en fonction de la map
-Lane* genereRoute(Map* map, int score){
+Lane* genereRoute(Map* map){
     /*
     - voiture 1case
     - camion 3cases
@@ -276,15 +276,15 @@ Lane* genereRoute(Map* map, int score){
     Lane* previous = map->lane;
     Lane* bprevious = (map->next)->lane;
     bool direction = rand()%2;
-    int lenObstacle = lenObstacleProba(score);
-    int speed = speedProba('r',score);
-    int spacing = spacingProba('r',score);
+    int lenObstacle = lenObstacleProba();
+    int speed = speedProba('r');
+    int spacing = spacingProba('r');
     // On ne veut pas 3 lanes de mêmes paramètres d'affilée -> changement de la vitesse
     if((previous->type == 'r')&&(bprevious->type == 'r')){
         if(previous->direction == bprevious->direction && bprevious->direction == direction){
             if(previous->speed == bprevious->speed && bprevious->speed == speed){
                 while(previous->speed == speed){
-                    speed = speedProba('r',score);
+                    speed = speedProba('r');
                 }
             }
         }
@@ -293,7 +293,7 @@ Lane* genereRoute(Map* map, int score){
     if(previous->type == 'b'){
         if(previous->direction == direction){
             while(previous->speed == speed){
-                speed = speedProba('r',score);
+                speed = speedProba('r');
             }
         }
     }
@@ -309,19 +309,19 @@ Lane* genereRoute(Map* map, int score){
 
 
 // Génère une lane route en fonction de la map
-Lane* genereRondins(Map* map, int score){
+Lane* genereRondins(Map* map){
     Lane* previous = map->lane;
     Lane* bprevious = (map->next)->lane;
     Lane* bbprevious = ((map->next)->next)->lane;
     bool direction = rand()%2;
     int lenObstacle = rand()%3+1;
-    int speed = speedProba('b',score);
-    int spacing = spacingProba('b',score);
+    int speed = speedProba('b');
+    int spacing = spacingProba('b');
     // Paramètres différents si la lane précédente est une lane de rondins ou de voitures
     if((previous->type)=='b' || (previous->type)=='r'){
         while(((previous->direction)==direction)&&((previous->speed)==speed)){
             if(rand()%2 == 0){
-                speed = speedProba('b',score);
+                speed = speedProba('b');
             }
             else{
                 direction = rand()%2;
@@ -616,20 +616,20 @@ Map* startMap(int nbLanesPerMap){
     map = addLaneToMap(map,starterLane());
     int tempNbLanes = 7;
     while (tempNbLanes < nbLanesPerMap){
-        char nextLaneType = laneProba(map,0);
+        char nextLaneType = laneProba(map);
         switch (nextLaneType)
         {
         case 'p':
             map = addLaneToMap(map,generePrairie(map,0));
             break;
         case 'r':
-            map = addLaneToMap(map,genereRoute(map,0));
+            map = addLaneToMap(map,genereRoute(map));
             break;
         case 'l':
-            map = addLaneToMap(map,genereRivièreLylipad(map,0));
+            map = addLaneToMap(map,genereRivièreLylipad(map));
             break;
         case 'b':
-            map = addLaneToMap(map,genereRondins(map,0));
+            map = addLaneToMap(map,genereRondins(map));
             break;
         case 't':
             map = addLaneToMap(map,genereTrain());
@@ -646,22 +646,22 @@ Map* startMap(int nbLanesPerMap){
 // Fait défiler le fond de couleur toutes les 2 commandes tapées
 Map* fond_defil(Map *map,int score) {/*Retire lane du bas et ajoute lane du haut*/
     // Choix du type de la nouvelle lane
-    char nextLaneType = laneProba(map,0);
+    char nextLaneType = laneProba(map);
     // Ajoute une nouvelle lane
     switch (nextLaneType){
         case 'p':
             map = addLaneToMap(map,generePrairie(map,score));
             break;
         case 'r':
-            map = addLaneToMap(map,genereRoute(map,score));
+            map = addLaneToMap(map,genereRoute(map));
             // Traduit les coordonnées dans le tableau obstacle
             coordsToObstacle(map -> lane);
             break;
         case 'l':
-            map = addLaneToMap(map,genereRivièreLylipad(map,score));
+            map = addLaneToMap(map,genereRivièreLylipad(map));
             break;
         case 'b':
-            map = addLaneToMap(map,genereRondins(map,score));
+            map = addLaneToMap(map,genereRondins(map));
             // Traduit les coordonnées dans le tableau obstacle
             coordsToObstacle(map -> lane);
             break;

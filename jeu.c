@@ -384,20 +384,20 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
 
         if(i<=228){
             // on re-génère la map en faisant bouger toutes les lanes d'un cran, et en en ajoutant une
-            nextLaneType = laneProba(map,0);
+            nextLaneType = laneProba(map);
             removeLaneFromMap(map);
             switch (nextLaneType){
                 case 'p':
                     map = addLaneToMap(map,generePrairie(map,0));
                     break;
                 case 'r':
-                    map = addLaneToMap(map,genereRoute(map,0));
+                    map = addLaneToMap(map,genereRoute(map));
                     break;
                 case 'l':
-                    map = addLaneToMap(map,genereRivièreLylipad(map,0));
+                    map = addLaneToMap(map,genereRivièreLylipad(map));
                     break;
                 case 'b':
-                    map = addLaneToMap(map,genereRondins(map,0));
+                    map = addLaneToMap(map,genereRondins(map));
                     coordsToObstacle(laneY(map, 1));
                     break;
                 case 't':
