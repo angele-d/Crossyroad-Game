@@ -158,7 +158,7 @@ void affiche_HighestScore(int highestScore, SDL_Texture* num[], RectInfo highest
     while(passage > 0){
         reste = highestScore % 10;
         highestScore = highestScore / 10;
-        SDL_Rect rect = {10+i*60,20,100,100};
+        SDL_Rect rect = {330-i*60,20,100,100};
         highestScore_tab[4-passage].rect = rect;
         highestScore_tab[4-passage].sprite = rect;
         highestScore_tab[4-passage].texture = num[reste];
