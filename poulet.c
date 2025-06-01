@@ -48,7 +48,7 @@ void check_if_is_dead(Poulet* poulet){ // A appeler après chaque mise à jour d
                 }
             }
         }
-    }
+
     // Vérifie que le poulet ne saute pas dans l'eau en ratant un rondin
     else if(lane->type== 'b'){
         float* tab = lane->coords;
