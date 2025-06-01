@@ -1,20 +1,45 @@
 checkRectAtPos{
     :param entree:
-        SDL_Point click
+        SDL_Point : clique du joueur
+        RectInfo* : donne une liste de ce qu'il y a à afficher
+        int : donne le nombre d'éléments dans la liste
     :param sortie:
         int
     :description:
     Verifie s'il y a un rectangle au niveau du point click
 }
 
-addRect{
+libereNum{
     :param entree:
-        SDL_Rect rect
-        SDL_Texture* texture
+        SDL_Texture* : donne une liste de textures
     :param sortie:
         void
     :description:
+    Libere toutes les textures
+}
+
+addRect{
+    :param entree:
+        SDL_Rect : l'endroit sur le menu où afficher la texture
+        SDL_Rect : donne l'endroit de la spritesheet à afficher
+        SDL_Texture* : donne la texture associée
+        RectInfo* : donne une liste de ce qu'il y a à afficher
+    :param sortie:
+        RectInfo* : renvoit la liste à jour
+    :description:
     Ajoute un rectangle au tableau global allRects
+}
+
+remplaceRect{
+    :param entree:
+        SDL_Rect : l'endroit sur le menu où afficher la texture
+        SDL_Rect : donne l'endroit de la spritesheet à afficher
+        SDL_Texture* : donne la texture associée
+        RectInfo* : donne une liste de ce qu'il y a à afficher
+    :param sortie:
+        void
+    :description:
+    Créer l'animation des poulets sur le menu
 }
 
 drawRects{
@@ -28,18 +53,134 @@ drawRects{
 
 libereAllRects{
     :param entree:
-        void
+        RectInfo* : donne une liste de ce qu'il y a à afficher
+        int : donne le nombre d'éléments dans la liste
     :param sortie:
         void
     :description:
     Libère la mémoire des textures de chaque rectangle de allRects
 }
 
+drawPurchasedIA{
+    :param entree:
+        SDL_Renderer* : pour dessiner
+        int : taille de la fenêtre
+        RectInfo* : donne une liste de ce qu'il y a à afficher
+    :param sortie:
+        void
+    :description:
+    Dessine les poulets à acheter
+}
+
+makeIATextures{
+    :param entree:
+        SDL_Renderer* renderer
+        int rendererWidth
+        int rendererHeight
+        int offsetX
+        int spriteWidth
+        int offsetY
+        int spriteHeight
+        SDL_Texture* IA_tab[]
+        RectInfo allRects[]
+        int nbRects
+    :param sortie:
+        void
+    :description:
+    Créer les textures des poulets IA
+}
+
+makeIADestroyTextures{
+    :param entree:
+        SDL_Renderer* renderer
+        int rendererWidth
+        int rendererHeight
+        RectInfo allRects[]
+        int nbRects
+    :param sortie:
+        void
+    :description:
+    Détruit les textures des poulets IA
+}
+
+prix_poulet{
+    :param entree:
+        SDL_Renderer* renderer
+        int rendererWidth
+        int rendererHeight
+        SDL_Texture* num[]
+        RectInfo allRects[]
+        int nbRects
+    :param sortie:
+        void
+    :description:
+    Créer les textures des prix en dessous des poulets
+}
+
+affiche_coin{
+    :param entree:
+        int coin
+        SDL_Renderer* renderer
+        SDL_Texture* num[]
+        int rendererWidth
+        int rendererHeight
+        RectInfo coin_tab[]
+    :param sortie:
+        void
+    :description:
+    Créer les textures de l'argent qu'il reste au joueur
+}
+
+gestion_coin{
+    :param entree:
+        int coin 
+        int : dis si le joueur achète ou retourne un poulet
+        int prix
+    :param sortie:
+        int coin
+    :description:
+    Donne les coins que le joueur possède après une action
+}
+
+affiche_HighestScore{
+    :param entree:
+        int highestScore
+        SDL_Renderer* renderer
+        SDL_Texture* num[]
+        int rendererWidth
+        int rendererHeight
+        RectInfo highestScore_tab[]
+    :param sortie:
+        int coin
+    :description:
+    Donne les coins que le joueur possède après une action
+}
+
+modifFichierScores{
+    :param entree:
+        int score
+        int coin
+    :param sortie:
+        void
+    :description:
+    Met à jour le fichier de sauvegarde du meilleur score et des coins actuels
+}
+
 menuSDL{
+    :param entree:
+        SDL_Window* window
+        SDL_Renderer* renderer
+    :param sortie: 
+        int* : donne le choix de la map et le bruit du poulet
+    :description:
+    Affiche le menu et gère toutes les actions dessus
+}
+
+main{
     :param entree:
         void
     :param sortie: 
-        int : renvoie 0 si programme réussi
+        int : si le code passe
     :description:
-    Execute le code pour afficher la fenêtre à l'écran avec tout ce qu'on veut afficher
+    Gère le jeu
 }

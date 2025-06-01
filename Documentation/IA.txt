@@ -21,3 +21,68 @@ IA_2{
     Poulet qui va tout droit et va vers le centre si il y a un obstacle devant
 }
 
+IA_3{
+    :param entree:
+        Map* map
+        int xPoulet
+        int yPoulet
+    :param sortie:
+        int* : tab de taille 2 des nouvelles coords x et y du poulet
+    :description:
+    Poulet avance si il n y a pas de voitures ou de train et s il y a un rondin
+}
+
+IA_4{
+    :param entree:
+        Map* map
+        int xPoulet
+        int yPoulet
+    :param sortie:
+        int* : tab de taille 2 des nouvelles coords x et y du poulet
+    :description:
+    Poulet avance si il n y a pas de voitures ou de train et s il y a un rondin et se dirige vers nénuphar et contourne arbre
+}
+
+IA_5{
+    :param entree:
+        Map* map
+        int xPoulet
+        int yPoulet
+    :param sortie:
+        int* : tab de taille 2 des nouvelles coords x et y du poulet
+    :description:
+    Poulet avance si il n y a pas de voitures ou de train et s il y a un rondin et se dirige vers chemin nénuphar et contourne arbre
+}
+
+IA_6{
+    :param entree:
+        Map* map
+        int xPoulet
+        int yPoulet
+    :param sortie:
+        int* : tab de taille 2 des nouvelles coords x et y du poulet
+    :description:
+    Poulet avance avec l'algorithme Min/Max de profondeur 3
+}
+
+IA_7{
+    :param entree:
+        Map* map
+        int xPoulet
+        int yPoulet
+    :param sortie:
+        int* : tab de taille 2 des nouvelles coords x et y du poulet
+    :description:
+    Poulet avance après avoir simulé la suite pour attendre le meilleur moment avant de se lancer
+}
+
+IA_8{
+    :param entree:
+        Map* map
+        int xPoulet
+        int yPoulet
+    :param sortie:
+        int* : tab de taille 2 des nouvelles coords x et y du poulet
+    :description:
+    Poulet avance avec l'algorithme de Dijkstra
+}
