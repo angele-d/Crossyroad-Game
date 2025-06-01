@@ -262,7 +262,7 @@ int* menuSDL(SDL_Renderer* renderer,Mix_Chunk* play){
     }
     //Titre
     SDL_Rect rectTitre = {rendererWidth/4,0,rendererWidth/2,150};
-    textureTitre = IMG_LoadTexture(renderer, "sprites/train.png");
+    textureTitre = IMG_LoadTexture(renderer, "templatesMenu/titre.png"");
     if(NULL == textureTitre){
         fprintf(stderr, "Erreur IMG_LoadTexture : %s", SDL_GetError());
         goto Quit;
