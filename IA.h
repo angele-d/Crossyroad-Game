@@ -12,6 +12,6 @@ int* IA_6(Map* map,int xPoulet, int yPoulet);
 
 int* IA_7(Map* map,int xPoulet, int yPoulet);
 int* IA_8(Map* map,int xPoulet, int yPoulet);
-int* update_IA(Poulet** liste_poulet, int* liste_IA, int len, Map* map);
+void update_IA(Poulet** liste_poulet, int* liste_IA, int len, Map* map);
 
 #endif

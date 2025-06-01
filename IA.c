@@ -397,14 +397,13 @@ int* IA_8(Map* map,int xPoulet, int yPoulet){
     return dijkstra(map, xPoulet, yPoulet);
 }
 
-int* update_IA(Poulet** liste_poulet, int* liste_IA, int len, Map* map){
+void update_IA(Poulet** liste_poulet, int* liste_IA, int len, Map* map){
     for(int i = 0; i<len;i++){
         Poulet* p = liste_poulet[i];
         int num = liste_IA[i];
         int x = p->tile;
         Map* parcours = map;
         int y = 0;
-        int* out = malloc(sizeof(int)*len);
         while(parcours != NULL){
             if(parcours->lane == p->lane){
                 break;
@@ -440,19 +439,15 @@ int* update_IA(Poulet** liste_poulet, int* liste_IA, int len, Map* map){
                 break;
         }
         if(sortie[0] == x+1){
-            out[i] =3;
             move_right(p);
         }
         if(sortie[0] == x-1){
-            out[i] =2;
             move_left(p);
         }
         if(sortie[1] == y+1){
-            out[i] =1;
             move_up(p,laneY(map,y+1));
         }
         if(sortie[1] == y-1){
-            out[i] =0;
             move_up(p,laneY(map,y-1));
         }
     }

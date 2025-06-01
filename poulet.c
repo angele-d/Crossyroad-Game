@@ -14,6 +14,9 @@ Poulet * createPoulet(Lane* lane){
     p->pos = 70.;
     p->lane = lane;
     p->alive = true;
+    p->offset = 0;
+    p->orientation = 1;
+    p->y = 10;
     return p;
 }
 
@@ -130,6 +133,7 @@ bool move_left(Poulet* poulet){
         if(!((poulet->lane)->type == 'p' && ((poulet->lane)->obstacle)[(poulet->tile)-1])){
             poulet->tile= poulet->tile -1;
             poulet->pos = poulet->pos -10;
+            poulet->orientation = 2
             return true;
         }
         return false;
@@ -145,6 +149,7 @@ bool move_right(Poulet* poulet){
         if(!((poulet->lane)->type == 'p' && ((poulet->lane)->obstacle)[(poulet->tile)+1])){
             poulet->tile= poulet->tile +1;
             poulet->pos = poulet->pos +10;
+            poulet->orientation = 3
             return true;
         }
         return false;
@@ -158,6 +163,8 @@ bool move_right(Poulet* poulet){
 bool move_up(Poulet* poulet, Lane * lane_up){
     if(!(lane_up->obstacle[poulet->tile] && lane_up->type == 'p')){
         poulet->lane = lane_up;
+        poulet->y = poulet->y +1
+        poulet->orientation = 1
         if(poulet->time_went_back >0){
             poulet->time_went_back = poulet->time_went_back -1; 
         }
@@ -172,6 +179,8 @@ bool move_up(Poulet* poulet, Lane * lane_up){
 bool move_down(Poulet* poulet, Lane * lane_down){
     if(!(lane_down->obstacle[poulet->tile] && lane_down->type == 'p')){
         poulet->lane = lane_down;
+        poulet->y = poulet->y -1;
+        poulet->orientation = 0;
         if(poulet->time_went_back < NbLanesPerMap-1){
             poulet->time_went_back = poulet->time_went_back + 1;
         }
