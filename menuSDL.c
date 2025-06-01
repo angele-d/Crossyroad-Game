@@ -190,7 +190,7 @@ int* menuSDL(SDL_Renderer* renderer,Mix_Chunk* play){
     SDL_Texture* num[10];
     SDL_Texture* IA_text[8];
     //Au cas où il y a des "Goto Quit" (pour pas faire bug)
-    int* choix = malloc(sizeof(int)*2);
+    int* choix = malloc(sizeof(int)*3);
     *choix = -1;
     *(choix+1) = -1;
     *(choix+2) = 0;
