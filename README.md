@@ -45,7 +45,7 @@ Vous pouvez jouer avec une interface graphique. Pour cela, il vous suffit de tap
 ### Menu
 
 - Play : Jouer 
-- Poulets : Ce sont des IAs que vous pouvez acheter et qui joueront leur partie avec vous et vous rapportant des pièces et des points
+- Poulets : Ce sont des IAs que vous pouvez acheter et qui joueront leur partie avec vous et vous rapportent des pièces et des points
 - Options : Vous permet de choisir votre ambiance et le son que produira votre poulet
 
 
