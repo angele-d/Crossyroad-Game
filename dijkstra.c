@@ -30,17 +30,11 @@ bool death(Map* map, int x,int y){
         for(int i = 0; i< 15; i++){
             if(tab[i] != -1.){
                 // Si représentation change en fonction du sens de la voiture
-                if(lane->direction){
                     // Vérifie s'il y a une collision poulet/voiture
                     if(x < tab[i] && x > (tab[i] -10*len)){
                     return true;
                     }
-                }
-                else{
-                    if(x > tab[i] && x < (tab[i] -10*len)){
-                    return true;
-                    }
-                }
+
             }
         }
     }
@@ -50,18 +44,11 @@ bool death(Map* map, int x,int y){
         int mort = 0;
         for(int i = 0; i< 15; i++){
             if(tab[i] != -1.){
-                // Si représentation change en fonction du sens du rondin
-                if(lane->direction){
+
                 // Regarde si il existe un rondin où le poulet est dessus
                     if(x < tab[i] && x > (tab[i] -10*len)){
                         mort=1;
                     }
-                }
-                else{
-                    if(x > tab[i] && x < (tab[i] -10*len)){
-                        mort=1;
-                    }
-                }
                 
             }
         }
