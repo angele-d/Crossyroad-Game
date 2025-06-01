@@ -614,7 +614,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
         // Met à jour les coordonnées des textures mouvantes des rondins, voitures
         updateMap(map, time);
 
-        if(delaisIA>=20){
+        if(delaisIA>=5){
             update_IA(list_IA, num_IA, nb_IA, map);
             delaisIA = 0;
         }
