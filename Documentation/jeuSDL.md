@@ -1,4 +1,4 @@
-# Documentation – Fichier `IA.c`
+# Documentation – Fichier `jeuSDL.c`
 
 ## Sommaire
 - [removeTabVisu](#removetabvisu)

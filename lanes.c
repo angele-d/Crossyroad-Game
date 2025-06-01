@@ -234,7 +234,7 @@ int spacingProba(char laneType){
 }
 
 // Donne une longueur d'obstacle aléatoire
-int lenObstacleProba(){
+int lenObstacleProba(void){
     int random = rand()%100+1;
     // Entre 1 et 25 -> Taille 1 = 25%
     // Entre 26 et 75 -> Taille 2 = 50%
