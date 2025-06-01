@@ -189,7 +189,7 @@ int lanesSdlRondins(SDL_Renderer* renderer, int i, int j, int r, SDL_Texture* te
             delais = afficherPoulet(renderer, offsetX, orientationPoulet, delais, spriteTexture, cuisse_rect);
             break;
         }
-        afficherPouletIA(renderer, i, j, k, NULL, delais, 0, list_IA, nb_IA, num_IA, spriteTextureIA1, spriteTextureIA2, spriteTextureIA3, spriteTextureIA4, spriteTextureIA5, spriteTextureIA6, spriteTextureIA7, spriteTextureIA8);
+        //afficherPouletIA(renderer, i, j, k, NULL, delais, 0, list_IA, nb_IA, num_IA, spriteTextureIA1, spriteTextureIA2, spriteTextureIA3, spriteTextureIA4, spriteTextureIA5, spriteTextureIA6, spriteTextureIA7, spriteTextureIA8);
     }
     return delais;
 }
@@ -410,66 +410,60 @@ int afficherPouletIA(SDL_Renderer* renderer, int i, int j, int k, bool* tabPiece
         for(int l=0; l<nb_IA; l++){
             pouletATraiter = *(list_IA+l);
             if(pouletATraiter != NULL){
-                if(pouletATraiter->tile == k){
-                    if(*(tabPiece+k)){
-                        coin ++;
-                        *(tabPiece+k)=false;
+                if(pouletATraiter->y == j){
+                    if(pouletATraiter->tile == k){
+                        if(*(tabPiece+k)){
+                            coin ++;
+                            *(tabPiece+k)=false;
+                        }
+                        switch (num_IA[l])
+                        {
+                        case 0:
+                            if(spriteTextureIA1 != NULL){
+                                textureIA = spriteTextureIA1;
+                            }
+                            break;
+                        case 1:
+                            if(spriteTextureIA2 != NULL){
+                                textureIA = spriteTextureIA2;
+                            }
+                            break;
+                        case 2:
+                            if(spriteTextureIA3 != NULL){
+                                textureIA = spriteTextureIA3;
+                            }
+                            break;
+                        case 3:
+                            if(spriteTextureIA4 != NULL){
+                                textureIA = spriteTextureIA4;
+                            }
+                            break;
+                        case 4:
+                            if(spriteTextureIA5 != NULL){
+                                textureIA = spriteTextureIA5;
+                            }
+                            break;
+                        case 5:
+                            if(spriteTextureIA6 != NULL){
+                                textureIA = spriteTextureIA6;
+                            }
+                            break;
+                        case 6:
+                            if(spriteTextureIA7 != NULL){
+                                textureIA = spriteTextureIA7;
+                            }
+                            break;
+                        case 7:
+                            if(spriteTextureIA8 != NULL){
+                                textureIA = spriteTextureIA8;
+                            }
+                            break;
+                        default:
+                            break;
+                        }
+                        SDL_Rect cuisse_rect = genereRect(i, j, 0, k);
+                        delais = afficherPoulet(renderer, pouletATraiter->offset, pouletATraiter->orientation, delais, textureIA, cuisse_rect);
                     }
-                    switch (num_IA[l])
-                    {
-                    case 0:
-                        if(spriteTextureIA1 != NULL){
-                            printf("initialisation des textures 1 ok\n");
-                            textureIA = spriteTextureIA1;
-                        }
-                        break;
-                    case 1:
-                        if(spriteTextureIA2 != NULL){
-                            printf("initialisation des textures 2 ok\n");
-                            textureIA = spriteTextureIA2;
-                        }
-                        break;
-                    case 2:
-                        if(spriteTextureIA3 != NULL){
-                            printf("initialisation des textures 3 ok\n");
-                            textureIA = spriteTextureIA3;
-                        }
-                        break;
-                    case 3:
-                        if(spriteTextureIA4 != NULL){
-                            printf("initialisation des textures 4 ok\n");
-                            textureIA = spriteTextureIA4;
-                        }
-                        break;
-                    case 4:
-                        if(spriteTextureIA5 != NULL){
-                            printf("initialisation des textures 5 ok\n");
-                            textureIA = spriteTextureIA5;
-                        }
-                        break;
-                    case 5:
-                        if(spriteTextureIA6 != NULL){
-                            printf("initialisation des textures 6 ok\n");
-                            textureIA = spriteTextureIA6;
-                        }
-                        break;
-                    case 6:
-                        if(spriteTextureIA7 != NULL){
-                            printf("initialisation des textures 7 ok\n");
-                            textureIA = spriteTextureIA7;
-                        }
-                        break;
-                    case 7:
-                        if(spriteTextureIA8 != NULL){
-                            printf("initialisation des textures 8 ok\n");
-                            textureIA = spriteTextureIA8;
-                        }
-                        break;
-                    default:
-                        break;
-                    }
-                    SDL_Rect cuisse_rect = genereRect(i, j, 0, k);
-                    delais = afficherPoulet(renderer, pouletATraiter->offset, pouletATraiter->orientation, delais, textureIA, cuisse_rect);
                 }
             }
         }

@@ -538,8 +538,6 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
             pouletSurLane = false;
         }
 
-        update_IA(list_IA,num_IA,nb_IA,map);
-
         // Fait bouger le poulet avec le fond
         //*coord_poulet -= 2;
         //*(coord_poulet+1) += 1;
@@ -616,7 +614,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
         // Met à jour les coordonnées des textures mouvantes des rondins, voitures
         updateMap(map, time);
 
-        if(delaisIA>=30000000){
+        if(delaisIA>=20){
             update_IA(list_IA, num_IA, nb_IA, map);
             delaisIA = 0;
         }
