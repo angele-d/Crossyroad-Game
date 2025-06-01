@@ -179,6 +179,7 @@ void modifFichierScores(int score, int coin){
     fichier = fopen("scoresAllTime.txt","w");
     int highestScore = oldScore;
     if(oldScore < score){highestScore = score;} 
+    fprintf(fichier, "Highest score: %d\nCoins: %d", highestScore, coin);
     fclose(fichier);
 }
 
