@@ -1,3 +1,6 @@
+#ifndef DIJKSTRA_H
+#define DIJKSTRA_H
+
 #include "lanes.h"
 #define MAXRECHERCHE 500
 #define INF 10000
@@ -15,3 +18,5 @@ bool death(Map* map, int x,int y);
 cell_dijkstra* case_prio(cell_dijkstra** tab, int* index);
 void empilage(cell_dijkstra** tab, int* index, cell_dijkstra* parcours,Map* map);
 int* dijkstra (Map* map, int Xpoulet, int Ypoulet);
+
+#endif
