@@ -52,3 +52,5 @@ Vous pouvez jouer avec une interface graphique. Pour cela, il vous suffit de tap
 ### Dans le jeu
 
 + Flèches directionnelles pour se déplacer
+
+Bon jeu !
