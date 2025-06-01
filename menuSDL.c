@@ -316,9 +316,10 @@ int* menuSDL(SDL_Renderer* renderer,Mix_Chunk* play){
         SDL_FlushEvent(SDL_MOUSEMOTION);
         SDL_PollEvent(&event);
         // Pour pouvoir quitter avec Echap
-        if(event.type == SDL_QUIT || event.key.keysym.sym == SDLK_ESCAPE)
+        if(event.type == SDL_QUIT || event.key.keysym.sym == SDLK_ESCAPE){
             leavePage = SDL_TRUE;
             *(choix+2) = 1;
+        }
         if(event.type == SDL_MOUSEBUTTONDOWN){//Bouton de la souris pressee
             if(event.button.button == SDL_BUTTON_LEFT && event.button.state == SDL_PRESSED){
                 SDL_Point click = {event.button.x,event.button.y};
@@ -450,7 +451,7 @@ int main(void){
         //Lancement du menu
         int* choix = menuSDL(renderer,play);
         
-        if(*(choix+1) == 1){
+        if(*(choix+2) != 0){
             *(result+2) = 1;
         }
         else{
