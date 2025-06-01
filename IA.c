@@ -16,12 +16,8 @@ int droit(Map* map, int x, int y){
 }
 
 int max(int a, int b){
-    if(a<=b){
-        return b;
-    }
-    else{
-        return a;
-    }
+    if(a<=b)return b;
+    else return a;
 }
 
 int val(int a, int a2, int b2, int c2, int d2){
@@ -156,7 +152,8 @@ int* IA_4(Map* map,int xPoulet, int yPoulet){
     return coordsReturn;}
 
 // IA avance si pas de voitures ou rondins ou pas train et se dirige vers chemin nénuphar et contourne arbre
-int* IA_5(Map* map,int xPoulet, int yPoulet){int* coordsReturn = malloc(sizeof(int)*2);
+int* IA_5(Map* map,int xPoulet, int yPoulet){
+    int* coordsReturn = malloc(sizeof(int)*2);
     coordsReturn[0] = xPoulet;
     Lane* lane = laneY(map,yPoulet);
     Lane* laneSuiv = laneY(map,yPoulet+1);

@@ -1,4 +1,33 @@
 
+droit{
+    :param entree:
+        Map* map
+        int x
+        int y
+    :param sortie:
+        int
+    :description
+        ...
+}
+
+max{
+    :param entree:
+        
+    :param sortie:
+
+    :description
+
+}
+
+val{
+    :param entree:
+        
+    :param sortie:
+
+    :description
+
+}
+
 IA_1{
     :param entree:
         Map* map
