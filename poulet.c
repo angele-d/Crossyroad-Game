@@ -48,6 +48,10 @@ void check_if_is_dead(Poulet* poulet){ // A appeler après chaque mise à jour d
                 }
             }
         }
+<<<<<<< HEAD
+
+=======
+>>>>>>> ce87e0a10a6d324aa8cf6259f0861e91bf77fa83
     // Vérifie que le poulet ne saute pas dans l'eau en ratant un rondin
     else{
         if(lane->type== 'b'){
