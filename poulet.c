@@ -42,7 +42,7 @@ void check_if_is_dead(Poulet* poulet){
         for(int i = 0; i< 15; i++){
             if(tab[i] != -1.){
                     // Vérifie s'il y a une collision poulet/voiture
-                    if(poulet->pos < tab[i] && poulet->pos > (tab[i] -10*(len-1))){
+                    if(poulet->pos < tab[i] && poulet->pos > (tab[i] -10*(len))){
                         kill_Poulet(poulet);
                     }         
                 }
