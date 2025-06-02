@@ -539,9 +539,6 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
             pouletSurLane = false;
         }
 
-        // Fait bouger le poulet avec le fond
-        //*coord_poulet -= 2;
-        //*(coord_poulet+1) += 1;
 
         SDL_PollEvent(&event);
         // Pour pouvoir quitter avec Echap
