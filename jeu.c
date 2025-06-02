@@ -383,8 +383,9 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
     while(!leavePage){
         //timeA = clock_gettime();
         // Nettoie la page avant de faire apparaître le reste
-        SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
         SDL_RenderClear(renderer);
+        SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+        
 
         if(i<=228){
             // on re-génère la map en faisant bouger toutes les lanes d'un cran, et en en ajoutant une
@@ -600,11 +601,11 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                 }
         }
         // Temps d'apparition de l'image à l'écran
-        SDL_Delay(40);
         i = i-1;
         delaisIA ++;
         // Met à jour la fenêtre
         SDL_RenderPresent(renderer);
+        SDL_Delay(40);
         
         //timeB=clock_gettime();
 

@@ -361,8 +361,20 @@ void genereSdlVoiture(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_v
     }*/
     //printf("positionDebut: %d\n", positionDebut);
     //printf("coords: %f\n", *(lane->coords+positionDebut));
-    
+    printf("===== Lane =====\n");
+    printf("Type         : %c\n", lane->type);
+    printf("Direction    : %s\n", lane->direction ? "gauche -> droite" : "droite -> gauche");
+    printf("Speed        : %d\n", lane->speed);
+    printf("Spacing      : %d\n", lane->spacing);
+    printf("lenObstacle  : %d\n", lane->lenObstacle);
+    printf("Timer        : %d\n", lane->timer);
+
+    if (texture_voiture == NULL) {
+        printf("Erreur : texture_voiture est NULL\n");
+    }
+    printf("Coords       : ");
     for(int k=0; k<15; k++){
+        printf("%.2f ", lane->coords[k]);
         if(*(lane->coords+k) != -1){
                 //si on a une coordonnée plus petite
             positionDebut=k;
