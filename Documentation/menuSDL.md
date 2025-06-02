@@ -1,4 +1,4 @@
-# Documentation – Fichier `lanes.c`
+# Documentation – Fichier `menuSDL.c`
 
 ## Sommaire
 - [checkRectAtPos](#checkrectatpos)
