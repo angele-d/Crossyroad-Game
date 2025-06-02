@@ -144,14 +144,14 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
 
     SDL_Surface *spriteSurfacePoulet = IMG_Load("sprites/poulet/poulet_spritesheet.png");
     if (!spriteSurfacePoulet) {
-        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Error in sprite surface init: %s", IMG_GetError());
-        exit(-1);
+        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Erreur chargement sprite poulet : %s", IMG_GetError());
+        goto Quit;
     }
 
     SDL_Texture *spriteTexture = SDL_CreateTextureFromSurface(renderer, spriteSurfacePoulet);
     if (!spriteTexture) {
-        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Error in sprite texture init: %s", SDL_GetError());
-        exit(-1);
+        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Erreur chargement sprite texture poulet : %s", IMG_GetError());
+        goto Quit;
     }
 
     SDL_FreeSurface(spriteSurfacePoulet);
@@ -160,98 +160,98 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
 
     SDL_Surface *spriteSurfacePoulet1 = IMG_Load("sprites/poulet/poulet_spritesheet_IA1.png");
     if (!spriteSurfacePoulet1) {
-        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "IA1 Error in sprite surface init: %s", IMG_GetError());
-        exit(-1);
+        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Erreur chargement sprite_sheet : %s", IMG_GetError());
+        goto Quit;
     }
 
     SDL_Texture *spriteTexture1 = SDL_CreateTextureFromSurface(renderer, spriteSurfacePoulet1);
     if (!spriteTexture1) {
-        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Error in sprite texture init: %s", SDL_GetError());
-        exit(-1);
+        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Erreur chargement sprite_sheet texture : %s", IMG_GetError());
+        goto Quit;
     }
 
     SDL_Surface *spriteSurfacePoulet2 = IMG_Load("sprites/poulet/poulet_spritesheet_IA2.png");
     if (!spriteSurfacePoulet2) {
-        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Error in sprite surface init: %s", IMG_GetError());
-        exit(-1);
+        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Erreur chargement sprite IA : %s", IMG_GetError());
+        goto Quit;
     }
 
     SDL_Texture *spriteTexture2 = SDL_CreateTextureFromSurface(renderer, spriteSurfacePoulet2);
     if (!spriteTexture2) {
-        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Error in sprite texture init: %s", SDL_GetError());
-        exit(-1);
+        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Erreur chargement sprite IA : %s", IMG_GetError());
+        goto Quit;
     }
 
     SDL_Surface *spriteSurfacePoulet3 = IMG_Load("sprites/poulet/poulet_spritesheet_IA3.png");
     if (!spriteSurfacePoulet3) {
-        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Error in sprite surface init: %s", IMG_GetError());
-        exit(-1);
+        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Erreur chargement sprite IA : %s", IMG_GetError());
+        goto Quit;
     }
 
     SDL_Texture *spriteTexture3 = SDL_CreateTextureFromSurface(renderer, spriteSurfacePoulet3);
     if (!spriteTexture3) {
-        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Error in sprite texture init: %s", SDL_GetError());
-        exit(-1);
+        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Erreur chargement sprite IA : %s", IMG_GetError());
+        goto Quit;
     }
 
     SDL_Surface *spriteSurfacePoulet4 = IMG_Load("sprites/poulet/poulet_spritesheet_IA4.png");
     if (!spriteSurfacePoulet4) {
-        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Error in sprite surface init: %s", IMG_GetError());
-        exit(-1);
+        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Erreur chargement sprite IA : %s", IMG_GetError());
+        goto Quit;
     }
 
     SDL_Texture *spriteTexture4 = SDL_CreateTextureFromSurface(renderer, spriteSurfacePoulet4);
     if (!spriteTexture4) {
-        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Error in sprite texture init: %s", SDL_GetError());
-        exit(-1);
+        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Erreur chargement sprite IA : %s", IMG_GetError());
+        goto Quit;
     }
 
     SDL_Surface *spriteSurfacePoulet5 = IMG_Load("sprites/poulet/poulet_spritesheet_IA5.png");
     if (!spriteSurfacePoulet5) {
-        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Error in sprite surface init: %s", IMG_GetError());
-        exit(-1);
+        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Erreur chargement sprite IA : %s", IMG_GetError());
+        goto Quit;
     }
 
     SDL_Texture *spriteTexture5 = SDL_CreateTextureFromSurface(renderer, spriteSurfacePoulet5);
     if (!spriteTexture5) {
-        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Error in sprite texture init: %s", SDL_GetError());
-        exit(-1);
+        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Erreur chargement sprite IA : %s", IMG_GetError());
+        goto Quit;
     }
 
     SDL_Surface *spriteSurfacePoulet6 = IMG_Load("sprites/poulet/poulet_spritesheet_IA6.png");
     if (!spriteSurfacePoulet6) {
-        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Error in sprite surface init: %s", IMG_GetError());
-        exit(-1);
+        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Erreur chargement sprite IA : %s", IMG_GetError());
+        goto Quit;
     }
 
     SDL_Texture *spriteTexture6 = SDL_CreateTextureFromSurface(renderer, spriteSurfacePoulet6);
     if (!spriteTexture6) {
-        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Error in sprite texture init: %s", SDL_GetError());
-        exit(-1);
+        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Erreur chargement sprite IA : %s", IMG_GetError());
+        goto Quit;
     }
 
     SDL_Surface *spriteSurfacePoulet7 = IMG_Load("sprites/poulet/poulet_spritesheet_IA7.png");
     if (!spriteSurfacePoulet7) {
-        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Error in sprite surface init: %s", IMG_GetError());
-        exit(-1);
+        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Erreur chargement sprite IA : %s", IMG_GetError());
+        goto Quit;
     }
 
     SDL_Texture *spriteTexture7 = SDL_CreateTextureFromSurface(renderer, spriteSurfacePoulet7);
     if (!spriteTexture7) {
-        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Error in sprite texture init: %s", SDL_GetError());
-        exit(-1);
+        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Erreur chargement sprite IA : %s", IMG_GetError());
+        goto Quit;
     }
 
     SDL_Surface *spriteSurfacePoulet8 = IMG_Load("sprites/poulet/poulet_spritesheet_IA8.png");
     if (!spriteSurfacePoulet8) {
-        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Error in sprite surface init: %s", IMG_GetError());
-        exit(-1);
+        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Erreur chargement sprite IA : %s", IMG_GetError());
+        goto Quit;
     }
 
     SDL_Texture *spriteTexture8 = SDL_CreateTextureFromSurface(renderer, spriteSurfacePoulet8);
     if (!spriteTexture8) {
-        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Error in sprite texture init: %s", SDL_GetError());
-        exit(-1);
+        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Erreur chargement sprite IA : %s", IMG_GetError());
+        goto Quit;
     }
 
     SDL_FreeSurface(spriteSurfacePoulet1);
@@ -278,14 +278,14 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
     }
     
     if (!spriteSurfaceDecor) {
-        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Error in sprite surface init: %s", IMG_GetError());
-        exit(-1);
+        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Erreur chargement sprite surface : %s", IMG_GetError());
+        goto Quit;
     }
 
     SDL_Texture *spriteDecor = SDL_CreateTextureFromSurface(renderer, spriteSurfaceDecor);
     if (!spriteTexture) {
-        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Error in sprite texture init: %s", SDL_GetError());
-        exit(-1);
+        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Erreur chargement sprite texture : %s", IMG_GetError());
+        goto Quit;
     }
 
     SDL_FreeSurface(spriteSurfaceDecor);
@@ -406,7 +406,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                     break;
                 case 't':
                     map = addLaneToMap(map,genereTrain());
-                    map -> lane -> timer = 15000;
+                    map -> lane -> timer = 5;
                     break;    
                 default:
                     break;
@@ -491,6 +491,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                             // milieu de route
                             delais = lanesSdlRouteSimple(renderer, i, j, spriteDecor,3, 2, pouletSurLane, poulet->tile, texture_piece,lane->coin,offsetX, spriteTexture, delais, orientationPoulet, coin,list_IA, nb_IA, num_IA, spriteTexture1, spriteTexture2, spriteTexture3, spriteTexture4, spriteTexture5, spriteTexture6, spriteTexture7, spriteTexture8);
                             routeEnCours=1 ;
+                            //printf("%d\n",coin);
                         }
                     }
                     switch(lane->lenObstacle){
@@ -620,11 +621,11 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
         }
 
         update_pos_Poulet(poulet, time);
-        
+        printf("Poulet en vie: %d\n", poulet->alive);
         check_if_is_dead(poulet);
         if(!(poulet->alive)){
             //il faut arrêter le jeu et retourner au menu 
-            //leavePage=SDL_TRUE;
+            leavePage=SDL_TRUE;
         }
     }
     // Une fois qu'on a appuyé sur Echap
