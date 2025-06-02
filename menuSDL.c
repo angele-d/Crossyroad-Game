@@ -244,7 +244,6 @@ int* menuSDL(SDL_Renderer* renderer,Mix_Chunk* play){
         goto Quit;
     }
     SDL_SetTextureBlendMode(fondMenu, SDL_BLENDMODE_BLEND);
-    SDL_SetTextureAlphaMod(fondMenu, 100);
 
     //Creaction rectangles des differents bouttons
     int rendererWidth, rendererHeight; //Taille du renderer
