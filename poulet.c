@@ -26,7 +26,7 @@ void destroyPoulet(Poulet* p){
 }
 
 // Vérifie si le poulet est mort après une mise à jour du jeu
-void check_if_is_dead(Poulet* poulet){ // A appeler après chaque mise à jour du jeu
+void check_if_is_dead(Poulet* poulet){ 
     Lane* lane = poulet->lane;
     // Vérifie si le poulet est sorti à droite ou à gauche de la map (il ne peut sortir qu'à cause d'un rondin)
     if(poulet->pos < 30 || poulet->pos > 110){

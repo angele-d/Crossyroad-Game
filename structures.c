@@ -71,12 +71,6 @@ Map* createMap(void){
 
 // ----- OTHERS -----
 
-/*
-Dernière lane ajoutée = celle tout en haut
-Ajouter lane = celle en tete
-Retirer lane = parcours jusqu'au bout et supprimer dernière lane
-*/
-
 // Ajoute une lane au début de la map
 Map* addLaneToMap(Map* map, Lane* lane){
     if (map != NULL && emptyMap(map)) {
