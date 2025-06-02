@@ -141,8 +141,6 @@ void obstaType(int i,Lane *lane){
     }
 }
 
-
-
 // Fonction pour définir les couleurs de fond
 int couleur(Lane *lane){
     switch (lane -> type) {
