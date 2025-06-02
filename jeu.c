@@ -279,7 +279,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
     }
 
     SDL_Texture *spriteDecor = SDL_CreateTextureFromSurface(renderer, spriteSurfaceDecor);
-    if (!spriteTexture) {
+    if (!spriteDecor) {
         SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Erreur chargement sprite texture : %s", IMG_GetError());
         goto Quit;
     }
@@ -534,7 +534,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                     if(pouletSurLane){
                         pouletSurRondin=true;
                     }
-                    delais = lanesSdlRondins(renderer, i-1, j, r, spriteDecor, lane, pouletSurLane, poulet->tile, offsetX, spriteTexture, delais, orientationPoulet, texture_rondin1, texture_rondin2, texture_rondin3, list_IA, nb_IA, num_IA, spriteTexture1, spriteTexture2, spriteTexture3, spriteTexture4, spriteTexture5, spriteTexture6, spriteTexture7, spriteTexture8);
+                    delais = lanesSdlRondins(renderer, i, j, r, spriteDecor, lane, pouletSurLane, poulet->tile, offsetX, spriteTexture, delais, orientationPoulet, texture_rondin1, texture_rondin2, texture_rondin3, list_IA, nb_IA, num_IA, spriteTexture1, spriteTexture2, spriteTexture3, spriteTexture4, spriteTexture5, spriteTexture6, spriteTexture7, spriteTexture8);
                     break;
                 default:
                     break;
@@ -623,6 +623,30 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
         update_pos_Poulet(poulet, time);
         check_if_is_dead(poulet);
         if(!(poulet->alive)){
+            SDL_RenderClear(renderer);
+            SDL_Rect cuisse_rect_mort = genereRect(i, (17-poulet->y+3), 0, 15-poulet->tile);
+            SDL_Rect spriteRectMort = {.x = 0*SPRITEWIDTH, .y = 8*SPRITEHEIGHT, .w = SPRITEWIDTH, .h = SPRITEHEIGHT};
+            SDL_RenderCopy(renderer, spriteTexture, &spriteRectMort, &cuisse_rect_mort);
+            SDL_RenderPresent(renderer);
+            SDL_Delay(70);
+            SDL_RenderClear(renderer);
+            SDL_Rect cuisse_rect_mort2 = genereRect(i, (17-poulet->y+3), 0, 15-poulet->tile);
+            SDL_Rect spriteRectMort2 = {.x = 1*SPRITEWIDTH, .y = 8*SPRITEHEIGHT, .w = SPRITEWIDTH, .h = SPRITEHEIGHT};
+            SDL_RenderCopy(renderer, spriteTexture, &spriteRectMort2, &cuisse_rect_mort2);
+            SDL_RenderPresent(renderer);
+            SDL_Delay(70);
+            SDL_RenderClear(renderer);
+            SDL_Rect cuisse_rect_mort3 = genereRect(i, (17-poulet->y+3), 0, 15-poulet->tile);
+            SDL_Rect spriteRectMort3 = {.x = 2*SPRITEWIDTH, .y = 8*SPRITEHEIGHT, .w = SPRITEWIDTH, .h = SPRITEHEIGHT};
+            SDL_RenderCopy(renderer, spriteTexture, &spriteRectMort3, &cuisse_rect_mort3);
+            SDL_RenderPresent(renderer);
+            SDL_Delay(70);
+            SDL_RenderClear(renderer);
+            SDL_Rect cuisse_rect_mort4 = genereRect(i, (17-poulet->y+3), 0, 15-poulet->tile);
+            SDL_Rect spriteRectMort4 = {.x = 3*SPRITEWIDTH, .y = 8*SPRITEHEIGHT, .w = SPRITEWIDTH, .h = SPRITEHEIGHT};
+            SDL_RenderCopy(renderer, spriteTexture, &spriteRectMort4, &cuisse_rect_mort4);
+            SDL_RenderPresent(renderer);
+            SDL_Delay(70);
             //il faut arrêter le jeu et retourner au menu 
             leavePage=SDL_TRUE;
         }

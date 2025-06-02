@@ -171,10 +171,10 @@ int lanesSdlRondins(SDL_Renderer* renderer, int i, int j, int r, SDL_Texture* te
                 genereSdlRondin(renderer, lane, texture_rondin1, i, j);
                 break;
             case(2):
-                genereSdlRondin(renderer, lane, texture_rondin2, i, j);
+                genereSdlRondin(renderer, lane, texture_rondin2, i+30, j);
                 break;
             case(3):
-                genereSdlRondin(renderer, lane, texture_rondin3, i, j);
+                genereSdlRondin(renderer, lane, texture_rondin3, i-10, j);
                 break;
             default:
                 break;
