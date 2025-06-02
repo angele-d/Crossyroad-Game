@@ -436,18 +436,27 @@ int main(void){
     }
     if (Mix_Init(MIX_INIT_MP3 | MIX_INIT_OGG) == 0) {
         printf("Erreur Mix_Init : %s\n", Mix_GetError());
-        SDL_Quit();
-        return EXIT_FAILURE;
+        goto Quit;
     }
     if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0) {
         fprintf(stderr, "Erreur SDL_mixer : %s\n", Mix_GetError());
-        exit(1);
+        goto Quit;
     }
+    if (!(IMG_Init(IMG_INIT_PNG) & IMG_INIT_PNG)) {
+        fprintf(stderr, "Erreur IMG_Init : %s\n", IMG_GetError());
+        goto Quit;
+    }
+
      
     statut = EXIT_SUCCESS;
     *(result+2) = 0;
     int score = 0;
     play = Mix_LoadWAV("Musique/play.wav");
+    if (!play) {
+        fprintf(stderr, "Erreur chargement son 'play.wav' : %s\n", Mix_GetError());
+        goto Quit;
+    }
+
     while(*(result+2) == 0){ //Pas d'arrêt du jeu --> Juste le joueur perd
         //Lancement du menu
         int* choix = menuSDL(renderer,play);

@@ -356,41 +356,27 @@ for(int k=0; k<15; k++){
 void genereSdlVoiture(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_voiture, int i, int j){
     int positionDebut = 0;
     int numObstacle = 0;
+    SDL_Rect rect;
     /*while(positionDebut<15 && positionDebut>=0 && *(lane->coords+positionDebut) == -1){
         positionDebut ++;
     }*/
-    //printf("positionDebut: %d\n", positionDebut);
-    //printf("coords: %f\n", *(lane->coords+positionDebut));
-    printf("===== Lane =====\n");
-    printf("Type         : %c\n", lane->type);
-    printf("Direction    : %s\n", lane->direction ? "gauche -> droite" : "droite -> gauche");
-    printf("Speed        : %d\n", lane->speed);
-    printf("Spacing      : %d\n", lane->spacing);
-    printf("lenObstacle  : %d\n", lane->lenObstacle);
-    printf("Timer        : %d\n", lane->timer);
-
-    if (texture_voiture == NULL) {
-        printf("Erreur : texture_voiture est NULL\n");
-    }
-    printf("Coords       : ");
     for(int k=0; k<15; k++){
-        printf("%.2f ", lane->coords[k]);
         if(*(lane->coords+k) != -1){
                 //si on a une coordonnée plus petite
             positionDebut=k;
         
             if(positionDebut < 15){
                 if(lane->lenObstacle==3){
-                    SDL_Rect rect = {250-200-60*(lane->lenObstacle-1)-153*(lane->lenObstacle-1)+2250+i*2-j*260-(15-j)*116+numObstacle*(lane->lenObstacle + lane->spacing)*144 + 144* *(lane->coords+positionDebut)-(306+153*(lane->lenObstacle-1)), 350-i-(15-j)*72+numObstacle*(lane->lenObstacle + lane->spacing)*72+72*(*(lane->coords+positionDebut))+100+30*(lane->lenObstacle-1)-125, 306+153*(lane->lenObstacle-1), 459};
+                    SDL_Rect rect = {-90-200-60*(lane->lenObstacle-1)-153*(lane->lenObstacle-1)+2250+i*2-j*260-(15-j)*116+*(lane->coords+positionDebut)*144+numObstacle*(lane->lenObstacle + lane->spacing)*144+(306+306*(lane->lenObstacle-1)), 350-i-(15-j)*72+numObstacle*(lane->lenObstacle + lane->spacing)*72+72*(*(lane->coords+positionDebut))+100+30*(lane->lenObstacle-1)+45, 306+153*(lane->lenObstacle-1), 459};
                     SDL_RenderCopy(renderer, texture_voiture, NULL, &rect);
                 }
                 else{
                     if(lane->lenObstacle==2){
-                        SDL_Rect rect = {250-200-60*(lane->lenObstacle-1)-153*(lane->lenObstacle-1)+2250+i*2-j*260-(15-j)*116+numObstacle*(lane->lenObstacle + lane->spacing)*144 + 144* *(lane->coords+positionDebut)-2*(306+153*(lane->lenObstacle-1)), 350-i-(15-j)*72+numObstacle*(lane->lenObstacle + lane->spacing)*72+72*(*(lane->coords+positionDebut))+100+30*(lane->lenObstacle-1)-125, 306+153*(lane->lenObstacle-1), 459};
+                        SDL_Rect rect = {-90-200-60*(lane->lenObstacle-1)-153*(lane->lenObstacle-1)+2250+i*2-j*260-(15-j)*116+*(lane->coords+positionDebut)*144+numObstacle*(lane->lenObstacle + lane->spacing)*144+(306+306*(lane->lenObstacle-1)), 350-i-(15-j)*72+numObstacle*(lane->lenObstacle + lane->spacing)*72+72*(*(lane->coords+positionDebut))+100+30*(lane->lenObstacle-1)+45, 306+153*(lane->lenObstacle-1), 459};
                         SDL_RenderCopy(renderer, texture_voiture, NULL, &rect);
                     }
                     else{
-                        SDL_Rect rect = {-200-60*(lane->lenObstacle-1)-153*(lane->lenObstacle-1)+2250+i*2-j*260-(15-j)*116+numObstacle*(lane->lenObstacle + lane->spacing)*144 + 144* *(lane->coords+positionDebut)+(306+153*(lane->lenObstacle-1)), 350-i-(15-j)*72+numObstacle*(lane->lenObstacle + lane->spacing)*72+72*(*(lane->coords+positionDebut))+100+30*(lane->lenObstacle-1), 306+153*(lane->lenObstacle-1), 459};
+                        SDL_Rect rect = {-90-200-60*(lane->lenObstacle-1)-153*(lane->lenObstacle-1)+2250+i*2-j*260-(15-j)*116+*(lane->coords+positionDebut)*144+numObstacle*(lane->lenObstacle + lane->spacing)*144+(306+306*(lane->lenObstacle-1)), 350-i-(15-j)*72+numObstacle*(lane->lenObstacle + lane->spacing)*72+72*(*(lane->coords+positionDebut))+100+30*(lane->lenObstacle-1)+45, 306+153*(lane->lenObstacle-1), 459};
                         SDL_RenderCopy(renderer, texture_voiture, NULL, &rect);
                     }
                 }

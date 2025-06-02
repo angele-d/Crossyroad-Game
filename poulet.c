@@ -42,7 +42,7 @@ void check_if_is_dead(Poulet* poulet){
         for(int i = 0; i< 15; i++){
             if(tab[i] != -1.){
                     // Vérifie s'il y a une collision poulet/voiture
-                    if(poulet->pos < tab[i] && poulet->pos > (tab[i] -10*len)){
+                    if(poulet->pos < tab[i] && poulet->pos > (tab[i] -10*(len-1))){
                         kill_Poulet(poulet);
                     }         
                 }
@@ -58,7 +58,7 @@ void check_if_is_dead(Poulet* poulet){
                 if(tab[i] != -1.){
                     // Si représentation change en fonction du sens du rondin
                     // Regarde si il existe un rondin où le poulet est dessus
-                        if(poulet->pos < tab[i] && poulet->pos > (tab[i] -10*len)){
+                        if(poulet->pos < tab[i] && poulet->pos > (tab[i] -10*(len-1))){
                             mort=1;
                         }
                     

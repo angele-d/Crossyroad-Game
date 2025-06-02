@@ -90,7 +90,6 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
     int quitter = 0;
     int score = 0;
     int enArrière = 0;
-
     //On prépare les IA.
     int nb_IA = 0;
     for(int i = 0;i<8;i++){
@@ -99,7 +98,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
 
     if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0) {
         fprintf(stderr, "Erreur SDL_mixer : %s\n", Mix_GetError());
-        exit(1);
+        goto Quit;
     }
     srand(time(NULL));
     // Créer ce qui va nous permettre de dessiner et d'agir sur la fenêtre
@@ -136,9 +135,6 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
     }
     Mix_Volume(-1, MIX_MAX_VOLUME);
     Mix_PlayChannel(-1, map_son, -1);
-
-    // Importation des textures 
-    // SDL_Texture* texture_herbe = IMG_LoadTexture(renderer, "sprites/"+biome+"/herbe.png");
 
     //Recupération de la sprite sheet du poulet
 
@@ -619,7 +615,6 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
         }
 
         update_pos_Poulet(poulet, time);
-        printf("Poulet en vie: %d\n", poulet->alive);
         check_if_is_dead(poulet);
         if(!(poulet->alive)){
             //il faut arrêter le jeu et retourner au menu 
@@ -655,13 +650,6 @@ Quit:
     removeTexture(texture_piece);
     removeTexture(spriteDecor);
     removeTexture(spriteTexture);
-
-    if(poulet->alive){
-        if(NULL != renderer)
-            SDL_DestroyRenderer(renderer);
-        if(NULL != window)
-            SDL_DestroyWindow(window);
-    }
 
     destroyPoulet(poulet);
     *result = coin;
