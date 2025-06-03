@@ -49,7 +49,7 @@ int laneSdlTrain(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDecor
 
 SDL_Rect genereRect(int i, int j, int r,int k);
 
-void genereSdlVoiture(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_voiture, int i, int j);
+void genereSdlVoiture(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_voiture, int i, int j, int offsetX, int orientationPoulet, int delais, SDL_Texture* spriteTexture, int numTuilePoulet, int pouletsurlane);
 
 void genereSdlRondin(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_rondin, int i, int j);
 

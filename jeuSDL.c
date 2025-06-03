@@ -354,10 +354,21 @@ for(int k=0; k<15; k++){
         }
     }
 */
-void genereSdlVoiture(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_voiture, int i, int j){
+void genereSdlVoiture(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_voiture, int i, int j, int offsetX, int orientationPoulet, int delais, SDL_Texture* spriteTexture, int numTuilePoulet, int pouletsurlane){
     if(j<15 && j >= 0){
         for(int k=0; k<15; k++){
-            if(*(lane->coords+k) != -1){
+            if(*(lane->coords+k) != -1 && *(lane->coords+k)<numTuilePoulet*10){
+                //si on a une coordonnée plus petite
+                SDL_Rect rect = {2250+i*2-(j+1)*260-(15-j)*116+*(lane->coords+k)*14,350-i-(15-j-1)*72+*(lane->coords+k)*7, 306+153*(lane->lenObstacle-1), 459};
+                SDL_RenderCopy(renderer, texture_voiture, NULL, &rect);   
+            }
+        }
+        if(pouletsurlane==1){
+            SDL_Rect cuisse_rect = genereRect(i, j, 0, numTuilePoulet);
+            delais = afficherPoulet(renderer, offsetX, orientationPoulet, delais, spriteTexture, cuisse_rect);
+        }
+        for(int k=0; k<15; k++){
+            if(*(lane->coords+k) != -1 && *(lane->coords+k) >= numTuilePoulet*10){
                 //si on a une coordonnée plus petite
                 SDL_Rect rect = {2250+i*2-(j+1)*260-(15-j)*116+*(lane->coords+k)*14,350-i-(15-j-1)*72+*(lane->coords+k)*7, 306+153*(lane->lenObstacle-1), 459};
                 SDL_RenderCopy(renderer, texture_voiture, NULL, &rect);   

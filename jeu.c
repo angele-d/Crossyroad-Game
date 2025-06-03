@@ -503,29 +503,48 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                             //printf("%d\n",coin);
                         }
                     }
+                    int u;
                     switch(lane->lenObstacle){
                         case(1):
-                            if(lane->direction){
-                                genereSdlVoiture(renderer, lane, texture_voiture1_av, i+80, j);
+                            if(j == poulet->y){
+                                u = 1;
                             }
                             else{
-                                genereSdlVoiture(renderer, lane, texture_voiture1_ar, i+80, j);
+                                u = 0;
+                            }
+                            if(lane->direction){
+                                genereSdlVoiture(renderer, lane, texture_voiture1_av, i+80, j, offsetX, orientationPoulet, delais, spriteTexture, poulet->tile,u);
+                            }
+                            else{
+                                genereSdlVoiture(renderer, lane, texture_voiture1_ar, i+80, j, offsetX, orientationPoulet, delais, spriteTexture, poulet->tile,u);
                             }
                             break;
                         case(2):
-                            if(lane->direction){
-                                genereSdlVoiture(renderer, lane, texture_voiture2_av, i+40, j);
+                        if(j == poulet->y){
+                                u = 1;
                             }
                             else{
-                                genereSdlVoiture(renderer, lane, texture_voiture2_ar, i+40, j);
+                                u = 0;
+                            }
+                            if(lane->direction){
+                                genereSdlVoiture(renderer, lane, texture_voiture2_av, i+40, j, offsetX, orientationPoulet, delais, spriteTexture, poulet->tile,u);
+                            }
+                            else{
+                                genereSdlVoiture(renderer, lane, texture_voiture2_ar, i+40, j, offsetX, orientationPoulet, delais, spriteTexture, poulet->tile,u);
                             }
                             break;
                         case(3):
-                            if(lane->direction){
-                                genereSdlVoiture(renderer, lane, texture_camion_av, i+10, j);
+                        if(j == poulet->y){
+                                u = 1;
                             }
                             else{
-                                genereSdlVoiture(renderer, lane, texture_camion_ar, i+10, j);
+                                u = 0;
+                            }
+                            if(lane->direction){
+                                genereSdlVoiture(renderer, lane, texture_camion_av, i+10, j, offsetX, orientationPoulet, delais, spriteTexture, poulet->tile,u);
+                            }
+                            else{
+                                genereSdlVoiture(renderer, lane, texture_camion_ar, i+10, j, offsetX, orientationPoulet, delais, spriteTexture, poulet->tile,u);
                             }
                             break;
                     }
