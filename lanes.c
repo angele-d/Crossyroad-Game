@@ -410,13 +410,13 @@ void updateLane(Lane* l ,int time){
         }
         // Génère les nouvelles voitures qui arrivent sur la lane
         if(l->direction){
-            if(l->coords[getPlusPetit(l->coords)] - (10 * (l-> spacing + l->lenObstacle)) >= 0.){
-                l->coords[getFirstVide(l->coords)] = l->coords[getPlusPetit(l->coords)] - (10 * (l-> spacing + l->lenObstacle));
+            if(l->coords[getPlusPetit(l->coords)] - (10 * (l-> spacing + 1 + l->lenObstacle)) >= 0.){
+                l->coords[getFirstVide(l->coords)] = l->coords[getPlusPetit(l->coords)] - (10 * (l-> spacing + 1 + l->lenObstacle));
             }
         }
         else{
-            if(l->coords[getPlusGrand(l->coords)] + (10 * (l-> spacing + l->lenObstacle)) < 150.){
-                l->coords[getFirstVide(l->coords)] = l->coords[getPlusGrand(l->coords)] + (10 * (l-> spacing + l->lenObstacle));
+            if(l->coords[getPlusGrand(l->coords)] + (10 * (l-> spacing + 1 + l->lenObstacle)) < 150.){
+                l->coords[getFirstVide(l->coords)] = l->coords[getPlusGrand(l->coords)] + (10 * (l-> spacing + 1 + l->lenObstacle));
             }
         }
     }

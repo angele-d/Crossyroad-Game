@@ -372,7 +372,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
     //list_IA est la liste des poulet IA, type POULET*
 
     int constanteTime= 10; // à trouver par tatonnement parcequ'on tatonne pas assez ici visiblement
-    int time = 10;
+    int time = 200;
     float timeA;
     float timeB;
 

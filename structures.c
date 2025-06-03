@@ -45,7 +45,7 @@ Lane* createLane(char type, bool direction, int speed, int spacing,int length, b
     newlane->speed = speed;
     newlane->spacing = spacing;
     newlane->lenObstacle= length;
-    float intervalle = 10 * (spacing + length);
+    float intervalle = 10 * (spacing + 1 + length);
     newlane->coords = createCoords(intervalle);
     newlane->coin = coin;
     newlane->obstacle = obstacle;
