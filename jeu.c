@@ -578,7 +578,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
         delaisIA ++;
         // Met à jour la fenêtre
         SDL_RenderPresent(renderer);
-        SDL_Delay(50);
+        SDL_Delay(60);
         
         int ret = 0;
         if(action == 0){
@@ -598,7 +598,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
             }
         }
         else{
-            if(delais==6){
+            if(delais==5){
                 poulet->offset =0;
                 action=0;
                 delais =0;
