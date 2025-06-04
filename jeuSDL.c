@@ -221,6 +221,12 @@ int* lanesSdlRouteSimple(SDL_Renderer* renderer, int i, int j, SDL_Texture* text
                 u[2]=coin;
             }
         }
+        else{
+            u = malloc(sizeof(int)*3);
+            u[0]=delais;
+            u[1]=offsetX;
+            u[2]=0;
+        }
         if( *(tabPiece +k)){
             SDL_RenderCopy(renderer, texture_piece, NULL, &rect);
         }
@@ -251,7 +257,7 @@ int* laneSdlRiviereLylipad(SDL_Renderer* renderer, int i, int j, SDL_Texture* te
                     *(tabPiece+k)=false;
                 }
                 SDL_Rect cuisse_rect = genereRect(i, j, 0, k);
-                int* u = afficherPoulet(renderer, offsetX, orientationPoulet, delais, spriteTexture, cuisse_rect, action);
+                u = afficherPoulet(renderer, offsetX, orientationPoulet, delais, spriteTexture, cuisse_rect, action);
                 u[0]=delais;
                 u[1]=offsetX;
                 u[2]=coin;
