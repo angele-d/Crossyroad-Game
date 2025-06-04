@@ -560,7 +560,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
         delaisIA ++;
         // Met à jour la fenêtre
         SDL_RenderPresent(renderer);
-        SDL_Delay(50);
+        SDL_Delay(60);
         
         int ret = 0;
         if(action == 0){
