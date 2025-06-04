@@ -676,7 +676,6 @@ Quit:
 
     destroyPoulet(poulet);
     *result = coin;
-    printf("%d\n", coin);
     *(result+1) = score;
     *(result+2) = quitter;
     return result;
