@@ -398,7 +398,12 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                     map = addLaneToMap(map,genereRivièreLylipad(map));
                     break;
                 case 'b':
-                    map = addLaneToMap(map,genereRondins(map));
+                    Lane* laneInt = genereRondins(map);
+                    while(laneInt->lenObstacle == 1){
+                        free(laneInt);
+                        laneInt = genereRondins(map);
+                    }
+                    map = addLaneToMap(map,laneInt);
                     coordsToObstacle(laneY(map, 1));
                     break;
                 case 't':
@@ -672,6 +677,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
     }
     // Une fois qu'on a appuyé sur Echap
 Quit:
+    printMap(map);
     removeTabVisu(tab);
     removeMap(map);
     for(int i=0;i<nb_IA;i++){
