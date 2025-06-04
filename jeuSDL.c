@@ -168,7 +168,7 @@ int lanesSdlRondins(SDL_Renderer* renderer, int i, int j, int r, SDL_Texture* te
         SDL_RenderCopy(renderer, textureDecor, &spriteRect, &rect);
         switch(lane->lenObstacle){
             case(1):
-                genereSdlRondin(renderer, lane, texture_rondin1, i, j);
+                genereSdlRondin(renderer, lane, texture_rondin1, i+70, j);
                 break;
             case(2):
                 genereSdlRondin(renderer, lane, texture_rondin2, i+30, j);
@@ -378,7 +378,7 @@ void genereSdlRondin(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_ro
 
 void genereSdlTrain(SDL_Renderer* renderer, SDL_Texture* texture_wagon, int i, int j, int coord){
     for(int l=0; l<8; l++){ // 8 = longueur du train, on peut la changer
-        SDL_Rect rect = {1190+i*2-j*260-(15-j)*116+l*146+coord*40,-105-i-(15-j)*74+l*72+coord*20, 288, 432};
+        SDL_Rect rect = {1190+i*2-j*260-(15-j)*116+l*146+coord*50,-105-i-(15-j)*74+l*72+coord*25, 288, 432};
         SDL_RenderCopy(renderer, texture_wagon, NULL, &rect);
     }
 }
