@@ -175,11 +175,9 @@ Lane* genereRivièreLylipad(Map* map){
                 obstacle[i] = lily;
                 pass = pass || lily;              
             }
-        if(!pass){
-            // S'assure que les lilypad soit plus probablement centré
-            obstacle[rand()%(LANELENGTH -1) +4] = true; 
-        }
     }
+    // S'assure que les lilypad soit plus probablement centré
+    obstacle[rand()%(LANELENGTH -4) +5] = true;
     Lane* gen = createLane('l', true, 0, 0, 0,coin,obstacle);
     return gen;
 }
