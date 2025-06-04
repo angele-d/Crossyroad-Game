@@ -580,7 +580,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
             }
         }
         else{
-            if(delais==6){
+            if(delais==5){
                 poulet->offset =0;
                 action=0;
                 delais =0;
