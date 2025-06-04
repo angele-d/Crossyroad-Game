@@ -32,9 +32,6 @@ void check_if_is_dead(Poulet* poulet){
     if(poulet->pos < 30 || poulet->pos > 110){
         kill_Poulet(poulet);
     }
-    if(poulet->time_went_back >3){
-        kill_Poulet(poulet);
-    }
     // Vérifie que le poulet n'est pas en dessous d'une voiture
     if(lane->type == 'r'){
         float* tab = lane->coords;

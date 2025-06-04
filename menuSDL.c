@@ -458,6 +458,14 @@ int main(void){
     }
 
     while(*(result+2) == 0){ //Pas d'arrêt du jeu --> Juste le joueur perd
+        purchasedIA[0] = 0;
+        purchasedIA[1] = 0;
+        purchasedIA[2] = 0;
+        purchasedIA[3] = 0;
+        purchasedIA[4] = 0;
+        purchasedIA[5] = 0;
+        purchasedIA[6] = 0;
+        purchasedIA[7] = 0;
         //Lancement du menu
         int* choix = menuSDL(renderer,play);
         
