@@ -22,7 +22,7 @@ typedef struct poulet{
 Poulet * createPoulet(Lane* lane);
 void destroyPoulet(Poulet* p);
 void check_if_is_dead(Poulet* poulet); // A appeler à chaque mise à jour pour vérifier si le poulet est mort
-void update_pos_Poulet(Poulet* poulet, int time); // A appeler à chaque mise à jour pour mettre à jour la position du poulet surtout sur un rondin
+int update_pos_Poulet(Poulet* poulet, int time); // A appeler à chaque mise à jour pour mettre à jour la position du poulet surtout sur un rondin
 void kill_Poulet(Poulet* poulet);
 bool move_left(Poulet* poulet);
 bool move_right(Poulet* poulet);

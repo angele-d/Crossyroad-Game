@@ -366,7 +366,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                     }
                     tabDonnees = laneSdlHerbe(renderer, i, j, spriteDecor, tabVisuInt, pouletSurLane, poulet->tile ,texture_piece, lane->coin, poulet->offset, spriteTexture, delais, orientationPoulet, coin,list_IA, nb_IA, num_IA, spriteTexture1, spriteTexture2, spriteTexture3, spriteTexture4, spriteTexture5, spriteTexture6, spriteTexture7, spriteTexture8,action);
                     delais = tabDonnees[0];
-                    coin += tabDonnees[2];
+                    coin = tabDonnees[2];
                     break;
                 case('t'):
                     if(pouletSurLane){
@@ -374,7 +374,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                     }
                     tabDonnees = laneSdlTrain(renderer, i, j, spriteDecor, pouletSurLane, poulet->tile, texture_piece, lane->coin, poulet->offset, spriteTexture, delais, orientationPoulet, coin, list_IA, nb_IA, num_IA, spriteTexture1, spriteTexture2, spriteTexture3, spriteTexture4, spriteTexture5, spriteTexture6, spriteTexture7, spriteTexture8,action);
                     delais = tabDonnees[0];
-                    coin += tabDonnees[2];
+                    coin = tabDonnees[2];
                     if(trainEnCours){
                         genereSdlTrain(renderer, texture_wagon, i, j, coordTrain);
                         if(trainDirection == 0 ){
@@ -415,7 +415,6 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                     }
                     tabDonnees = laneSdlRiviereLylipad(renderer ,i , j, spriteDecor,lane, pouletSurLane, poulet->tile, texture_piece, lane->coin, poulet->offset, spriteTexture, delais, orientationPoulet, coin,list_IA, nb_IA, num_IA, spriteTexture1, spriteTexture2, spriteTexture3, spriteTexture4, spriteTexture5, spriteTexture6, spriteTexture7, spriteTexture8,action);
                     delais = tabDonnees[0];
-                    coin += tabDonnees[2];
                     break;
                 case('r'): 
                     if(pouletSurLane){
@@ -428,14 +427,12 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                             // Aucune route n'est encore commencé, donc on est sur une route unique
                             tabDonnees = lanesSdlRouteSimple(renderer, i, j, spriteDecor, 2, 3, pouletSurLane, poulet->tile, texture_piece, lane->coin, poulet->offset, spriteTexture, delais, orientationPoulet, coin,list_IA, nb_IA, num_IA, spriteTexture1, spriteTexture2, spriteTexture3, spriteTexture4, spriteTexture5, spriteTexture6, spriteTexture7, spriteTexture8,action);
                             delais = tabDonnees[0];
-                            coin += tabDonnees[2];
                             routeEnCours=0;
                         }
                         else{
                             // fin de route
                             tabDonnees = lanesSdlRouteSimple(renderer, i, j, spriteDecor, 3, 3, pouletSurLane, poulet->tile, texture_piece, lane->coin, poulet->offset, spriteTexture, delais, orientationPoulet, coin,list_IA, nb_IA, num_IA, spriteTexture1, spriteTexture2, spriteTexture3, spriteTexture4, spriteTexture5, spriteTexture6, spriteTexture7, spriteTexture8,action);
                             delais = tabDonnees[0];
-                            coin += tabDonnees[2];
                             routeEnCours=0; // on indique qu'on arrête la route
                         }
                     }
@@ -444,14 +441,12 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                             // début de route
                             tabDonnees = lanesSdlRouteSimple(renderer, i, j, spriteDecor, 1, 2, pouletSurLane, poulet->tile, texture_piece, lane->coin, poulet->offset, spriteTexture, delais, orientationPoulet, coin,list_IA, nb_IA, num_IA, spriteTexture1, spriteTexture2, spriteTexture3, spriteTexture4, spriteTexture5, spriteTexture6, spriteTexture7, spriteTexture8,action);
                             delais = tabDonnees[0];
-                            coin += tabDonnees[2];
                             routeEnCours=1;
                         }
                         else{
                             // milieu de route
                             tabDonnees = lanesSdlRouteSimple(renderer, i, j, spriteDecor,3, 2, pouletSurLane, poulet->tile, texture_piece,lane->coin,poulet->offset, spriteTexture, delais, orientationPoulet, coin,list_IA, nb_IA, num_IA, spriteTexture1, spriteTexture2, spriteTexture3, spriteTexture4, spriteTexture5, spriteTexture6, spriteTexture7, spriteTexture8,action);
                             delais = tabDonnees[0];
-                            coin += tabDonnees[2];
                             routeEnCours=1 ;
                         }
                     }
@@ -574,7 +569,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
                 }
         }
         // Temps d'apparition de l'image à l'écran
-        i = i-1;
+        i = i-2;
         delaisIA ++;
         // Met à jour la fenêtre
         SDL_RenderPresent(renderer);
@@ -617,7 +612,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
             delaisIA = 0;
         }
 
-        update_pos_Poulet(poulet, time);
+        coin += update_pos_Poulet(poulet, time);
         check_if_is_dead(poulet);
         if(!(poulet->alive)){
             SDL_RenderClear(renderer);
@@ -681,6 +676,7 @@ Quit:
 
     destroyPoulet(poulet);
     *result = coin;
+    printf("%d\n", coin);
     *(result+1) = score;
     *(result+2) = quitter;
     return result;

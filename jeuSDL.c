@@ -198,8 +198,8 @@ int* lanesSdlRondins(SDL_Renderer* renderer, int i, int j, int r, SDL_Texture* t
                     a=18;
                 }
             }
-            SDL_Rect cuisse_rect = {2250+i*2-j*260-(15-j)*116+numTuilePoulet*140,350-i-(15-j)*72+numTuilePoulet*70-a,360,540};
-            int* u = afficherPoulet(renderer, offsetX, orientationPoulet, delais, spriteTexture, cuisse_rect, action);
+            SDL_Rect cuisse_rect = {r*lane->speed*2+2250+i*2-j*260-(15-j)*116+numTuilePoulet*140,r*lane->speed+350-i-(15-j)*72+numTuilePoulet*70-a,360,540};
+            u = afficherPoulet(renderer, offsetX, orientationPoulet, delais, spriteTexture, cuisse_rect, action);
             u[0] = delais;
             u[1] = offsetX;
         }
@@ -222,10 +222,6 @@ int* lanesSdlRouteSimple(SDL_Renderer* renderer, int i, int j, SDL_Texture* text
         SDL_RenderCopy(renderer, textureDecor, &spriteRect, &rect);
         if(pouletSurLane){
             if(numTuilePoulet == k){
-                if(*(tabPiece+k)){
-                    coin ++;
-                    *(tabPiece+k)=false;
-                }
                 int a = 0;
                 if(action==1){
                     if(offsetX==2){
@@ -239,7 +235,7 @@ int* lanesSdlRouteSimple(SDL_Renderer* renderer, int i, int j, SDL_Texture* text
                     }
                 }
                 SDL_Rect cuisse_rect = {2250+i*2-j*260-(15-j)*116+numTuilePoulet*140,350-i-(15-j)*72+numTuilePoulet*70-a,360,540};
-                int* u = afficherPoulet(renderer, offsetX, orientationPoulet, delais, spriteTexture, cuisse_rect, action);
+                u = afficherPoulet(renderer, offsetX, orientationPoulet, delais, spriteTexture, cuisse_rect, action);
                 u[0]=delais;
                 u[1]=offsetX;
                 u[2]=coin;
@@ -276,10 +272,6 @@ int* laneSdlRiviereLylipad(SDL_Renderer* renderer, int i, int j, SDL_Texture* te
         SDL_RenderCopy(renderer, textureDecor, &spriteRect, &rect);
         if(pouletSurLane){
             if(numTuilePoulet == k){
-                if(*(tabPiece+k)){
-                    coin ++;
-                    *(tabPiece+k)=false;
-                }
                 int a = 0;
                 if(action==1){
                     if(offsetX==2){
@@ -360,10 +352,6 @@ int* laneSdlHerbe(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDeco
         SDL_RenderCopy(renderer, textureDecor, &spriteRect, &rect);
         if(pouletSurLane){
             if(numTuilePoulet == k){
-                if(*(tabPiece+k)){
-                    coin ++;
-                    *(tabPiece+k)=false;
-                }
                 int a = 0;
                 if(action==1){
                     if(offsetX==2){
@@ -377,7 +365,7 @@ int* laneSdlHerbe(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDeco
                     }
                 }
                 SDL_Rect cuisse_rect = {2250+i*2-j*260-(15-j)*116+numTuilePoulet*140,350-i-(15-j)*72+numTuilePoulet*70-a,360,540};
-                int* u = afficherPoulet(renderer, offsetX, orientationPoulet, delais, spriteTexture, cuisse_rect, action);
+                u = afficherPoulet(renderer, offsetX, orientationPoulet, delais, spriteTexture, cuisse_rect, action);
                 u[0]=delais;
                 u[1]=offsetX;
                 u[2]=coin;
@@ -405,10 +393,6 @@ int* laneSdlTrain(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDeco
         SDL_RenderCopy(renderer, textureDecor, &spriteRect, &rect);
         if(pouletSurLane){
             if(numTuilePoulet == k){
-                if(*(tabPiece+k)){
-                    coin ++;
-                    *(tabPiece+k)=false;
-                }
                 int a = 0;
                 if(action==1){
                     if(offsetX==2){
@@ -422,7 +406,7 @@ int* laneSdlTrain(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDeco
                     }
                 }
                 SDL_Rect cuisse_rect = {2250+i*2-j*260-(15-j)*116+numTuilePoulet*140,350-i-(15-j)*72+numTuilePoulet*70-a,360,540};
-                int* u = afficherPoulet(renderer, offsetX, orientationPoulet, delais, spriteTexture, cuisse_rect, action);
+                u = afficherPoulet(renderer, offsetX, orientationPoulet, delais, spriteTexture, cuisse_rect, action);
                 u[0]=delais;
                 u[1]=offsetX;
                 u[2]=coin;
@@ -449,6 +433,7 @@ SDL_Rect genereRect(int i, int j, int r, int k){
 }
 
 void genereSdlVoiture(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_voiture, int i, int j, int offsetX, int orientationPoulet, int delais, SDL_Texture* spriteTexture, int numTuilePoulet, int pouletsurlane, int action){
+    int* u;
     if(j<15 && j >= 0){
         for(int k=0; k<15; k++){
             if(*(lane->coords+k) != -1 && *(lane->coords+k)<numTuilePoulet*10){
@@ -457,7 +442,7 @@ void genereSdlVoiture(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_v
                 SDL_RenderCopy(renderer, texture_voiture, NULL, &rect);   
             }
         }
-        if(pouletsurlane==1){
+        if(pouletsurlane){
             int a = 0;
             if(action==1){
                 if(offsetX==2){
@@ -471,9 +456,15 @@ void genereSdlVoiture(SDL_Renderer* renderer, Lane* lane, SDL_Texture* texture_v
                 }
             }
             SDL_Rect cuisse_rect = {2250+i*2-j*260-(15-j)*116+numTuilePoulet*140,350-i-(15-j)*72+numTuilePoulet*70-a,360,540};
-            int* u = afficherPoulet(renderer, offsetX, orientationPoulet, delais, spriteTexture, cuisse_rect, action);
+            u = afficherPoulet(renderer, offsetX, orientationPoulet, delais, spriteTexture, cuisse_rect, action);
             u[0]=delais;
             u[1]=offsetX;
+        }
+        else{
+            u = malloc(sizeof(int)*3);
+            u[0]=delais;
+            u[1]=offsetX;
+            u[2]=0;
         }
         for(int k=0; k<15; k++){
             if(*(lane->coords+k) != -1 && *(lane->coords+k) >= numTuilePoulet*10){
@@ -594,6 +585,8 @@ int afficherPouletIA(SDL_Renderer* renderer, int i, int j, int k, bool* tabPiece
                 }
             }
         }
+        //SDL_Rect cuisse_rect = genereRect(i, j, 0, k);
+        //delais = afficherPoulet(renderer, pouletATraiter->offset, pouletATraiter->orientation, delais, textureIA, cuisse_rect, 0);
     }
     return coin;
 }
