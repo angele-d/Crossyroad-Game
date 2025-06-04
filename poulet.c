@@ -94,7 +94,6 @@ int update_pos_Poulet(Poulet* poulet, int time){ // A appeler après chaque mise
     if(l->coin[poulet->tile]){
         l->coin[poulet->tile] = false;
         coin ++;
-        printf("ouuui\n");
     }
     // Le poulet se déplace sur le rondin
     if(l->type == 'b'){
@@ -111,7 +110,6 @@ int update_pos_Poulet(Poulet* poulet, int time){ // A appeler après chaque mise
     }
     // Met à jour la tile à cause des rondins
     poulet->tile = poulet->pos/10;
-    printf("coinpoul = %d", coin);
     return coin;
 }
 

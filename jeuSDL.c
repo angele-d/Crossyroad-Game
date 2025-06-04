@@ -238,7 +238,6 @@ int* lanesSdlRouteSimple(SDL_Renderer* renderer, int i, int j, SDL_Texture* text
                 u = afficherPoulet(renderer, offsetX, orientationPoulet, delais, spriteTexture, cuisse_rect, action);
                 u[0]=delais;
                 u[1]=offsetX;
-                u[2]=coin;
             }
         }
         else{
@@ -288,7 +287,6 @@ int* laneSdlRiviereLylipad(SDL_Renderer* renderer, int i, int j, SDL_Texture* te
                 u = afficherPoulet(renderer, offsetX, orientationPoulet, delais, spriteTexture, cuisse_rect, action);
                 u[0]=delais;
                 u[1]=offsetX;
-                u[2]=coin;
             }
         }
         else{
@@ -368,7 +366,6 @@ int* laneSdlHerbe(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDeco
                 u = afficherPoulet(renderer, offsetX, orientationPoulet, delais, spriteTexture, cuisse_rect, action);
                 u[0]=delais;
                 u[1]=offsetX;
-                u[2]=coin;
             }
         }
         else{
@@ -409,7 +406,6 @@ int* laneSdlTrain(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDeco
                 u = afficherPoulet(renderer, offsetX, orientationPoulet, delais, spriteTexture, cuisse_rect, action);
                 u[0]=delais;
                 u[1]=offsetX;
-                u[2]=coin;
             }
         }
         else{
@@ -530,12 +526,6 @@ int afficherPouletIA(SDL_Renderer* renderer, int i, int j, int k, bool* tabPiece
             if(pouletATraiter != NULL){
                 if(pouletATraiter->y == j){
                     if(pouletATraiter->tile == k){
-                        if(tabPiece!=NULL){
-                            if(*(tabPiece+k)){
-                                coin ++;
-                                *(tabPiece+k)=false;
-                            }
-                        }
                         switch (num_IA[l])
                         {
                         case 0:
