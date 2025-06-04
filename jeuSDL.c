@@ -201,7 +201,6 @@ int lanesSdlRondins(SDL_Renderer* renderer, int i, int j, int r, SDL_Texture* te
             int* u = afficherPoulet(renderer, offsetX, orientationPoulet, delais, spriteTexture, cuisse_rect, action);
             u[0] = delais;
             u[1] = offsetX;
-            break;
         }
         afficherPouletIA(renderer, i, j, k, NULL, delais, 0, list_IA, nb_IA, num_IA, spriteTextureIA1, spriteTextureIA2, spriteTextureIA3, spriteTextureIA4, spriteTextureIA5, spriteTextureIA6, spriteTextureIA7, spriteTextureIA8);
     }
@@ -236,6 +235,7 @@ int lanesSdlRouteSimple(SDL_Renderer* renderer, int i, int j, SDL_Texture* textu
                 int* u = afficherPoulet(renderer, offsetX, orientationPoulet, delais, spriteTexture, cuisse_rect, action);
                 u[0]=delais;
                 u[1]=offsetX;
+                u[2]=coin;
             }
         }
         if( *(tabPiece +k)){
@@ -282,6 +282,7 @@ int laneSdlRiviereLylipad(SDL_Renderer* renderer, int i, int j, SDL_Texture* tex
                 int* u = afficherPoulet(renderer, offsetX, orientationPoulet, delais, spriteTexture, cuisse_rect, action);
                 u[0]=delais;
                 u[1]=offsetX;
+                u[2]=coin;
             }
         }
         afficherPouletIA(renderer, i, j, k, tabPiece, delais, coin, list_IA, nb_IA, num_IA, spriteTextureIA1, spriteTextureIA2, spriteTextureIA3, spriteTextureIA4, spriteTextureIA5, spriteTextureIA6, spriteTextureIA7, spriteTextureIA8);
@@ -358,6 +359,7 @@ int laneSdlHerbe(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDecor
                 int* u = afficherPoulet(renderer, offsetX, orientationPoulet, delais, spriteTexture, cuisse_rect, action);
                 u[0]=delais;
                 u[1]=offsetX;
+                u[2]=coin;
             }
         }
         afficherPouletIA(renderer, i, j, k, tabPiece, delais, coin, list_IA, nb_IA, num_IA, spriteTextureIA1, spriteTextureIA2, spriteTextureIA3, spriteTextureIA4, spriteTextureIA5, spriteTextureIA6, spriteTextureIA7, spriteTextureIA8);
@@ -395,6 +397,7 @@ int laneSdlTrain(SDL_Renderer* renderer, int i, int j, SDL_Texture* textureDecor
                 int* u = afficherPoulet(renderer, offsetX, orientationPoulet, delais, spriteTexture, cuisse_rect, action);
                 u[0]=delais;
                 u[1]=offsetX;
+                u[2]=coin;
             }
         }
         afficherPouletIA(renderer, i, j, k, tabPiece, delais, coin, list_IA, nb_IA, num_IA, spriteTextureIA1, spriteTextureIA2, spriteTextureIA3, spriteTextureIA4, spriteTextureIA5, spriteTextureIA6, spriteTextureIA7, spriteTextureIA8);
@@ -483,7 +486,7 @@ int* afficherPoulet(SDL_Renderer * renderer, int offsetX, int orientationPoulet,
         SDL_Rect spriteRect = {.x = offsetX*SPRITEWIDTH, .y = (4+orientationPoulet)*SPRITEHEIGHT, .w = SPRITEWIDTH, .h = SPRITEHEIGHT};
         SDL_RenderCopy(renderer, spriteTexture, &spriteRect, &cuisse_rect);
     }
-    int tab[] = {delais,offsetX};
+    int tab[] = {delais,offsetX, 0};
     return tab;
 }
 
@@ -550,8 +553,6 @@ int afficherPouletIA(SDL_Renderer* renderer, int i, int j, int k, bool* tabPiece
                         default:
                             break;
                         }
-                        //SDL_Rect cuisse_rect = genereRect(i, j, 0, k);
-                        //delais = afficherPoulet(renderer, pouletATraiter->offset, pouletATraiter->orientation, delais, textureIA, cuisse_rect, action);
                     }
                 }
             }
