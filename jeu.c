@@ -22,12 +22,6 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
     int score = 0;
     int enArrière = 0;
     int action = 0;
-    if(action == 5){
-        action = 0;
-    }
-    else if(action>0){
-        action++;
-    }
     //On prépare les IA.
     int nb_IA = 0;
     for(int i = 0;i<8;i++){
@@ -566,11 +560,37 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
         delaisIA ++;
         // Met à jour la fenêtre
         SDL_RenderPresent(renderer);
-        SDL_Delay(40);
+        SDL_Delay(50);
         
-        //timeB=clock_gettime();
-
-        //time= (timeB - timeA)*constanteTime;
+        int ret = 0;
+        if(action == 0){
+            if(delais==3){
+                delais = 0;
+            }
+            else{
+                delais++;
+            }
+            if(orientationPoulet==0 || orientationPoulet==3){
+                poulet->offset ++;
+                poulet->offset = poulet->offset % 4;
+            }
+            else{
+                poulet->offset ++;
+                poulet->offset = poulet->offset % 3;
+            }
+        }
+        else{
+            if(delais==6){
+                poulet->offset =0;
+                action=0;
+                delais =0;
+            }
+            else{
+                poulet->offset++;
+                action++;
+                delais++;
+            }
+        }
         // Met à jour les coordonnées des textures mouvantes des rondins, voitures
         updateMap(map, time);
 
@@ -612,7 +632,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
     }
     // Une fois qu'on a appuyé sur Echap
 Quit:
-    printMap(map);
+    //printMap(map);
     removeTabVisu(tab);
     removeMap(map);
     for(int i=0;i<nb_IA;i++){
