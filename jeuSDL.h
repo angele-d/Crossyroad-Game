@@ -59,4 +59,4 @@ void removeTexture(SDL_Texture* texture);
 
 int* afficherPoulet(SDL_Renderer * renderer, int offsetX, int orientationPoulet, int delais, SDL_Texture* spriteTexture, SDL_Rect cuisse_rect, int action);
 
-int afficherPouletIA(SDL_Renderer* renderer, int i, int j, int k, bool* tabPiece, int delais, int coin, Poulet** list_IA, int nb_IA, int* num_IA, SDL_Texture* spriteTextureIA1, SDL_Texture* spriteTextureIA2, SDL_Texture* spriteTextureIA3, SDL_Texture* spriteTextureIA4, SDL_Texture* spriteTextureIA5, SDL_Texture* spriteTextureIA6, SDL_Texture* spriteTextureIA7, SDL_Texture* spriteTextureIA8);
+int* afficherPouletIA(SDL_Renderer* renderer, int i, int j, int k, bool* tabPiece, int delais, int coin, Poulet** list_IA, int nb_IA, int* num_IA, SDL_Texture* spriteTextureIA1, SDL_Texture* spriteTextureIA2, SDL_Texture* spriteTextureIA3, SDL_Texture* spriteTextureIA4, SDL_Texture* spriteTextureIA5, SDL_Texture* spriteTextureIA6, SDL_Texture* spriteTextureIA7, SDL_Texture* spriteTextureIA8);
