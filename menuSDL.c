@@ -411,6 +411,14 @@ int main(void){
     SDL_Renderer *renderer = NULL;
     int statut = EXIT_FAILURE;
     int coin = 0;
+    int score = 0;
+    FILE* fichier = fopen("scoresAllTime.txt","r");
+    if(fichier == NULL){
+        fprintf(stderr,"Erreur ouverture du fichier\n");
+        return 0;
+    }
+    fscanf(fichier, "Highest score: %d\nCoins: %d",&score, &coin);
+    fclose(fichier);
     Mix_Chunk* play = NULL;
     int* result = malloc(sizeof(int)*3);
 
@@ -450,7 +458,6 @@ int main(void){
      
     statut = EXIT_SUCCESS;
     *(result+2) = 0;
-    int score = 0;
     play = Mix_LoadWAV("Musique/play.wav");
     if (!play) {
         fprintf(stderr, "Erreur chargement son 'play.wav' : %s\n", Mix_GetError());

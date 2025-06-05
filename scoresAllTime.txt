@@ -1,2 +1,2 @@
-Highest score: 0
-Coins: 0
+Highest score: 18
+Coins: 50
