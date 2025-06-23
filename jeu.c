@@ -523,7 +523,7 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
             //}
             switch (event.key.keysym.scancode){
                 case SDL_SCANCODE_RIGHT:
-                action = 1;
+                    action = 1;
                     // printf("Flèche droite pressée\n");
                     if(move_right(poulet)){
                         numTilePoulet ++;
@@ -575,12 +575,6 @@ int* mainGame(SDL_Window* window, SDL_Renderer* renderer, int* choix, int* resul
         
         int ret = 0;
         if(action == 0){
-            if(delais==3){
-                delais = 0;
-            }
-            else{
-                delais++;
-            }
             if(orientationPoulet==0 || orientationPoulet==3){
                 poulet->offset ++;
                 poulet->offset = poulet->offset % 4;
